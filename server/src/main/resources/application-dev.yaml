@@ -1,0 +1,53 @@
+spring:
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-expiration-in-seconds: ${JWT_ACCESS_TOKEN_EXPIRATION_IN_SEC}
+    refresh-token-expiration-in-seconds: ${JWT_REFRESH_TOKEN_EXPIRATION_IN_SEC}
+  config:
+    additional-location: classpath:/
+
+server:
+  port: 8081
+
+app:
+  frontend-url: ${APP_FRONTEND_BASE_URL}
+  supported-http-methods:
+    -GET
+    -POST
+    -PUT
+    -PATCH
+    -DELETE
+    -OPTIONS
+    -HEAD
+  mail:
+    brevo-api-key: ${BREVO_API_KEY}
+    signup-email:
+      fromEmail: ${SIGNUP_EMAIL_FROM_EMAIL}
+      fromName: ${SIGNUP_EMAIL_FROM_NAME}
+      subject: ${SIGNUP_EMAIL_SUBJECT}
+      sendVia: ${SIGNUP_EMAIL_SEND_VIA}
+    reset-password-email:
+      fromEmail: ${RESET_PASSWORD_EMAIL_FROM_EMAIL}
+      fromName: ${RESET_PASSWORD_EMAIL_FROM_NAME}
+      subject: ${RESET_PASSWORD_EMAIL_SUBJECT}
+      sendVia: ${RESET_PASSWORD_EMAIL_SEND_VIA}
+    jwt-token:
+      secret-key: ${SIGNUP_AND_RESET_PASSWORD_EMAIL_VERIFICATION_JWT_TOKEN_SECRET}
+      expiration-in-seconds: ${SIGNUP_AND_RESET_PASSWORD_EMAIL_VERIFICATION_JWT_TOKEN_EXPIRATION_IN_SEC}
