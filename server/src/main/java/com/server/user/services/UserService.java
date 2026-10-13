@@ -13,18 +13,17 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.Optional;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class UserServices {
+public class UserService {
   private final UserRepository userRepository;
   private final UserMapper userMapper;
   private final PasswordEncoder passwordEncoder;
   private final RoleRepository roleRepository;
   private final SignupEmailService signupEmailService;
-
-
 
   public void registerUser(RegisterUserRequest request) {
     String email = request.getEmail();
@@ -51,4 +50,11 @@ public class UserServices {
     return roleRepository.findByName(role.name()).orElseThrow(() -> new RuntimeException(ApiMessage.ROLE_NOT_FOUND.getMessage()));
   }
 
+  public Optional<User> getUserByEmail(String email) {
+    return userRepository.findByEmail(email);
+  }
+
+  public void save(User user) {
+    userRepository.save(user);
+  }
 }

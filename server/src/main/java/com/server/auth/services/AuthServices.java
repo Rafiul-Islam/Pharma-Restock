@@ -1,15 +1,35 @@
 package com.server.auth.services;
 
+import com.server.auth.dtos.LoginResponse;
+import com.server.auth.dtos.LoginWithEmailVerificationTokenRequest;
+import com.server.auth.dtos.SignupUserVerificationLinkValidateRequest;
 import com.server.auth.security.JwtService;
+import com.server.exceptions.NotFoundException;
 import com.server.user.dtos.UserDto;
+import com.server.user.entities.SignupVerificationRecords;
+import com.server.user.entities.User;
+import com.server.user.exceptions.UserNotFoundException;
+import com.server.user.mappers.UserMapper;
+import com.server.user.services.SignupVerificationRecordsService;
+import com.server.user.services.UserService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class AuthServices {
 
   private final JwtService jwtService;
+  private final SignupVerificationRecordsService signupVerificationRecordsService;
+  private final AuthenticationManager authenticationManager;
+  private final UserService userService;
+  private final UserMapper userMapper;
 
   public Long getCurrentUserId() {
     return jwtService.getJwt().getUserId();
@@ -27,7 +47,7 @@ public class AuthServices {
     return jwtService.getJwt().getClaims().get("roles", String.class);
   }
 
-public String getCurrentUserPermissions() {
+  public String getCurrentUserPermissions() {
     return jwtService.getJwt().getClaims().get("permissions", String.class);
   }
 
@@ -36,8 +56,58 @@ public String getCurrentUserPermissions() {
     user.setId(getCurrentUserId());
     user.setName(getCurrentUserName());
     user.setEmail(getCurrentUserEmail());
-//    user.getRoles(getCurrentUserRoles());
-//    user.getPermissions(getCurrentUserPermissions());
     return user;
+  }
+
+  public void validateSignupUserVerificationToken(SignupUserVerificationLinkValidateRequest request) {
+    try {
+      String email = jwtService.validateAndExtractEmailForSignupUserVerificationToken(request.getToken());
+      SignupVerificationRecords signupVerificationRecords = signupVerificationRecordsService.getByToken(request.getToken())
+        .orElseThrow(() -> new NotFoundException("Signup user verification record not found"));
+      log.info("Signup user verification record found for {}", email);
+
+      if (!signupVerificationRecords.getUserEmail().equals(email) || !signupVerificationRecords.getToken().equals(request.getToken())) {
+        log.error("Token {} or email {} does not match", request.getToken(), email);
+        throw new BadCredentialsException("Invalid signup user verification token");
+      }
+
+    } catch (Exception e) {
+      log.error("Invalid signup user verification token", e);
+      throw new IllegalArgumentException("Your signup email verification link is invalid");
+    }
+  }
+
+  @Transactional
+  public LoginResponse loginWithUserVerificationToken(LoginWithEmailVerificationTokenRequest loginRequest) {
+    SignupUserVerificationLinkValidateRequest loginWithEmailVerificationTokenRequest = new SignupUserVerificationLinkValidateRequest();
+    loginWithEmailVerificationTokenRequest.setToken(loginRequest.getToken());
+    validateSignupUserVerificationToken(loginWithEmailVerificationTokenRequest);
+    log.info("Signup user verification token validated successfully");
+
+    authenticationManager.authenticate(
+      new UsernamePasswordAuthenticationToken(
+        loginRequest.getEmail(),
+        loginRequest.getPassword()
+      )
+    );
+
+    User user = userService.getUserByEmail(loginRequest.getEmail()).orElseThrow(() -> new UserNotFoundException("User not found"));
+    user.setIsVerified(true);
+    userService.save(user);
+    log.info("Set the user verification status verified");
+
+    signupVerificationRecordsService.deleteByToken(loginRequest.getToken());
+    log.info("Delete user record from user email verification table");
+
+    var accessToken = jwtService.generateAccessToken(user).toString();
+    var refreshToken = jwtService.generateRefreshToken(user).toString();
+    log.info("Generate user access token and refresh token");
+
+    LoginResponse response = userMapper.convertTo(user, new LoginResponse());
+    response.setAccessToken(accessToken);
+    response.setRefreshToken(refreshToken);
+    log.info("Login response ready");
+
+    return response;
   }
 }

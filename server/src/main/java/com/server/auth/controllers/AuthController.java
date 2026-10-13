@@ -1,7 +1,18 @@
 package com.server.auth.controllers;
 
+import com.server.auth.dtos.LoginResponse;
+import com.server.auth.dtos.LoginWithEmailVerificationTokenRequest;
+import com.server.auth.services.AuthServices;
+import com.server.common.dtos.ApiResponse;
+import com.server.common.dtos.ApiResponseBuilder;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,4 +20,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Tag(name = "Authentication", description = "All authentication related endpoints")
 @RequestMapping("/auth")
-public class AuthController { }
+public class AuthController {
+  private final AuthServices authServices;
+
+  @PostMapping("/login-with-email-verification-token")
+  @Operation(summary = "Login a user")
+  public ResponseEntity<ApiResponse<LoginResponse>> loginWithEmailVerificationToken(
+    @Valid @RequestBody LoginWithEmailVerificationTokenRequest request
+  ) {
+    LoginResponse response = authServices.loginWithUserVerificationToken(request);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Now you are a verified user", response);
+  }
+}

@@ -80,4 +80,13 @@ public class JwtService {
     if (authHeader == null || !authHeader.startsWith("Bearer ")) return null;
     return authHeader.replace("Bearer ", "");
   }
+
+  public String validateAndExtractEmailForSignupUserVerificationToken(String token) {
+    return Jwts.parser()
+      .verifyWith(jwtConfig.getSecretKey())
+      .build()
+      .parseSignedClaims(token)
+      .getPayload()
+      .getSubject();
+  }
 }

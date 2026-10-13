@@ -128,7 +128,7 @@ public class SignupEmailService {
     return Jwts.builder()
       .subject(email)
       .issuedAt(new Date())
-      .expiration(new Date(System.currentTimeMillis() + TOKEN_EXPIRY_TIME_IN_SECONDS))
+      .expiration(new Date(System.currentTimeMillis() + TOKEN_EXPIRY_TIME_IN_SECONDS * 1000))
       .signWith(jwtConfig.getSecretKey(), SignatureAlgorithm.HS256)
       .compact();
   }

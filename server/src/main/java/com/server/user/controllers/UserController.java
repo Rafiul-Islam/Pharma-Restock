@@ -2,9 +2,9 @@ package com.server.user.controllers;
 
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
+import com.server.common.enums.ApiMessage;
 import com.server.user.dtos.RegisterUserRequest;
-import com.server.user.mappers.UserMapper;
-import com.server.user.services.UserServices;
+import com.server.user.services.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,15 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/users")
 public class UserController {
 
-  private final UserServices userServices;
-  private final UserMapper userMapper;
+  private final UserService userServices;
 
   @PostMapping("/registration")
   public ResponseEntity<ApiResponse<Object>> registerUser (
     @Valid @RequestBody RegisterUserRequest request
     ) {
     userServices.registerUser(request);
-    return ApiResponseBuilder.success(HttpStatus.CREATED, "User Registration successful", null);
+    return ApiResponseBuilder.success(HttpStatus.CREATED, ApiMessage.SEND_SUCCESS_SIGNUP_EMAIL.getMessage(), null);
   }
 
 }
