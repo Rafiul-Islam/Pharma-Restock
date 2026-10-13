@@ -4,6 +4,7 @@ import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
 import com.server.user.entities.User;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -88,5 +89,20 @@ public class JwtService {
       .parseSignedClaims(token)
       .getPayload()
       .getSubject();
+  }
+
+  public boolean isTokenExpired(String token) {
+    try {
+      Date expiration = Jwts.parser()
+        .verifyWith(jwtConfig.getSecretKey())
+        .build()
+        .parseSignedClaims(token)
+        .getPayload()
+        .getExpiration();
+
+      return expiration.before(new Date());
+    } catch (JwtException | IllegalArgumentException e) {
+      return true;
+    }
   }
 }

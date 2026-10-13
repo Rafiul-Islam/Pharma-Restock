@@ -57,4 +57,8 @@ public class UserService {
   public void save(User user) {
     userRepository.save(user);
   }
+
+  public void deleteByEmail(String email) {
+    userRepository.deleteByEmail(email);
+  }
 }

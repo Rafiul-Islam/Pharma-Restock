@@ -17,6 +17,6 @@ public class ActiveToken {
   @Column(name = "token")
   private UUID tokenId;
 
-  @Column(name = "expiry_date", nullable = false)
+  @Column(name = "expiry_date")
   private LocalDateTime expiryDate;
 }

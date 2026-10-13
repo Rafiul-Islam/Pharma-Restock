@@ -5,6 +5,7 @@ import com.server.user.repositories.SignupVerificationRecordsRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -12,6 +13,10 @@ import java.util.Optional;
 public class SignupVerificationRecordsService {
 
   private final SignupVerificationRecordsRepository signupVerificationRecordsRepository;
+
+  public List<SignupVerificationRecords> getAll() {
+    return signupVerificationRecordsRepository.findAll();
+  }
 
   public Optional<SignupVerificationRecords> getByEmail(String email) {
     return signupVerificationRecordsRepository.findByUserEmail(email);
