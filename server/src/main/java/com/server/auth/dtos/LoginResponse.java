@@ -1,12 +1,11 @@
 package com.server.auth.dtos;
 
-import lombok.Data;
+import com.server.user.dtos.UserDto;
+import lombok.*;
 
-@Data
-public class LoginResponse {
-  private Long id;
-  private String name;
-  private String email;
+@Getter
+@Setter
+public class LoginResponse extends UserDto {
   private String accessToken;
   private String refreshToken;
 }

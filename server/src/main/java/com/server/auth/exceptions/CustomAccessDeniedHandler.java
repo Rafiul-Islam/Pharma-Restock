@@ -1,6 +1,7 @@
 package com.server.auth.exceptions;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.server.common.dtos.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -17,7 +18,7 @@ import java.io.IOException;
 public class CustomAccessDeniedHandler implements AccessDeniedHandler {
   private static final Logger log = LoggerFactory.getLogger(CustomAccessDeniedHandler.class);
 
-  private final ObjectMapper objectMapper = new ObjectMapper();
+  private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
 
   @Override
   public void handle(
@@ -26,6 +27,7 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
     AccessDeniedException accessDeniedException
   ) throws IOException {
     log.error("Access denied: {} - URI: {}", accessDeniedException.getStackTrace(), request.getRequestURI());
+    accessDeniedException.printStackTrace();
 
     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
     response.setContentType(MediaType.APPLICATION_JSON_VALUE);

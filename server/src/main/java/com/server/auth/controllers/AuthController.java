@@ -1,8 +1,9 @@
 package com.server.auth.controllers;
 
+import com.server.auth.dtos.LoginRequest;
 import com.server.auth.dtos.LoginResponse;
 import com.server.auth.dtos.LoginWithEmailVerificationTokenRequest;
-import com.server.auth.services.AuthServices;
+import com.server.auth.services.AuthService;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
 import io.swagger.v3.oas.annotations.Operation;
@@ -21,14 +22,22 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Authentication", description = "All authentication related endpoints")
 @RequestMapping("/auth")
 public class AuthController {
-  private final AuthServices authServices;
+  private final AuthService authService;
 
   @PostMapping("/login-with-email-verification-token")
   @Operation(summary = "Login a user")
   public ResponseEntity<ApiResponse<LoginResponse>> loginWithEmailVerificationToken(
     @Valid @RequestBody LoginWithEmailVerificationTokenRequest request
   ) {
-    LoginResponse response = authServices.loginWithUserVerificationToken(request);
+    LoginResponse response = authService.loginWithUserVerificationToken(request);
     return ApiResponseBuilder.success(HttpStatus.OK, "Now you are a verified user", response);
+  }
+
+  @PostMapping("/login")
+  public ResponseEntity<ApiResponse<LoginResponse>> login(
+    @Valid @RequestBody LoginRequest request
+  ) {
+    LoginResponse response = authService.login(request);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully Logged in", response);
   }
 }

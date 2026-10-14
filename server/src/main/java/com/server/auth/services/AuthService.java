@@ -1,5 +1,6 @@
 package com.server.auth.services;
 
+import com.server.auth.dtos.LoginRequest;
 import com.server.auth.dtos.LoginResponse;
 import com.server.auth.dtos.LoginWithEmailVerificationTokenRequest;
 import com.server.auth.dtos.SignupUserVerificationLinkValidateRequest;
@@ -15,6 +16,7 @@ import com.server.user.services.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -23,7 +25,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @RequiredArgsConstructor
 @Service
-public class AuthServices {
+public class AuthService {
 
   private final JwtService jwtService;
   private final SignupVerificationRecordsService signupVerificationRecordsService;
@@ -103,11 +105,30 @@ public class AuthServices {
     var refreshToken = jwtService.generateRefreshToken(user).toString();
     log.info("Generate user access token and refresh token");
 
+    return getLoginResponse(user, accessToken, refreshToken);
+  }
+
+  public LoginResponse login(LoginRequest request) {
+    authenticationManager.authenticate(
+      new UsernamePasswordAuthenticationToken(
+        request.getEmail(),
+        request.getPassword()
+      )
+    );
+    User user = userService.getUserByEmail(request.getEmail()).orElseThrow(UserNotFoundException::new);
+    if (!user.getIsVerified()) throw new BadCredentialsException("You are not a verified user");
+
+    var accessToken = jwtService.generateAccessToken(user).toString();
+    var refreshToken = jwtService.generateRefreshToken(user).toString();
+
+    return getLoginResponse(user, accessToken, refreshToken);
+  }
+
+  private LoginResponse getLoginResponse(User user, String accessToken, String refreshToken) {
     LoginResponse response = userMapper.convertTo(user, new LoginResponse());
     response.setAccessToken(accessToken);
     response.setRefreshToken(refreshToken);
     log.info("Login response ready");
-
     return response;
   }
 }

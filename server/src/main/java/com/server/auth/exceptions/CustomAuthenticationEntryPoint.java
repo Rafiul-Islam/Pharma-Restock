@@ -1,6 +1,7 @@
 package com.server.auth.exceptions;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.server.common.dtos.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,11 +14,12 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
+
 @Component
 public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint {
   private static final Logger log = LoggerFactory.getLogger(CustomAuthenticationEntryPoint.class);
 
-  private final ObjectMapper objectMapper = new ObjectMapper();
+  private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
 
   @Override
   public void commence(
@@ -26,6 +28,7 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
     AuthenticationException authException
   ) throws IOException {
     log.error("Authentication failed: {} - URI: {}", authException.getMessage(), request.getRequestURI());
+    authException.printStackTrace();
 
     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
     response.setContentType(MediaType.APPLICATION_JSON_VALUE);
