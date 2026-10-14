@@ -2,32 +2,40 @@ package com.server.auth.services;
 
 import com.server.auth.dtos.*;
 import com.server.auth.security.JwtService;
+import com.server.common.enums.ApiMessage;
 import com.server.exceptions.NotFoundException;
-import com.server.user.dtos.UserDto;
+import com.server.user.entities.Permission;
+import com.server.user.entities.Role;
 import com.server.user.entities.SignupVerificationRecords;
 import com.server.user.entities.User;
 import com.server.user.exceptions.UserNotFoundException;
 import com.server.user.mappers.UserMapper;
-import com.server.user.services.SignupVerificationRecordsService;
-import com.server.user.services.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.util.Set;
 
 @Slf4j
 @RequiredArgsConstructor
 @Service
 public class AuthService {
-
   private final JwtService jwtService;
   private final SignupVerificationRecordsService signupVerificationRecordsService;
   private final AuthenticationManager authenticationManager;
   private final UserService userService;
   private final UserMapper userMapper;
+  private final ResetPasswordRecordsService resetPasswordRecordsService;
+  private final PasswordEncoder passwordEncoder;
+  private final SignupEmailService signupEmailService;
+  private final ResetPasswordEmailService resetPasswordEmailService;
 
   public Long getCurrentUserId() {
     return jwtService.getJwt().getUserId();
@@ -41,20 +49,43 @@ public class AuthService {
     return jwtService.getJwt().getClaims().get("name", String.class);
   }
 
-  public String getCurrentUserRoles() {
-    return jwtService.getJwt().getClaims().get("roles", String.class);
+  public Set<Role> getCurrentUserRoles() {
+    return jwtService.getJwt().getClaims().get("roles", Set.class);
   }
 
-  public String getCurrentUserPermissions() {
-    return jwtService.getJwt().getClaims().get("permissions", String.class);
+  public Set<Permission> getCurrentUserPermissions() {
+    return jwtService.getJwt().getClaims().get("permissions", Set.class);
   }
 
-  public UserDto getCurrentUser() {
-    UserDto user = new UserDto();
+  public User getCurrentUser() {
+    User user = new User();
     user.setId(getCurrentUserId());
     user.setName(getCurrentUserName());
     user.setEmail(getCurrentUserEmail());
+    user.setRoles(getCurrentUserRoles());
+    user.setPermissions(getCurrentUserPermissions());
     return user;
+  }
+
+  public void registerUser(RegisterUserRequest request) {
+    String email = request.getEmail();
+    userService.getUserByEmail(email).ifPresent((user) -> {
+      throw new RuntimeException(ApiMessage.AUTH_USER_EMAIL_DUPLICATION_MESSAGE.getMessage());
+    });
+    User user = userMapper.toEntity(request);
+    user.setPassword(passwordEncoder.encode(user.getPassword()));
+    var shopOwnerRole = userService.getRoleByName(com.server.user.enums.Role.SHOP_OWNER);
+    var rolePermissions = shopOwnerRole.getPermissions();
+    user.addRole(shopOwnerRole);
+    user.addPermissions(rolePermissions);
+
+    try {
+      signupEmailService.sendEmail(user);
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+
+    userService.save(user);
   }
 
   public void validateSignupUserVerificationToken(SignupUserVerificationLinkValidateRequest request) {
@@ -112,7 +143,7 @@ public class AuthService {
       )
     );
     User user = userService.getUserByEmail(request.getEmail()).orElseThrow(UserNotFoundException::new);
-    if (!user.getIsVerified()) throw new BadCredentialsException("You are not a verified user");
+    validateVerification(user);
 
     var accessToken = jwtService.generateAccessToken(user).toString();
     var refreshToken = jwtService.generateRefreshToken(user).toString();
@@ -139,5 +170,20 @@ public class AuthService {
     log.info("New access token generated successfully. Token: {}", newAccessToken);
 
     return newAccessToken;
+  }
+
+  public void forgotPassword(ForgotPasswordRequest request) {
+    User user = userService.getUserByEmail(request.getEmail()).orElseThrow(UserNotFoundException::new);
+    validateVerification(user);
+
+    try {
+      resetPasswordEmailService.sendEmail(user);
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+  }
+
+  private void validateVerification(User user) {
+    if (!user.getIsVerified()) throw new AccessDeniedException(ApiMessage.AUTH_USER_NOT_VERIFIED_MESSAGE.getMessage());
   }
 }

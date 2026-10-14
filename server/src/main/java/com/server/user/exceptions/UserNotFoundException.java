@@ -2,7 +2,7 @@ package com.server.user.exceptions;
 
 public class UserNotFoundException extends RuntimeException {
 
-  private static final String DEFAULT_MESSAGE = "User not found.";
+  private static final String DEFAULT_MESSAGE = "Invalid user request";
 
   public UserNotFoundException() {
     this(DEFAULT_MESSAGE);

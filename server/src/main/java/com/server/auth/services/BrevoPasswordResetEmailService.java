@@ -1,5 +1,6 @@
-package com.server.user.services;
+package com.server.auth.services;
 
+import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -13,20 +14,20 @@ import java.io.IOException;
 
 @Service
 @RequiredArgsConstructor
-public class BrevoSignupEmailService {
+public class BrevoPasswordResetEmailService {
 
   private final ApiClient apiClient;
 
   @Value("${spring.mail.username}")
   String FROM_EMAIL;
 
-  public void sendsignupEmailVerificationEmail(String toEmail, String userName, String userVerificationLink) throws IOException {
+  public void sendPasswordResetEmail(String toEmail, String userName, String resetPasswordLink) throws MessagingException, IOException {
     TransactionalEmailsApi apiInstance = new TransactionalEmailsApi(apiClient);
 
     String htmlContent = loadHtmlTemplate();
 
     htmlContent = htmlContent.replace("{{userName}}", userName);
-    htmlContent = htmlContent.replace("{{userVerificationLink}}", userVerificationLink);
+    htmlContent = htmlContent.replace("{{resetUrl}}", resetPasswordLink);
 
     SendSmtpEmail email = new SendSmtpEmail();
 
@@ -38,7 +39,7 @@ public class BrevoSignupEmailService {
       .email(toEmail)
       .name(userName));
 
-    email.setSubject("TaskBuddy Signup Email Verification");
+    email.setSubject("TaskBuddy Password Reset Instructions");
     email.setHtmlContent(htmlContent);
 
     try {
@@ -50,7 +51,7 @@ public class BrevoSignupEmailService {
     }
   }
 
-  @Value("classpath:/templates/signup-email.html")
+  @Value("classpath:/templates/password-reset-email.html")
   private org.springframework.core.io.Resource templateResource;
 
   private String loadHtmlTemplate() throws IOException {

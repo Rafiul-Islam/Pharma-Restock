@@ -22,6 +22,6 @@ public class HealthCheckController {
   @Operation(summary = "Health Check", description = "Health Check")
   public ResponseEntity<ApiResponse<Object>> healthCheck() {
     log.info("Health check successful");
-    return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.HEALTH_CHECK_PASSED.getMessage(), null);
+    return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.HEALTH_CHECK_SUCCESS_MESSAGE.getMessage(), null);
   }
 }

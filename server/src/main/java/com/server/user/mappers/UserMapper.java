@@ -1,6 +1,7 @@
 package com.server.user.mappers;
 
 import com.server.auth.dtos.LoginResponse;
+import com.server.auth.dtos.RegisterUserRequest;
 import com.server.user.dtos.*;
 import com.server.user.entities.Permission;
 import com.server.user.entities.Role;

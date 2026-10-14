@@ -1,4 +1,4 @@
-package com.server.user.services;
+package com.server.auth.services;
 
 import com.server.auth.security.JwtConfig;
 import com.server.common.dtos.EmailMessageDto;
@@ -10,7 +10,9 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -21,7 +23,6 @@ import java.util.Optional;
 @Slf4j
 @Service
 public class SignupEmailService {
-  private final JwtConfig jwtConfig;
   @Value("${app.mail.jwt-token.expiration-in-seconds}")
   long TOKEN_EXPIRY_TIME_IN_SECONDS;
 
@@ -40,6 +41,7 @@ public class SignupEmailService {
   @Value("classpath:/templates/signup-email.html")
   private org.springframework.core.io.Resource templateResource;
 
+  private final JwtConfig jwtConfig;
   private final EmailService emailService;
   private final SignupVerificationRecordsService signupVerificationRecordsService;
   private final UserRepository userRepository;
@@ -49,7 +51,8 @@ public class SignupEmailService {
     @Value("${app.mail.signup-email.sendVia}") String sendVia,
     SignupVerificationRecordsService signupVerificationRecordsService,
     UserRepository userRepository,
-    JwtConfig jwtConfig) {
+    JwtConfig jwtConfig
+  ) {
     this.emailService = emailServiceMap.get(sendVia.toLowerCase());
     if (this.emailService == null) {
       throw new IllegalStateException("No EmailService bean found for provider: " + sendVia);
@@ -95,7 +98,7 @@ public class SignupEmailService {
     // 1. If existing and still valid (not expired) → block resend
     if (existing.isPresent() && existing.get().getExpiresAt().isAfter(LocalDateTime.now())) {
       log.info("A signup user verification email has already been sent to {}", email);
-      throw new RuntimeException("A signup user verification email has already been sent.");
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A signup user verification email has already been sent.");
     }
 
     // 2. If expired → delete old record
@@ -110,18 +113,7 @@ public class SignupEmailService {
     });
 
     // 3. Generate new token
-    String token = generateSignupEmailVerificationToken(email);
-    SignupVerificationRecords record = SignupVerificationRecords.builder()
-      .token(token)
-      .userEmail(email)
-      .expiresAt(LocalDateTime.now().plusSeconds(TOKEN_EXPIRY_TIME_IN_SECONDS / 1000))
-      .build();
-
-    signupVerificationRecordsService.save(record);
-    log.info("Signup user verification record created for {}", email);
-
-    // 4. Send email
-    return token;
+    return generateSignupEmailVerificationToken(email);
   }
 
   public String generateSignupEmailVerificationToken(String email) {
@@ -134,13 +126,24 @@ public class SignupEmailService {
   }
 
   public void sendEmail(User user) throws IOException {
+    String email = user.getEmail();
     String token = validateAndGenerateToken(user);
     log.info("Signup Email verification token - {}", token);
+
+    SignupVerificationRecords record = SignupVerificationRecords.builder()
+      .token(token)
+      .userEmail(email)
+      .expiresAt(LocalDateTime.now().plusSeconds(TOKEN_EXPIRY_TIME_IN_SECONDS / 1000))
+      .build();
+    log.info("Signup user verification record created for {}", email);
+
+    signupVerificationRecordsService.save(record);
+    log.info("Signup user verification record save to table for {}", email);
 
     String signupEmailVerificationLink = getSignupEmailVerificationLink(token);
     log.info("Signup Email verification link - {}", signupEmailVerificationLink);
 
-    EmailMessageDto emailDto = getSendEmailDto(user.getEmail(), user.getName(), signupEmailVerificationLink);
+    EmailMessageDto emailDto = getSendEmailDto(email, user.getName(), signupEmailVerificationLink);
     log.info("Signup Email Info ready for - {}", emailDto.toEmail());
 
     emailService.sendEmail(emailDto);

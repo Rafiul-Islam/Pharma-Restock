@@ -1,4 +1,4 @@
-package com.server.user.dtos;
+package com.server.auth.dtos;
 
 import com.server.validations.LowerCase;
 import jakarta.validation.constraints.Email;

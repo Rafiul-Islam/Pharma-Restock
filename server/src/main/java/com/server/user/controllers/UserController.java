@@ -1,17 +1,7 @@
 package com.server.user.controllers;
 
-import com.server.common.dtos.ApiResponse;
-import com.server.common.dtos.ApiResponseBuilder;
-import com.server.common.enums.ApiMessage;
-import com.server.user.dtos.RegisterUserRequest;
-import com.server.user.services.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,16 +9,4 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Tag(name = "Users", description = "All user related endpoints")
 @RequestMapping("/users")
-public class UserController {
-
-  private final UserService userServices;
-
-  @PostMapping("/registration")
-  public ResponseEntity<ApiResponse<Object>> registerUser (
-    @Valid @RequestBody RegisterUserRequest request
-    ) {
-    userServices.registerUser(request);
-    return ApiResponseBuilder.success(HttpStatus.CREATED, ApiMessage.SEND_SUCCESS_SIGNUP_EMAIL.getMessage(), null);
-  }
-
-}
+public class UserController {}

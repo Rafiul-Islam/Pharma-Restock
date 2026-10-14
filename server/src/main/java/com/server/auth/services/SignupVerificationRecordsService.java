@@ -1,4 +1,4 @@
-package com.server.user.services;
+package com.server.auth.services;
 
 import com.server.user.entities.SignupVerificationRecords;
 import com.server.user.repositories.SignupVerificationRecordsRepository;

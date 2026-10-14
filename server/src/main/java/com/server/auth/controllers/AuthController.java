@@ -4,6 +4,7 @@ import com.server.auth.dtos.*;
 import com.server.auth.services.AuthService;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
+import com.server.common.enums.ApiMessage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,13 +23,21 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
   private final AuthService authService;
 
+  @PostMapping("/registration")
+  public ResponseEntity<ApiResponse<Object>> registerUser (
+    @Valid @RequestBody RegisterUserRequest request
+  ) {
+    authService.registerUser(request);
+    return ApiResponseBuilder.success(HttpStatus.CREATED, ApiMessage.AUTH_SIGNUP_EMAIL_SEND_SUCCESS.getMessage(), null);
+  }
+
   @PostMapping("/login-with-email-verification-token")
   @Operation(summary = "Login a user")
   public ResponseEntity<ApiResponse<LoginResponse>> loginWithEmailVerificationToken(
     @Valid @RequestBody LoginWithEmailVerificationTokenRequest request
   ) {
     LoginResponse response = authService.loginWithUserVerificationToken(request);
-    return ApiResponseBuilder.success(HttpStatus.OK, "Now you are a verified user", response);
+    return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_USER_VERIFICATION_SUCCESS_MESSAGE.getMessage(), response);
   }
 
   @PostMapping("/login")
@@ -36,7 +45,7 @@ public class AuthController {
     @Valid @RequestBody LoginRequest request
   ) {
     LoginResponse response = authService.login(request);
-    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully Logged in", response);
+    return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_LOGIN_SUCCESS.getMessage(), response);
   }
 
   @PostMapping("/refresh")
@@ -45,6 +54,15 @@ public class AuthController {
     @RequestBody RefreshTokenRequest request
   ) {
     var accessToken = authService.refresh(request);
-    return ApiResponseBuilder.success(HttpStatus.OK, "New accessToken", new RefreshTokenResponse(accessToken));
+    return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_TOKEN_REFRESH_SUCCESS_MESSAGE.getMessage(), new RefreshTokenResponse(accessToken));
+  }
+
+  @PostMapping("/forgot-password")
+  @Operation(summary = "Forgot a user's password")
+  public ResponseEntity<ApiResponse<Void>> forgotPassword(
+    @Valid @RequestBody ForgotPasswordRequest request
+  ) {
+    authService.forgotPassword(request);
+    return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_RESET_PASSWORD_EMAIL_SEND_SUCCESS.getMessage(), null);
   }
 }

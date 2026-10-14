@@ -1,4 +1,4 @@
-package com.server.user.services;
+package com.server.auth.services;
 
 import com.server.user.entities.ResetPasswordRecords;
 import com.server.user.repositories.ResetPasswordRecordsRepository;

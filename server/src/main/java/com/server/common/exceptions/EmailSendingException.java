@@ -9,6 +9,6 @@ public class EmailSendingException extends RuntimeException {
   }
 
   public EmailSendingException() {
-    super(ApiMessage.SEND_FAIL_SIGNUP_EMAIL.getMessage());
+    super(ApiMessage.AUTH_SIGNUP_EMAIL_SEND_FAIL.getMessage());
   }
 }
