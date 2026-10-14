@@ -130,7 +130,14 @@ public class AuthService {
 
   public String refresh(RefreshTokenRequest request) {
     var userId = jwtService.validateTokenAndExtractTokenSubject(request.getRefreshToken());
-    var user = userService.getUserById(Long.parseLong(userId)).orElseThrow(() -> new NotFoundException("User not found"));
-    return jwtService.generateAccessToken(user).toString();
+    log.info("Validate token successfully and extract the token subject. User ID: {}", userId);
+
+    var user = userService.getUserById(Long.parseLong(userId)).orElseThrow(UserNotFoundException::new);
+    log.info("Validate the ID with user data.");
+
+    String newAccessToken = jwtService.generateAccessToken(user).toString();
+    log.info("New access token generated successfully. Token: {}", newAccessToken);
+
+    return newAccessToken;
   }
 }
