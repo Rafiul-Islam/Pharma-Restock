@@ -1,8 +1,6 @@
 package com.server.auth.controllers;
 
-import com.server.auth.dtos.LoginRequest;
-import com.server.auth.dtos.LoginResponse;
-import com.server.auth.dtos.LoginWithEmailVerificationTokenRequest;
+import com.server.auth.dtos.*;
 import com.server.auth.services.AuthService;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
@@ -39,5 +37,14 @@ public class AuthController {
   ) {
     LoginResponse response = authService.login(request);
     return ApiResponseBuilder.success(HttpStatus.OK, "Successfully Logged in", response);
+  }
+
+  @PostMapping("/refresh")
+  @Operation(summary = "Refresh a user's access token")
+  public ResponseEntity<ApiResponse<RefreshTokenResponse>> refresh(
+    @RequestBody RefreshTokenRequest request
+  ) {
+    var accessToken = authService.refresh(request);
+    return ApiResponseBuilder.success(HttpStatus.OK, "New accessToken", new RefreshTokenResponse(accessToken));
   }
 }

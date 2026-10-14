@@ -82,7 +82,7 @@ public class JwtService {
     return authHeader.replace("Bearer ", "");
   }
 
-  public String validateAndExtractEmailForSignupUserVerificationToken(String token) {
+  public String validateTokenAndExtractTokenSubject(String token) {
     return Jwts.parser()
       .verifyWith(jwtConfig.getSecretKey())
       .build()

@@ -1,9 +1,6 @@
 package com.server.auth.services;
 
-import com.server.auth.dtos.LoginRequest;
-import com.server.auth.dtos.LoginResponse;
-import com.server.auth.dtos.LoginWithEmailVerificationTokenRequest;
-import com.server.auth.dtos.SignupUserVerificationLinkValidateRequest;
+import com.server.auth.dtos.*;
 import com.server.auth.security.JwtService;
 import com.server.exceptions.NotFoundException;
 import com.server.user.dtos.UserDto;
@@ -62,7 +59,7 @@ public class AuthService {
 
   public void validateSignupUserVerificationToken(SignupUserVerificationLinkValidateRequest request) {
     try {
-      String email = jwtService.validateAndExtractEmailForSignupUserVerificationToken(request.getToken());
+      String email = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
       SignupVerificationRecords signupVerificationRecords = signupVerificationRecordsService.getByToken(request.getToken())
         .orElseThrow(() -> new NotFoundException("Signup user verification record not found"));
       log.info("Signup user verification record found for {}", email);
@@ -129,5 +126,11 @@ public class AuthService {
     response.setRefreshToken(refreshToken);
     log.info("Login response ready");
     return response;
+  }
+
+  public String refresh(RefreshTokenRequest request) {
+    var userId = jwtService.validateTokenAndExtractTokenSubject(request.getRefreshToken());
+    var user = userService.getUserById(Long.parseLong(userId)).orElseThrow(() -> new NotFoundException("User not found"));
+    return jwtService.generateAccessToken(user).toString();
   }
 }

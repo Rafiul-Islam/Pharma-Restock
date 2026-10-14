@@ -61,4 +61,8 @@ public class UserService {
   public void deleteByEmail(String email) {
     userRepository.deleteByEmail(email);
   }
+
+  public Optional<User> getUserById(Long userId) {
+    return userRepository.findById(userId);
+  }
 }

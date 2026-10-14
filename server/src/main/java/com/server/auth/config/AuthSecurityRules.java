@@ -14,6 +14,7 @@ public class AuthSecurityRules implements SecurityRules {
     registry
       .requestMatchers(HttpMethod.POST, "/auth/login-with-email-verification-token").permitAll()
       .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+      .requestMatchers(HttpMethod.POST, "/auth/refresh").permitAll()
       .requestMatchers(HttpMethod.DELETE, "/auth/**").authenticated();
   }
 }
