@@ -14,8 +14,8 @@ public class UserDto {
   private String email;
 
   @JsonIgnoreProperties({"permissions", "users"})
-  private Set<Role> roles;
+  private Set<RoleDto> roles;
 
   @JsonIgnoreProperties({"roles", "users"})
-  private Set<Permission> permissions;
+  private Set<PermissionDto> permissions;
 }
