@@ -1,6 +1,9 @@
 package com.server.auth.services;
 
 import com.server.auth.dtos.*;
+import com.server.auth.entities.ActiveToken;
+import com.server.auth.repositories.ActiveTokenRepository;
+import com.server.auth.security.Jwt;
 import com.server.auth.security.JwtService;
 import com.server.common.enums.ApiMessage;
 import com.server.exceptions.NotFoundException;
@@ -18,7 +21,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.Set;
+import java.util.UUID;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -33,6 +38,7 @@ public class AuthService {
   private final PasswordEncoder passwordEncoder;
   private final SignupEmailService signupEmailService;
   private final ResetPasswordEmailService resetPasswordEmailService;
+  private final ActiveTokenRepository activeTokenRepository;
 
   public Long getCurrentUserId() {
     return jwtService.getJwt().getUserId();
@@ -130,7 +136,7 @@ public class AuthService {
     signupVerificationRecordsService.deleteByToken(loginRequest.getToken());
     log.info("Delete user record from user email verification table");
 
-    var accessToken = jwtService.generateAccessToken(user).toString();
+    var accessToken = issueAccessToken(user);
     var refreshToken = jwtService.generateRefreshToken(user).toString();
     log.info("Generate user access token and refresh token");
 
@@ -147,10 +153,23 @@ public class AuthService {
     User user = userService.getUserByEmail(request.getEmail()).orElseThrow(UserNotFoundException::new);
     validateVerification(user);
 
-    var accessToken = jwtService.generateAccessToken(user).toString();
+    var accessToken = issueAccessToken(user);
     var refreshToken = jwtService.generateRefreshToken(user).toString();
 
     return getLoginResponse(user, accessToken, refreshToken);
+  }
+
+  private String issueAccessToken(User user) {
+    Jwt jwt = jwtService.generateAccessToken(user);
+    log.info("New access token generated: {}", jwt.toString());
+
+    UUID uuid = UUID.fromString(jwt.getJti());
+    LocalDateTime jwtExpiration = jwt.getExpiration();
+    ActiveToken activeToken = new ActiveToken(uuid, jwtExpiration);
+    ActiveToken savedActiveToken = activeTokenRepository.save(activeToken);
+    log.info("Saved Active Token Record: {}", savedActiveToken);
+
+    return jwt.toString();
   }
 
   private LoginResponse getLoginResponse(User user, String accessToken, String refreshToken) {
@@ -168,7 +187,7 @@ public class AuthService {
     var user = userService.getUserById(Long.parseLong(userId)).orElseThrow(UserNotFoundException::new);
     log.info("Validate the ID with user data.");
 
-    String newAccessToken = jwtService.generateAccessToken(user).toString();
+    String newAccessToken = issueAccessToken(user);
     log.info("New access token generated successfully. Token: {}", newAccessToken);
 
     return newAccessToken;

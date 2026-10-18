@@ -2,23 +2,22 @@ package com.server.auth.schedulers;
 
 import com.server.auth.repositories.ActiveTokenRepository;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
-public class TokenCleanupScheduler {
+public class ActiveTokenCleanupScheduler {
 
-  private static final Logger log = LoggerFactory.getLogger(TokenCleanupScheduler.class);
   private final ActiveTokenRepository activeTokenRepository;
 
-  // fixedRate = 3600000 ms
-  @Scheduled(fixedRate = 3600000)
+  @Scheduled(fixedRateString = "${spring.jwt.access-token-expiration-in-milliseconds}", initialDelay = 0)
   public void cleanupExpiredTokens() {
     activeTokenRepository.deleteExpiredTokens(LocalDateTime.now());
+    log.info("Active Token Cleanup Scheduler Working at {}", LocalDateTime.now());
   }
 }
