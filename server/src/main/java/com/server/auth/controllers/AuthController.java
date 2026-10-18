@@ -65,4 +65,13 @@ public class AuthController {
     authService.forgotPassword(request);
     return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_RESET_PASSWORD_EMAIL_SEND_SUCCESS.getMessage(), null);
   }
+
+  @PostMapping("/reset-password")
+  @Operation(summary = "Reset a user's password")
+  public ResponseEntity<ApiResponse<Void>> resetPassword(
+    @Valid @RequestBody ResetPasswordRequest request
+  ) {
+    authService.resetPassword(request);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Password reset successfully", null);
+  }
 }

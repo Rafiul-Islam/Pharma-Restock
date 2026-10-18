@@ -91,19 +91,4 @@ public class JwtService {
       .getPayload()
       .getSubject();
   }
-
-  public boolean isTokenExpired(String token) {
-    try {
-      Date expiration = Jwts.parser()
-        .verifyWith(jwtConfig.getSecretKey())
-        .build()
-        .parseSignedClaims(token)
-        .getPayload()
-        .getExpiration();
-
-      return expiration.before(new Date());
-    } catch (JwtException | IllegalArgumentException e) {
-      return true;
-    }
-  }
 }

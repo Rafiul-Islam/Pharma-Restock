@@ -4,10 +4,7 @@ import com.server.auth.dtos.*;
 import com.server.auth.security.JwtService;
 import com.server.common.enums.ApiMessage;
 import com.server.exceptions.NotFoundException;
-import com.server.user.entities.Permission;
-import com.server.user.entities.Role;
-import com.server.user.entities.SignupVerificationRecords;
-import com.server.user.entities.User;
+import com.server.user.entities.*;
 import com.server.user.exceptions.UserNotFoundException;
 import com.server.user.mappers.UserMapper;
 import jakarta.transaction.Transactional;
@@ -88,28 +85,33 @@ public class AuthService {
     userService.save(user);
   }
 
-  public void validateSignupUserVerificationToken(SignupUserVerificationLinkValidateRequest request) {
+  public void validateSignupUserVerificationToken(TokenValidateRequest request) {
     try {
       String email = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
+      if (!email.equals(request.getEmail())) {
+        log.info("Token email {} and user email {} are not same.", email, request.getEmail());
+        throw new IllegalArgumentException("Invalid signup user verification link");
+      }
       SignupVerificationRecords signupVerificationRecords = signupVerificationRecordsService.getByToken(request.getToken())
-        .orElseThrow(() -> new NotFoundException("Signup user verification record not found"));
+        .orElseThrow(() -> new NotFoundException("Invalid signup user verification link"));
       log.info("Signup user verification record found for {}", email);
 
       if (!signupVerificationRecords.getUserEmail().equals(email) || !signupVerificationRecords.getToken().equals(request.getToken())) {
-        log.error("Token {} or email {} does not match", request.getToken(), email);
-        throw new BadCredentialsException("Invalid signup user verification token");
+        log.error("Token {} or email {} does not match in signup email verification record", request.getToken(), email);
+        throw new BadCredentialsException("Invalid signup user verification link");
       }
 
     } catch (Exception e) {
       log.error("Invalid signup user verification token", e);
-      throw new IllegalArgumentException("Your signup email verification link is invalid");
+      throw new IllegalArgumentException("Invalid signup user verification link");
     }
   }
 
   @Transactional
   public LoginResponse loginWithUserVerificationToken(LoginWithEmailVerificationTokenRequest loginRequest) {
-    SignupUserVerificationLinkValidateRequest loginWithEmailVerificationTokenRequest = new SignupUserVerificationLinkValidateRequest();
+    TokenValidateRequest loginWithEmailVerificationTokenRequest = new TokenValidateRequest();
     loginWithEmailVerificationTokenRequest.setToken(loginRequest.getToken());
+    loginWithEmailVerificationTokenRequest.setEmail(loginRequest.getEmail());
     validateSignupUserVerificationToken(loginWithEmailVerificationTokenRequest);
     log.info("Signup user verification token validated successfully");
 
@@ -185,5 +187,55 @@ public class AuthService {
 
   private void validateVerification(User user) {
     if (!user.getIsVerified()) throw new AccessDeniedException(ApiMessage.AUTH_USER_NOT_VERIFIED_MESSAGE.getMessage());
+  }
+
+  public void validateResetPasswordToken(TokenValidateRequest request) {
+    try {
+      String token = request.getToken();
+      String userEmail = request.getEmail();
+      String email = jwtService.validateTokenAndExtractTokenSubject(token);
+
+      if (!email.equals(request.getEmail())) {
+        log.info("Token email {} and user email {} are not same.", email, userEmail);
+        throw new IllegalArgumentException("Invalid reset password link");
+      }
+
+      ResetPasswordRecords resetPasswordRecords = resetPasswordRecordsService.getByToken(token).orElseThrow(() -> new IllegalArgumentException("Invalid reset password link"));
+      log.info("Reset password record found for {}", email);
+
+      if (!resetPasswordRecords.getUserEmail().equals(email) || !resetPasswordRecords.getToken().equals(token)) {
+        log.error("Token {} or email {} does not match in reset password record", token, email);
+        throw new IllegalArgumentException("Invalid reset password link");
+      }
+
+    } catch (Exception e) {
+      log.error("Invalid reset password token", e);
+      throw new IllegalArgumentException("Invalid reset password link");
+    }
+  }
+
+  @Transactional
+  public void resetPassword(ResetPasswordRequest request) {
+    validatePasswordsEquality(request.getNewPassword(), request.getConfirmPassword());
+    log.info("Passwords validated successfully");
+
+    validateResetPasswordToken(new TokenValidateRequest(request.getToken(), request.getEmail()));
+    log.info("Reset password token validated successfully");
+
+    String userEmail = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
+    User existingUser = userService.getUserByEmail(userEmail).orElseThrow(() -> new BadCredentialsException("Invalid reset password token"));
+    existingUser.setPassword(passwordEncoder.encode(request.getNewPassword()));
+    userService.save(existingUser);
+    log.info("Password reset successfully for {}", userEmail);
+
+    resetPasswordRecordsService.deleteByToken(request.getToken());
+    log.info("Reset password record deleted for {}", userEmail);
+  }
+
+  private void validatePasswordsEquality(String password, String confirmPassword) {
+    if (!password.equals(confirmPassword)) {
+      log.error("'{}' and '{}' Passwords do not match", password, confirmPassword);
+      throw new IllegalArgumentException("Passwords do not match");
+    }
   }
 }

@@ -17,6 +17,7 @@ public class AuthSecurityRules implements SecurityRules {
       .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
       .requestMatchers(HttpMethod.POST, "/auth/refresh").permitAll()
       .requestMatchers(HttpMethod.POST, "/auth/forgot-password").permitAll()
+      .requestMatchers(HttpMethod.POST, "/auth/reset-password").permitAll()
       .requestMatchers(HttpMethod.DELETE, "/auth/**").authenticated();
   }
 }
