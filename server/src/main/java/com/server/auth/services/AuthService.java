@@ -61,13 +61,7 @@ public class AuthService {
   }
 
   public User getCurrentUser() {
-    User user = new User();
-    user.setId(getCurrentUserId());
-    user.setName(getCurrentUserName());
-    user.setEmail(getCurrentUserEmail());
-    user.setRoles(getCurrentUserRoles());
-    user.setPermissions(getCurrentUserPermissions());
-    return user;
+    return userService.getUserById(getCurrentUserId()).orElseThrow(UserNotFoundException::new);
   }
 
   public void registerUser(RegisterUserRequest request) {

@@ -158,9 +158,12 @@ CREATE TABLE shops
     city       VARCHAR(255) NOT NULL,
     district   VARCHAR(255) NOT NULL,
     address    TEXT         NOT NULL,
+    created_by BIGINT       NOT NULL,
     created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    is_deleted BOOLEAN DEFAULT FALSE
+    is_deleted BOOLEAN DEFAULT FALSE,
+
+    CONSTRAINT shops_created_by_fk FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE CASCADE
 );
 
 CREATE TABLE user_shops

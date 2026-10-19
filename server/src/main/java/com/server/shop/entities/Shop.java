@@ -22,8 +22,8 @@ import java.util.Set;
 @ToString(exclude = "users")
 @AllArgsConstructor
 @NoArgsConstructor
-@SQLDelete(sql = "UPDATE shops SET is_deleted = 1 WHERE id = ?")
-@SQLRestriction("is_deleted = 0")
+@SQLDelete(sql = "UPDATE shops SET is_deleted = true WHERE id = ?")
+@SQLRestriction("is_deleted = false")
 @Entity
 @Table(name = "shops")
 public class Shop extends BaseEntity {
@@ -49,7 +49,7 @@ public class Shop extends BaseEntity {
   private String address;
 
   @Column(name = "created_by")
-  private String createdBy;
+  private Long createdBy;
 
   @ManyToMany(mappedBy = "shops")
   @Builder.Default
