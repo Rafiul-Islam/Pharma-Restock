@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Set;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -17,6 +19,16 @@ public class ShopService {
   private final ShopRepository shopRepository;
   private final AuthService authService;
   private final ShopMapper shopMapper;
+
+  public Set<Shop> getOwnShops() {
+    User currentUser = authService.getCurrentUser();
+
+    log.info("Fetching shops for user ID: {}", currentUser.getId());
+    Set<Shop> shops = currentUser.getShops();
+    log.info("Successfully retrieved {} shops for user ID: {}", shops != null ? shops.size() : 0, currentUser.getId());
+
+    return shops;
+  }
 
   public Shop createShop(ShopCreateRequest request) {
     User currentUser = authService.getCurrentUser();

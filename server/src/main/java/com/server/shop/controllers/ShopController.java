@@ -11,10 +11,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Set;
 
 @RestController
 @RequiredArgsConstructor
@@ -22,6 +21,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class ShopController {
   private final ShopService shopService;
   private final ShopMapper shopMapper;
+
+  @GetMapping
+  public ResponseEntity<ApiResponse<Set<ShopDto>>> getOwnShops() {
+    Set<Shop> shops = shopService.getOwnShops();
+    Set<ShopDto> shopDtos = shopMapper.toDtoList(shops);
+    return ApiResponseBuilder.success(HttpStatus.OK, "All shops", shopDtos);
+  }
 
   @PostMapping
   public ResponseEntity<ApiResponse<ShopDto>> createShop(
