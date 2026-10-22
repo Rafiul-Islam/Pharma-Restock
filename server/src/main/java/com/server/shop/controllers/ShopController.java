@@ -32,7 +32,7 @@ public class ShopController {
   public ResponseEntity<ApiResponse<Set<ShopDto>>> getOwnShops() {
     Set<Shop> shops = shopService.getOwnShops();
     Set<ShopDto> shopDtos = shopMapper.toDtoList(shops);
-    return ApiResponseBuilder.success(HttpStatus.OK, "All shops", shopDtos);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Your all shops", shopDtos);
   }
 
   @PostMapping
@@ -51,5 +51,14 @@ public class ShopController {
   ) {
     shopService.addShopEmployee(shopId, request);
     return ApiResponseBuilder.success(HttpStatus.OK, "Employee added successfully", null);
+  }
+
+  @GetMapping("/{shopId}/employees")
+  public ResponseEntity<ApiResponse<Set<UserDto>>> getShopEmployees(
+    @PathVariable Long shopId
+  ) {
+    Set<User> shopEmployees = shopService.getShopEmployees(shopId);
+    Set<UserDto> userDtos = userMapper.toDtoList(shopEmployees);
+    return ApiResponseBuilder.success(HttpStatus.OK, "All employees of shop ID " + shopId, userDtos);
   }
 }

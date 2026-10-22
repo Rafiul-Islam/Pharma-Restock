@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -86,14 +87,26 @@ public class ShopService {
     userService.save(user);
   }
 
+  public Set<User> getShopEmployees(Long shopId) {
+    User currentUser = authService.getCurrentUser();
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    Shop existingShop = shopRepository.findById(shopId).orElseThrow(() -> new NotFoundException("Shop not found"));
+    Set<User> shopEmployees = existingShop.getUsers();
+
+    com.server.user.entities.Role shopOwnerRole = userService.getRoleByName(Role.SHOP_OWNER);
+
+    if (!currentUser.hasRole(shopOwnerRole)) {
+      return shopEmployees.stream().
+        filter(emp -> !emp.hasRole(shopOwnerRole))
+        .collect(Collectors.toSet());
+    }
+
+    return shopEmployees;
+  }
+
   private void validateShopEmployeeCreationAuthorization(User currentUser, Long shopId, String roleOfAddedEmployee) {
-    currentUser.getShops().stream()
-      .filter(shop -> shop.getId().equals(shopId))
-      .findAny()
-      .orElseThrow(() -> {
-        log.warn("User Id {} try to add employee to Shop Id {}. Which is not his/her shop", currentUser.getId(), shopId);
-        return new AuthorizationException();
-      });
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
 
     com.server.user.entities.Role shopOwnerRole = userService.getRoleByName(Role.SHOP_OWNER);
     if (roleOfAddedEmployee.equals(Role.SHOP_OWNER.name()) && !currentUser.hasRole(shopOwnerRole)){
@@ -107,4 +120,13 @@ public class ShopService {
     }
   }
 
+  private static void validateDoesCurrentUserBelongsToTheShop(User currentUser, Long shopId) {
+    currentUser.getShops().stream()
+      .filter(shop -> shop.getId().equals(shopId))
+      .findAny()
+      .orElseThrow(() -> {
+        log.warn("User Id {} try to add employee to Shop Id {}. Which is not his/her shop", currentUser.getId(), shopId);
+        return new AuthorizationException();
+      });
+  }
 }

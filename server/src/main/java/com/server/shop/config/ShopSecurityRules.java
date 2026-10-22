@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 public class ShopSecurityRules implements SecurityRules {
   private static final String[] CAN_CREATE_SHOP_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name()};
   private static final String[] CAN_CREATE_SHOP_EMPLOYEE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
+  private static final String[] CAN_READ_SHOP_EMPLOYEE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
 
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
@@ -28,6 +29,12 @@ public class ShopSecurityRules implements SecurityRules {
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_SHOP_EMPLOYEE_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_EMPLOYEE_CREATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.GET, "/shops/*/employees").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_EMPLOYEE_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_EMPLOYEE_READ_All.name())
         )
       )
       .requestMatchers("/shops/**").authenticated();

@@ -16,7 +16,7 @@ import java.util.Set;
 @Mapper(componentModel = "spring")
 public interface UserMapper {
   UserDto toDto(User user);
-  List<UserDto> toDtoList(List<User> users);
+  Set<UserDto> toDtoList(Set<User> users);
   Set<RoleDto> toRoleDtoList(Set<Role> roles);
   Set<PermissionDto> toPermissionDtoList(Set<Permission> permissions);
   User toEntity(UserRegistrationRequest request);
