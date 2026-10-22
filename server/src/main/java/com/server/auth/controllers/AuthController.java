@@ -25,7 +25,7 @@ public class AuthController {
 
   @PostMapping("/registration")
   public ResponseEntity<ApiResponse<Object>> registerUser (
-    @Valid @RequestBody RegisterUserRequest request
+    @Valid @RequestBody UserRegistrationRequest request
   ) {
     authService.registerUser(request);
     return ApiResponseBuilder.success(HttpStatus.CREATED, ApiMessage.AUTH_SIGNUP_EMAIL_SEND_SUCCESS.getMessage(), null);

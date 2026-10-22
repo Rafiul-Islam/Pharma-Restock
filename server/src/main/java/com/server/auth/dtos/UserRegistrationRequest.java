@@ -5,7 +5,7 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
-public class RegisterUserRequest {
+public class UserRegistrationRequest {
   @NotBlank(message = "Name is required" )
   @Size(min = 3, max = 255, message = "Name must be 3 to 255 characters long" )
   private String name;

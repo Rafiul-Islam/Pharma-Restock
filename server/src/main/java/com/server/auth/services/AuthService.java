@@ -64,7 +64,7 @@ public class AuthService {
     return userService.getUserById(getCurrentUserId()).orElseThrow(UserNotFoundException::new);
   }
 
-  public void registerUser(RegisterUserRequest request) {
+  public void registerUser(UserRegistrationRequest request) {
     String email = request.getEmail();
     userService.getUserByEmail(email).ifPresent((user) -> {
       throw new RuntimeException(ApiMessage.AUTH_USER_EMAIL_DUPLICATION_MESSAGE.getMessage());

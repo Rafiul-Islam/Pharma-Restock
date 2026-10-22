@@ -167,9 +167,9 @@ INSERT INTO medicines (id, name, power, company_id) VALUES
 (50, 'Zymax', 500, 5);
 
 -- Insert Users
-INSERT INTO users (id, name, email, password, is_verified, verified_by, verified_at) VALUES
-(1, 'Super Admin Owner', 'superadmin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, 'SYSTEM', CURRENT_TIMESTAMP),
-(2, 'System Platform Admin', 'admin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, 'superadmin@system.com', CURRENT_TIMESTAMP);
+INSERT INTO users (id, name, email, password, is_verified, added_by, verified_at) VALUES
+(1, 'Super Admin Owner', 'superadmin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, '1', CURRENT_TIMESTAMP),
+(2, 'System Platform Admin', 'admin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, '1', CURRENT_TIMESTAMP);
 
 -- Assign Roles to Users
 INSERT INTO user_roles (user_id, role_id) VALUES

@@ -45,9 +45,8 @@ public class User extends BaseEntity {
   @ColumnDefault("false")
   private Boolean isVerified = false;
 
-  @LastModifiedBy
-  @Column(name = "verified_by")
-  private String verifiedBy;
+  @Column(name = "added_by")
+  private Long addedBy;
 
   @LastModifiedDate
   @Column(name = "verified_at")

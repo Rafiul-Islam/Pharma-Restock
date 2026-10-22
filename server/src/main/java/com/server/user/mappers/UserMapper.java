@@ -1,7 +1,8 @@
 package com.server.user.mappers;
 
 import com.server.auth.dtos.LoginResponse;
-import com.server.auth.dtos.RegisterUserRequest;
+import com.server.auth.dtos.UserRegistrationRequest;
+import com.server.shop.dtos.AddShopEmployeeRequest;
 import com.server.user.dtos.*;
 import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
@@ -18,7 +19,8 @@ public interface UserMapper {
   List<UserDto> toDtoList(List<User> users);
   Set<RoleDto> toRoleDtoList(Set<Role> roles);
   Set<PermissionDto> toPermissionDtoList(Set<Permission> permissions);
-  User toEntity(RegisterUserRequest request);
+  User toEntity(UserRegistrationRequest request);
+  User toEntity(AddShopEmployeeRequest request);
   void updateEntity(UpdateUserRequest request, @MappingTarget User user);
   LoginResponse convertTo(User user, @MappingTarget LoginResponse loginResponse);
 }
