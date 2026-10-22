@@ -34,7 +34,7 @@ public class ShopSecurityRules implements SecurityRules {
       .requestMatchers(HttpMethod.GET, "/shops/*/employees").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_EMPLOYEE_ROLES),
-          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_EMPLOYEE_READ_All.name())
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_EMPLOYEE_READ_ALL.name())
         )
       )
       .requestMatchers("/shops/**").authenticated();

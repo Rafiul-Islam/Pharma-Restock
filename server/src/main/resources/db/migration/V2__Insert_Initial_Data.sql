@@ -10,26 +10,26 @@ INSERT INTO roles (id, name, label) VALUES
 -- Insert Permissions
 INSERT INTO permissions (id, name, label) VALUES
 (1, 'USER_CREATE', 'Create User'),
-(2, 'USER_READ_All', 'Read All Users'),
+(2, 'USER_READ_ALL', 'Read All Users'),
 (3, 'USER_READ_SINGLE_OWN', 'Read Own User'),
 (4, 'USER_READ_SINGLE_OTHER', 'Read Other User'),
 (5, 'USER_UPDATE', 'Update User'),
 (6, 'USER_DELETE', 'Delete User'),
 (7, 'SHOP_CREATE', 'Create Shop'),
-(8, 'SHOP_READ_All', 'Read All Shops'),
+(8, 'SHOP_READ_ALL', 'Read All Shops'),
 (9, 'SHOP_READ_SINGLE_OWN', 'Read Own Shop'),
 (10, 'SHOP_READ_SINGLE_OTHER', 'Read Other Shop'),
 (11, 'SHOP_UPDATE', 'Update Shop'),
 (12, 'SHOP_DELETE', 'Delete Shop'),
 (13, 'SHOP_VERIFY', 'Verify Shop'),
 (14, 'SHOP_EMPLOYEE_CREATE', 'Create Shop Employee'),
-(15, 'SHOP_EMPLOYEE_READ_All', 'Read All Shop Employees'),
+(15, 'SHOP_EMPLOYEE_READ_ALL', 'Read All Shop Employees'),
 (16, 'SHOP_EMPLOYEE_READ_SINGLE_OWN', 'Read Own Shop Employee'),
 (17, 'SHOP_EMPLOYEE_READ_SINGLE_OTHER', 'Read Other Shop Employee'),
 (18, 'SHOP_EMPLOYEE_UPDATE', 'Update Shop Employee'),
 (19, 'SHOP_EMPLOYEE_DELETE', 'Delete Shop Employee'),
 (20, 'SHOP_ORDER_CREATE', 'Create Shop Order'),
-(21, 'SHOP_ORDER_READ_All', 'Read All Shop Orders'),
+(21, 'SHOP_ORDER_READ_ALL', 'Read All Shop Orders'),
 (22, 'SHOP_ORDER_READ_SINGLE', 'Read Single Shop Order'),
 (23, 'SHOP_ORDER_UPDATE', 'Update Shop Order'),
 (24, 'SHOP_ORDER_DELETE', 'Delete Shop Order'),
@@ -37,13 +37,13 @@ INSERT INTO permissions (id, name, label) VALUES
 (26, 'SHOP_ORDER_VERIFY', 'Verify Shop Order'),
 (27, 'SHOP_ORDER_DELIVER', 'Mark Shop Order Delivered'),
 (28, 'MEDICINE_COMPANY_CREATE', 'Create Medicine Company'),
-(29, 'MEDICINE_COMPANY_READ_All', 'Read All Medicine Companies'),
+(29, 'MEDICINE_COMPANY_READ_ALL', 'Read All Medicine Companies'),
 (30, 'MEDICINE_COMPANY_READ_SINGLE_OWN', 'Read Own Medicine Company'),
 (31, 'MEDICINE_COMPANY_READ_SINGLE_OTHER', 'Read Other Medicine Company'),
 (32, 'MEDICINE_COMPANY_UPDATE', 'Update Medicine Company'),
 (33, 'MEDICINE_COMPANY_DELETE', 'Delete Medicine Company'),
 (34, 'MEDICINE_CREATE', 'Create Medicine'),
-(35, 'MEDICINE_READ_All', 'Read All Medicines'),
+(35, 'MEDICINE_READ_ALL', 'Read All Medicines'),
 (36, 'MEDICINE_READ_SINGLE_OWN', 'Read Own Medicine'),
 (37, 'MEDICINE_READ_SINGLE_OTHER', 'Read Other Medicine'),
 (38, 'MEDICINE_UPDATE', 'Update Medicine'),
@@ -58,21 +58,21 @@ SELECT 1, p.id, TRUE FROM permissions p;
 INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role)
 SELECT 2, p.id, TRUE FROM permissions p WHERE p.id BETWEEN 2 AND 39;
 
--- SHOP_OWNER
+-- SHOP_OWNER (Catalog mutations removed, read-only kept)
 INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALUES
 (3, 3, TRUE), (3, 5, TRUE), (3, 7, TRUE), (3, 9, TRUE), (3, 11, TRUE),
 (3, 14, TRUE), (3, 15, TRUE), (3, 16, TRUE), (3, 18, TRUE), (3, 19, TRUE),
 (3, 20, TRUE), (3, 21, TRUE), (3, 22, TRUE), (3, 23, TRUE), (3, 24, TRUE), (3, 25, TRUE), (3, 26, TRUE), (3, 27, TRUE),
-(3, 28, TRUE), (3, 29, TRUE), (3, 30, TRUE), (3, 32, TRUE), (3, 33, TRUE),
-(3, 34, TRUE), (3, 35, TRUE), (3, 36, TRUE), (3, 38, TRUE), (3, 39, TRUE);
+(3, 29, TRUE), (3, 30, TRUE),
+(3, 35, TRUE), (3, 36, TRUE);
 
--- SHOP_MANAGER
+-- SHOP_MANAGER (Catalog mutations removed, read-only kept, submit order kept)
 INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALUES
 (4, 3, TRUE), (4, 5, TRUE), (4, 9, TRUE),
 (4, 14, TRUE), (4, 15, TRUE), (4, 16, TRUE), (4, 18, TRUE),
 (4, 20, TRUE), (4, 21, TRUE), (4, 22, TRUE), (4, 23, TRUE), (4, 25, TRUE), (4, 26, TRUE), (4, 27, TRUE),
-(4, 28, TRUE), (4, 29, TRUE), (4, 30, TRUE), (4, 32, TRUE),
-(4, 34, TRUE), (4, 35, TRUE), (4, 36, TRUE), (4, 38, TRUE);
+(4, 29, TRUE), (4, 30, TRUE),
+(4, 35, TRUE), (4, 36, TRUE);
 
 -- SHOP_SALESPERSON_MANAGER
 INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALUES
@@ -168,8 +168,8 @@ INSERT INTO medicines (id, name, power, company_id) VALUES
 
 -- Insert Users
 INSERT INTO users (id, name, email, password, is_verified, added_by, verified_at) VALUES
-(1, 'Super Admin Owner', 'superadmin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, '1', CURRENT_TIMESTAMP),
-(2, 'System Platform Admin', 'admin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, '1', CURRENT_TIMESTAMP);
+(1, 'Super Admin Owner', 'superadmin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, 1, CURRENT_TIMESTAMP),
+(2, 'System Platform Admin', 'admin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, 1, CURRENT_TIMESTAMP);
 
 -- Assign Roles to Users
 INSERT INTO user_roles (user_id, role_id) VALUES
