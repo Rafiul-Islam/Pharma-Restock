@@ -10,6 +10,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @RequiredArgsConstructor
 @Service
 public class MedicineCompanyService {
@@ -32,5 +34,9 @@ public class MedicineCompanyService {
     log.info("Medicine company created successfully with ID: {} and Name: '{}'", savedMedicineCompany.getId(), savedMedicineCompany.getName());
 
     return savedMedicineCompany;
+  }
+
+  public Optional<MedicineCompany> getById(Long companyId) {
+    return medicineCompanyRepository.findById(companyId);
   }
 }

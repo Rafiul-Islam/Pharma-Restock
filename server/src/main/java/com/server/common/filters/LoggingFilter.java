@@ -1,6 +1,5 @@
 package com.server.common.filters;
 
-import com.server.auth.services.AuthService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,12 +13,6 @@ import java.io.IOException;
 @Slf4j
 @Component
 public class LoggingFilter extends OncePerRequestFilter {
-  private final AuthService authService;
-
-  public LoggingFilter(AuthService authService) {
-    this.authService = authService;
-  }
-
   @Override
   protected void doFilterInternal(
     HttpServletRequest request,
@@ -27,8 +20,7 @@ public class LoggingFilter extends OncePerRequestFilter {
     FilterChain filterChain
   ) throws ServletException, IOException {
 
-    String currentUserEmail = authService.getCurrentUserEmail() != null ? authService.getCurrentUserEmail() : "Unknown";
-    log.info("Request: {} {} By User {}", request.getMethod(), request.getRequestURI(), currentUserEmail);
+    log.info("Request: {} {}", request.getMethod(), request.getRequestURI());
     filterChain.doFilter(request, response);
     log.info("Response: {} {} -> {}", request.getMethod(), request.getRequestURI(), response.getStatus());
 
