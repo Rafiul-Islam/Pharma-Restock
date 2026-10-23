@@ -1,0 +1,48 @@
+package com.server.medicine.entities;
+
+import com.server.common.entities.BaseEntity;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "medicine_companies")
+public class MedicineCompany extends BaseEntity {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id")
+  private Long id;
+
+  @Column(name = "name")
+  private String name;
+
+  @Column(name = "email")
+  private String email;
+
+  @Column(name = "website")
+  private String website;
+
+  @Column(name = "phone_number")
+  private String phoneNumber;
+
+  @Column(name = "office_address")
+  private String officeAddress;
+
+  @OneToMany(mappedBy = "company", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
+  private Set<Medicine> medicines = new HashSet<>();
+
+  public void addMedicine(Medicine medicine) {
+    this.medicines.add(medicine);
+    medicine.setCompany(this);
+  }
+
+  public void removeMedicine(Medicine medicine) {
+    this.medicines.remove(medicine);
+    medicine.setCompany(null);
+  }
+}

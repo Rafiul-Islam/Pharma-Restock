@@ -105,7 +105,7 @@ public class SignupEmailService {
     existing.ifPresent(record -> {
       if (record.getExpiresAt().isBefore(LocalDateTime.now())) {
         log.info("Signup user verification record expired for {}", email);
-        userRepository.deleteById(userId);
+        userRepository.deleteByEmail(email);
         log.info("User with email {} deleted successfully", email);
         signupVerificationRecordsService.deleteByToken(record.getToken());
         log.info("Signup user verification record deleted for {}", email);

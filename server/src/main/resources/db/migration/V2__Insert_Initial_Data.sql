@@ -98,12 +98,13 @@ INSERT INTO medicine_restock_order_statuses (id, name, label) VALUES
 (5, 'CANCELLED', 'Cancelled');
 
 -- Insert Pharmaceutical Companies
-INSERT INTO medicine_companies (id, name, office_address) VALUES
-(1, 'Square Pharmaceuticals Ltd.', 'Square Centre, 48 Mohakhali C/A, Dhaka-1212'),
-(2, 'Incepta Pharmaceuticals Ltd.', '40 Shahid Tajuddin Sarani, Tejgaon I/A, Dhaka-1208'),
-(3, 'Beximco Pharmaceuticals Ltd.', '19 Dhanmondi R/A, Road No. 7, Dhaka-1205'),
-(4, 'Renata Limited', 'Plot # 1, Milk Vita Road, Section 7, Mirpur, Dhaka-1216'),
-(5, 'Healthcare Pharmaceuticals Ltd.', 'Nasir Uddin Tower, 104 Kakrail, Dhaka-1000');
+INSERT INTO medicine_companies (id, name, email, website, phone_number, office_address)
+VALUES
+    (1, 'Square Pharmaceuticals Ltd.', 'info@squaregroup.com', 'https://www.squarepharma.com.bd', '+880-2-9859007', 'Square Centre, 48 Mohakhali C/A, Dhaka-1212'),
+    (2, 'Incepta Pharmaceuticals Ltd.', 'info@inceptapharma.com', 'https://www.inceptapharma.com', '+880-222-4498130', '40 Shahid Tajuddin Sarani, Tejgaon I/A, Dhaka-1208'),
+    (3, 'Beximco Pharmaceuticals Ltd.', 'info@bpl.net', 'https://www.beximcopharma.com', '+880-2-58611001', '19 Dhanmondi R/A, Road No. 7, Dhaka-1205'),
+    (4, 'Renata Limited', 'info@renata-ltd.com', 'https://www.renata-ltd.com', '+880-2-8001450', 'Plot # 1, Milk Vita Road, Section 7, Mirpur, Dhaka-1216'),
+    (5, 'Healthcare Pharmaceuticals Ltd.', 'info@hplbd.com', 'https://www.hplbd.com', '+880-2-9632175', 'Nasir Trade Centre, 89 Bir Uttam C.R. Datta Road, Dhaka-1205');
 
 INSERT INTO medicines (id, name, power, company_id) VALUES
 -- Square Pharmaceuticals Ltd. (Company ID: 1)
@@ -165,11 +166,6 @@ INSERT INTO medicines (id, name, power, company_id) VALUES
 (48, 'Rosutin', 10, 5),
 (49, 'Coralcal-D', 500, 5),
 (50, 'Zymax', 500, 5);
-
--- Insert Users
-INSERT INTO users (id, name, email, password, is_verified, added_by, verified_at) VALUES
-(1, 'Super Admin Owner', 'superadmin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, 1, CURRENT_TIMESTAMP),
-(2, 'System Platform Admin', 'admin@system.com', '$2a$10$e8R6.pY8/7c7kH13pUfO8.p44XwH/uXoQzE0gXz8Y0bY0bY0bY0bY', TRUE, 1, CURRENT_TIMESTAMP);
 
 -- Assign Roles to Users
 INSERT INTO user_roles (user_id, role_id) VALUES
