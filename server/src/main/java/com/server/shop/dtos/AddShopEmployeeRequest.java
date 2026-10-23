@@ -1,7 +1,7 @@
 package com.server.shop.dtos;
 
 import com.server.user.enums.Role;
-import com.server.validations.LowerCase;
+import com.server.common.validations.LowerCase;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.*;

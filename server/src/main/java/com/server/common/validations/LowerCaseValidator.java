@@ -1,4 +1,4 @@
-package com.server.validations;
+package com.server.common.validations;
 
 import jakarta.validation.ConstraintValidator;
 

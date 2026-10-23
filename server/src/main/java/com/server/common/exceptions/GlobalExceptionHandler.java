@@ -1,5 +1,8 @@
-package com.server.exceptions;
+package com.server.common.exceptions;
 
+import com.server.auth.exceptions.AuthenticationException;
+import com.server.auth.exceptions.AuthorizationException;
+import com.server.auth.exceptions.DuplicateEmailException;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
 import com.server.user.exceptions.InvalidPasswordException;

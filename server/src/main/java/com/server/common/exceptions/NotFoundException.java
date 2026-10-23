@@ -1,4 +1,4 @@
-package com.server.exceptions;
+package com.server.common.exceptions;
 
 public class NotFoundException extends RuntimeException {
   public NotFoundException(String message) {

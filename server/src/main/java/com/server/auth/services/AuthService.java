@@ -6,7 +6,7 @@ import com.server.auth.repositories.ActiveTokenRepository;
 import com.server.auth.security.Jwt;
 import com.server.auth.security.JwtService;
 import com.server.common.enums.ApiMessage;
-import com.server.exceptions.NotFoundException;
+import com.server.common.exceptions.NotFoundException;
 import com.server.user.entities.*;
 import com.server.user.exceptions.UserNotFoundException;
 import com.server.user.mappers.UserMapper;

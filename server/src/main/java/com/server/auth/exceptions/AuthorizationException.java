@@ -1,4 +1,4 @@
-package com.server.exceptions;
+package com.server.auth.exceptions;
 
 public class AuthorizationException extends RuntimeException {
   public AuthorizationException(String message) {

@@ -1,6 +1,6 @@
 package com.server.auth.dtos;
 
-import com.server.validations.LowerCase;
+import com.server.common.validations.LowerCase;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;

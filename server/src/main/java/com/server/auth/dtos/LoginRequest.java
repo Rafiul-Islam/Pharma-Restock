@@ -1,6 +1,6 @@
 package com.server.auth.dtos;
 
-import com.server.validations.LowerCase;
+import com.server.common.validations.LowerCase;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 

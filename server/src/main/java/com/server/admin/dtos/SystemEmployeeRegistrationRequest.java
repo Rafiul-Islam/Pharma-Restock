@@ -1,7 +1,6 @@
 package com.server.admin.dtos;
 
-import com.server.user.enums.Role;
-import com.server.validations.LowerCase;
+import com.server.common.validations.LowerCase;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 

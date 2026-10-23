@@ -1,18 +1,15 @@
 package com.server.auth.services;
 
 import com.server.common.enums.ApiMessage;
-import com.server.exceptions.AuthorizationException;
+import com.server.auth.exceptions.AuthorizationException;
 import com.server.user.dtos.ChangePasswordRequest;
 import com.server.user.entities.Role;
 import com.server.user.entities.User;
 import com.server.user.exceptions.UserNotFoundException;
 import com.server.user.repositories.RoleRepository;
 import com.server.user.repositories.UserRepository;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
