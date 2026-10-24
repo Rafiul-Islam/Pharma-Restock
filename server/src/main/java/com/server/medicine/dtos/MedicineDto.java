@@ -4,7 +4,8 @@ import lombok.Data;
 
 @Data
 public class MedicineDto {
-  private final Long id;
-  private final String name;
-  private final Integer power;
+  private Long id;
+  private String name;
+  private Integer power;
+  private String company;
 }

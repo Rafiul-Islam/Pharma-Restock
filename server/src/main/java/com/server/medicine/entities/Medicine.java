@@ -24,5 +24,4 @@ public class Medicine extends BaseEntity {
   @ManyToOne
   @JoinColumn(name = "company_id")
   private MedicineCompany company;
-
 }
