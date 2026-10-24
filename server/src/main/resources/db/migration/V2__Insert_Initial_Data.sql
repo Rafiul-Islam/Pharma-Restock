@@ -167,23 +167,6 @@ INSERT INTO medicines (id, name, power, company_id) VALUES
 (49, 'Coralcal-D', 500, 5),
 (50, 'Zymax', 500, 5);
 
--- Assign Roles to Users
-INSERT INTO user_roles (user_id, role_id) VALUES
-(1, 1),
-(2, 2);
-
--- Assign User Permissions
-INSERT INTO user_permissions (user_id, permission_id)
-SELECT 1, id FROM permissions;
-
-INSERT INTO user_permissions (user_id, permission_id)
-SELECT 2, id FROM permissions WHERE id BETWEEN 2 AND 39;
-
--- Insert Addresses
-INSERT INTO addresses (street, city, state, zip, user_id) VALUES
-('Road 11, Block D, Banani', 'Dhaka', 'Dhaka Division', '1213', 1),
-('House 45, Sector 3, Uttara', 'Dhaka', 'Dhaka Division', '1230', 2);
-
 -- Sync Primary Key Sequence Values
 SELECT setval(pg_get_serial_sequence('roles', 'id'), (SELECT MAX(id) FROM roles));
 SELECT setval(pg_get_serial_sequence('permissions', 'id'), (SELECT MAX(id) FROM permissions));

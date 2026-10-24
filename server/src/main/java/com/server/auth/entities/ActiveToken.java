@@ -14,7 +14,7 @@ import java.util.UUID;
 @ToString
 @Getter
 @Setter
-@SQLDelete(sql = "UPDATE users SET is_deleted = true WHERE id = ?")
+@SQLDelete(sql = "UPDATE active_tokens SET is_deleted = true WHERE id = ?")
 @SQLRestriction("is_deleted = false")
 @Entity
 @Table(name = "active_tokens")

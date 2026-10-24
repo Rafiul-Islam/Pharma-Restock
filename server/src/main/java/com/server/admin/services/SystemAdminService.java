@@ -8,6 +8,7 @@ import com.server.common.enums.ApiMessage;
 import com.server.user.entities.User;
 import com.server.user.enums.Role;
 import com.server.user.mappers.UserMapper;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -50,6 +51,31 @@ public class SystemAdminService {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
+
+    userService.save(user);
+  }
+
+  @Transactional
+  public void addInitialSystemMember(SystemEmployeeRegistrationRequest request) {
+    String email = request.getEmail();
+    userService.getUserByEmail(email).ifPresent((user) -> {
+      throw new RuntimeException(ApiMessage.AUTH_USER_EMAIL_DUPLICATION_MESSAGE.getMessage());
+    });
+    User user = userMapper.toEntity(request);
+    user.setPassword(passwordEncoder.encode(user.getPassword()));
+    Role role = null;
+    try {
+      role = Role.valueOf(request.getRole());
+    }
+    catch (Exception e) {
+      throw new IllegalArgumentException("Invalid Role");
+    }
+    var roleEntity = userService.getRoleByName(role);
+    var rolePermissions = roleEntity.getPermissions();
+    user.addRole(roleEntity);
+    user.addPermissions(rolePermissions);
+    user.setAddedBy(1L);
+    user.setIsVerified(true);
 
     userService.save(user);
   }

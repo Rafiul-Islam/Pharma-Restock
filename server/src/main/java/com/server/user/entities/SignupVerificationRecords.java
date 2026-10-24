@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@SQLDelete(sql = "UPDATE users SET is_deleted = true WHERE id = ?")
+@SQLDelete(sql = "UPDATE signup_verification_records SET is_deleted = true WHERE id = ?")
 @SQLRestriction("is_deleted = false")
 @Entity
 @Table(name = "signup_verification_records")

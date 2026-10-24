@@ -53,3 +53,11 @@ app:
       sendVia: ${RESET_PASSWORD_EMAIL_SEND_VIA}
     jwt-token:
       expiration-in-seconds: ${SIGNUP_AND_RESET_PASSWORD_EMAIL_VERIFICATION_JWT_TOKEN_EXPIRATION_IN_SEC}
+    system-member:
+      super-admin:
+        email: ${SUPER_ADMIN_EMAIL}
+        password: ${SUPER_ADMIN_PASSWORD}
+      admin:
+        email: ${ADMIN_EMAIL}
+        password: ${ADMIN_PASSWORD}
+

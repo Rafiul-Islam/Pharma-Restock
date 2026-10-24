@@ -213,3 +213,26 @@ CREATE TABLE medicine_restock_order_statuses
     updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     is_deleted BOOLEAN               DEFAULT FALSE
 );
+
+CREATE TABLE medicine_restock_carts
+(
+    id         UUID                  DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,
+    created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN               DEFAULT FALSE
+);
+
+CREATE TABLE medicine_restock_cart_items
+(
+    id          BIGINT PRIMARY KEY,
+    cart_id     UUID         NOT NULL,
+    medicine_id BIGINT       NOT NULL,
+    quantity    INT                   DEFAULT 1 NOT NULL,
+    created_at  TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    is_deleted  BOOLEAN               DEFAULT FALSE,
+
+    CONSTRAINT medicine_restock_cart_items_cart_medicine_unique UNIQUE (cart_id, medicine_id),
+    CONSTRAINT medicine_restock_cart_items_carts_id_fk FOREIGN KEY (cart_id) REFERENCES medicine_restock_carts (id) ON DELETE CASCADE,
+    CONSTRAINT medicine_restock_cart_items_medicines_id_fk FOREIGN KEY (medicine_id) REFERENCES medicines (id) ON DELETE CASCADE
+);
