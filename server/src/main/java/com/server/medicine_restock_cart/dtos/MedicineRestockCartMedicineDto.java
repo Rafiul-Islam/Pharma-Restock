@@ -7,4 +7,5 @@ public class MedicineRestockCartMedicineDto {
   private Long id;
   private String name;
   private Integer power;
+  private String company;
 }

@@ -224,7 +224,7 @@ CREATE TABLE medicine_restock_carts
 
 CREATE TABLE medicine_restock_cart_items
 (
-    id          BIGINT PRIMARY KEY,
+    id          BIGSERIAL PRIMARY KEY,
     cart_id     UUID         NOT NULL,
     medicine_id BIGINT       NOT NULL,
     quantity    INT                   DEFAULT 1 NOT NULL,

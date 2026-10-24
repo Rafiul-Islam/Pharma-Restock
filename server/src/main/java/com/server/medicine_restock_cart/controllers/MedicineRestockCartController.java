@@ -2,11 +2,15 @@ package com.server.medicine_restock_cart.controllers;
 
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
+import com.server.medicine_restock_cart.dtos.AddItemToMedicineRestockCartRequest;
 import com.server.medicine_restock_cart.dtos.MedicineRestockCartDto;
+import com.server.medicine_restock_cart.dtos.MedicineRestockCartItemDto;
 import com.server.medicine_restock_cart.entities.MedicineRestockCart;
+import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import com.server.medicine_restock_cart.mappers.MedicineRestockCartMapper;
 import com.server.medicine_restock_cart.services.MedicineRestockCartService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,5 +49,15 @@ public class MedicineRestockCartController {
     MedicineRestockCart medicineRestockCart = medicineRestockCartService.save();
     MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
     return ApiResponseBuilder.success(HttpStatus.OK, "All medicine restock carts", medicineRestockCartDto);
+  }
+
+  @PostMapping("/{medicineRestockCartId}/medicine")
+  public ResponseEntity<ApiResponse<MedicineRestockCartItemDto>> addToCart(
+    @PathVariable UUID medicineRestockCartId,
+    @Valid @RequestBody AddItemToMedicineRestockCartRequest request
+  ) {
+    MedicineRestockCartItem medicineRestockCartItem = medicineRestockCartService.addItemToCart(medicineRestockCartId, request);
+    MedicineRestockCartItemDto medicineRestockCartItemDto = medicineRestockCartMapper.toDto(medicineRestockCartItem);
+    return ApiResponseBuilder.success(HttpStatus.CREATED, "Successfully add medicine to restock cart", medicineRestockCartItemDto);
   }
 }

@@ -37,6 +37,12 @@ public class MedicineRestockCartSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
         )
       )
+      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/medicine").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_ALL_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
+        )
+      )
       .requestMatchers("/medicine-restock-carts/**").authenticated();
   }
 }

@@ -6,11 +6,14 @@ import com.server.medicine.entities.Medicine;
 import com.server.medicine.entities.MedicineCompany;
 import com.server.medicine.exceptions.DuplicateMedicineCompanyException;
 import com.server.medicine.mappers.MedicineMapper;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -81,5 +84,9 @@ public class MedicineService {
       });
 
     medicineRepository.delete(existingMedicine);
+  }
+
+  public Optional<Medicine> getById(Long medicineId) {
+    return medicineRepository.findById(medicineId);
   }
 }

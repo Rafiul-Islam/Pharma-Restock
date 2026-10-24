@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class MedicineRestockCartItemDto {
-  private MedicineRestockCartMedicineDto medicines;
+  private MedicineRestockCartMedicineDto medicine;
   private int quantity;
 }

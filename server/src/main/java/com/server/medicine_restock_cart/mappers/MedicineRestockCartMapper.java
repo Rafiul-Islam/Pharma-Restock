@@ -1,7 +1,9 @@
 package com.server.medicine_restock_cart.mappers;
 
 import com.server.medicine_restock_cart.dtos.MedicineRestockCartDto;
+import com.server.medicine_restock_cart.dtos.MedicineRestockCartItemDto;
 import com.server.medicine_restock_cart.entities.MedicineRestockCart;
+import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -9,6 +11,12 @@ import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface MedicineRestockCartMapper {
-  MedicineRestockCartDto toDto (MedicineRestockCart medicineRestockCart);
+  @Mapping(target = "total", expression = "java(medicineRestockCart.getTotal())")
+  MedicineRestockCartDto toDto(MedicineRestockCart medicineRestockCart);
+
   List<MedicineRestockCartDto> toDtoList(List<MedicineRestockCart> medicineRestockCarts);
+
+  @Mapping(source = "medicine", target = "medicine")
+  @Mapping(source = "medicine.company.name", target = "medicine.company")
+  MedicineRestockCartItemDto toDto(MedicineRestockCartItem medicineRestockCartItem);
 }

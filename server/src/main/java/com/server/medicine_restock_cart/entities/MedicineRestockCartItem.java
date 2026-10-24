@@ -16,6 +16,7 @@ import org.hibernate.annotations.SQLRestriction;
 @Table(name = "medicine_restock_cart_items")
 public class MedicineRestockCartItem extends BaseEntity {
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "id")
   private Long id;
 
@@ -29,4 +30,9 @@ public class MedicineRestockCartItem extends BaseEntity {
 
   @Column(name = "quantity")
   private Integer quantity;
+
+  public void addToCart(MedicineRestockCart cart) {
+    this.cart = cart;
+    cart.getCartItems().add(this);
+  }
 }
