@@ -4,12 +4,16 @@ import com.server.common.entities.BaseEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Getter
 @Setter
+@SQLDelete(sql = "UPDATE medicine_companies SET is_deleted = true WHERE id = ?")
+@SQLRestriction("is_deleted = false")
 @Entity
 @Table(name = "medicine_companies")
 public class MedicineCompany extends BaseEntity {

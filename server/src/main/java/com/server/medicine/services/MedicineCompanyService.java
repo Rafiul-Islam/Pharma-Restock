@@ -1,6 +1,7 @@
 package com.server.medicine.services;
 
 import com.server.medicine.dtos.MedicineCompanyAddRequest;
+import com.server.medicine.dtos.MedicineCompanyUpdateRequest;
 import com.server.medicine.entities.MedicineCompany;
 import com.server.medicine.exceptions.DuplicateMedicineCompanyException;
 import com.server.medicine.mappers.MedicineCompanyMapper;
@@ -42,5 +43,33 @@ public class MedicineCompanyService {
 
   public List<MedicineCompany> getAll() {
     return medicineCompanyRepository.findAll();
+  }
+
+  public MedicineCompany updateMedicineCompany(Long medicineId, MedicineCompanyUpdateRequest request) {
+    log.info("Attempting to update medicine with ID: {}", medicineId);
+
+    MedicineCompany existingMedicine = medicineCompanyRepository.findById(medicineId)
+      .orElseThrow(() -> {
+        log.warn("Failed to update: Medicine not found with ID: {}", medicineId);
+        return new IllegalArgumentException("Medicine Not found");
+      });
+
+    MedicineCompany updatedMedicineEntity = medicineCompanyMapper.convertTo(request, existingMedicine);
+    MedicineCompany updatedMedicine = medicineCompanyRepository.save(updatedMedicineEntity);
+
+    log.info("Successfully updated medicine with ID: {}", medicineId);
+    return updatedMedicine;
+  }
+
+  public void deleteMedicineCompany(Long medicineId) {
+    log.info("Attempting to delete medicine with ID: {}", medicineId);
+
+    MedicineCompany existingMedicine = medicineCompanyRepository.findById(medicineId)
+      .orElseThrow(() -> {
+        log.warn("Failed to delete: Medicine not found with ID: {}", medicineId);
+        return new IllegalArgumentException("Medicine Not found");
+      });
+
+    medicineCompanyRepository.delete(existingMedicine);
   }
 }

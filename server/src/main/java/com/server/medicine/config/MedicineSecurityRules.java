@@ -14,15 +14,29 @@ import org.springframework.stereotype.Component;
 @Component
 public class MedicineSecurityRules implements SecurityRules {
 
-  private static final String[] CAN_CREATE_MEDICINE_COMPANY_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+  private static final String[] CAN_CREATE_MEDICINE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+  private static final String[] CAN_UPDATE_MEDICINE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+  private static final String[] CAN_DELETE_MEDICINE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
 
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
     registry
       .requestMatchers(HttpMethod.POST, "/medicines").access(
         AuthorizationManagers.allOf(
-          AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_MEDICINE_COMPANY_ROLES),
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_MEDICINE_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.MEDICINE_CREATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.PUT, "/medicines").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_UPDATE_MEDICINE_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.MEDICINE_UPDATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.DELETE, "/medicines").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_DELETE_MEDICINE_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.MEDICINE_DELETE.name())
         )
       )
       .requestMatchers("/medicines/**").authenticated();

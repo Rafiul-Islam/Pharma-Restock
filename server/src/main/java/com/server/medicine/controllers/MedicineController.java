@@ -3,10 +3,9 @@ package com.server.medicine.controllers;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
 import com.server.medicine.dtos.MedicineAddRequest;
-import com.server.medicine.dtos.MedicineCompanyDto;
 import com.server.medicine.dtos.MedicineDto;
+import com.server.medicine.dtos.MedicineUpdateRequest;
 import com.server.medicine.entities.Medicine;
-import com.server.medicine.entities.MedicineCompany;
 import com.server.medicine.mappers.MedicineMapper;
 import com.server.medicine.services.MedicineService;
 import jakarta.validation.Valid;
@@ -35,8 +34,27 @@ public class MedicineController {
   public ResponseEntity<ApiResponse<MedicineDto>> addMedicine(
     @Valid @RequestBody MedicineAddRequest request
     ) {
-    Medicine company = medicineService.addMedicine(request);
-    MedicineDto medicineCompanyDto = medicineMapper.toDto(company);
-    return ApiResponseBuilder.success(HttpStatus.CREATED, "Successfully create medicine", medicineCompanyDto);
+    Medicine medicine = medicineService.addMedicine(request);
+    MedicineDto medicineDto = medicineMapper.toDto(medicine);
+    return ApiResponseBuilder.success(HttpStatus.CREATED, "Successfully create medicine", medicineDto);
   }
+
+  @PutMapping("/{medicineId}")
+  public ResponseEntity<ApiResponse<MedicineDto>> addMedicine(
+    @PathVariable Long medicineId,
+    @Valid @RequestBody MedicineUpdateRequest request
+  ) {
+    Medicine medicine = medicineService.updateMedicine(medicineId, request);
+    MedicineDto medicineDto = medicineMapper.toDto(medicine);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully update medicine", medicineDto);
+  }
+
+  @DeleteMapping("/{medicineId}")
+  public ResponseEntity<ApiResponse<MedicineDto>> deleteMedicine(
+    @PathVariable Long medicineId
+  ) {
+    medicineService.deleteMedicine(medicineId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully delete medicine", null);
+  }
+
 }
