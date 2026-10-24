@@ -24,8 +24,8 @@ public class MedicineCompanyUpdateRequest {
   @NotNull(message = "Phone number is missing")
   @NotBlank(message = "Phone number cannot be blank")
   @Pattern(
-    regexp = "^\\+?[0-9\\-\\s()]{7,20}$",
-    message = "Please provide a valid phone number"
+    regexp = "^(?:\\+?88)?01[3-9]\\d{8}$",
+    message = "Please provide a valid Bangladeshi phone number"
   )
   private String phoneNumber;
 
