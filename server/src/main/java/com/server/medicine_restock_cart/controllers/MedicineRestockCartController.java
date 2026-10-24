@@ -10,11 +10,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @Tag(name = "Medicine Restock Carts", description = "All medicine restock cart related endpoints")
 @RequiredArgsConstructor
@@ -30,5 +29,21 @@ public class MedicineRestockCartController {
     List<MedicineRestockCart> medicineRestockCarts = medicineRestockCartService.findAll();
     List<MedicineRestockCartDto> medicineRestockCartDtos = medicineRestockCartMapper.toDtoList(medicineRestockCarts);
     return ApiResponseBuilder.success(HttpStatus.OK, "All medicine restock carts", medicineRestockCartDtos);
+  }
+
+  @GetMapping("/{medicineRestockCartId}")
+  public ResponseEntity<ApiResponse<MedicineRestockCartDto>> getCart(
+    @PathVariable UUID medicineRestockCartId
+  ) {
+    MedicineRestockCart medicineRestockCart = medicineRestockCartService.findById(medicineRestockCartId);
+    MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Medicine restock cart", medicineRestockCartDto);
+  }
+
+  @PostMapping
+  public ResponseEntity<ApiResponse<MedicineRestockCartDto>> createCart() {
+    MedicineRestockCart medicineRestockCart = medicineRestockCartService.save();
+    MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
+    return ApiResponseBuilder.success(HttpStatus.OK, "All medicine restock carts", medicineRestockCartDto);
   }
 }

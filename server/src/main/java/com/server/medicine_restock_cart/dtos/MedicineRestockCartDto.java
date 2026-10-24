@@ -10,6 +10,6 @@ import java.util.UUID;
 @Data
 public class MedicineRestockCartDto {
   private UUID id;
-  private List<MedicineRestockCartItemDto> items = new ArrayList<>();
+  private List<MedicineRestockCartItemDto> medicines = new ArrayList<>();
   private BigDecimal total = BigDecimal.ZERO;
 }
