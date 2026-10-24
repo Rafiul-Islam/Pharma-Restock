@@ -6,17 +6,17 @@ import com.server.medicine.exceptions.DuplicateMedicineCompanyException;
 import com.server.medicine.mappers.MedicineCompanyMapper;
 import com.server.medicine.repositories.MedicineCompanyRepository;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class MedicineCompanyService {
 
-  private static final Logger log = LoggerFactory.getLogger(MedicineCompanyService.class);
   private final MedicineCompanyRepository medicineCompanyRepository;
   private final MedicineCompanyMapper medicineCompanyMapper;
 
@@ -38,5 +38,9 @@ public class MedicineCompanyService {
 
   public Optional<MedicineCompany> getById(Long companyId) {
     return medicineCompanyRepository.findById(companyId);
+  }
+
+  public List<MedicineCompany> getAll() {
+    return medicineCompanyRepository.findAll();
   }
 }
