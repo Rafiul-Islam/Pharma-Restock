@@ -11,6 +11,7 @@ import java.util.UUID;
 public class MedicineRestockCartDto {
   private UUID id;
   private String title;
+  private String status;
   private List<MedicineRestockCartItemDto> cartItems = new ArrayList<>();
   private Integer total = 0;
 }
