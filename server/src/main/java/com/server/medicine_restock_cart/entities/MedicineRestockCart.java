@@ -9,6 +9,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -28,7 +29,7 @@ public class MedicineRestockCart extends BaseEntity {
   private Set<MedicineRestockCartItem> cartItems = new HashSet<>();
 
   public MedicineRestockCartItem addCartItem(Medicine medicine, Integer quantity) {
-    MedicineRestockCartItem cartItem = getCartItem(medicine.getId());
+    MedicineRestockCartItem cartItem = getCartItem(medicine.getId()).orElse(null);
 
     if (cartItem != null) {
       cartItem.setQuantity(quantity);
@@ -43,11 +44,10 @@ public class MedicineRestockCart extends BaseEntity {
     return cartItem;
   }
 
-  public MedicineRestockCartItem getCartItem(Long medicineId) {
+  public Optional<MedicineRestockCartItem> getCartItem(Long medicineId) {
     return cartItems.stream()
       .filter(item -> item.getMedicine().getId().equals(medicineId))
-      .findFirst()
-      .orElse(null);
+      .findFirst();
   }
 
   public Integer getTotal() {

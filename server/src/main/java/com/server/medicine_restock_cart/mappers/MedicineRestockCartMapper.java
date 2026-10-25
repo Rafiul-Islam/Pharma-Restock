@@ -2,10 +2,12 @@ package com.server.medicine_restock_cart.mappers;
 
 import com.server.medicine_restock_cart.dtos.MedicineRestockCartDto;
 import com.server.medicine_restock_cart.dtos.MedicineRestockCartItemDto;
+import com.server.medicine_restock_cart.dtos.UpdateCartItemRequest;
 import com.server.medicine_restock_cart.entities.MedicineRestockCart;
 import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 import java.util.List;
 
@@ -19,4 +21,6 @@ public interface MedicineRestockCartMapper {
   @Mapping(source = "medicine", target = "medicine")
   @Mapping(source = "medicine.company.name", target = "medicine.company")
   MedicineRestockCartItemDto toDto(MedicineRestockCartItem medicineRestockCartItem);
+
+  MedicineRestockCartItem toUpdateEntity(UpdateCartItemRequest request, @MappingTarget MedicineRestockCartItem cartItem);
 }
