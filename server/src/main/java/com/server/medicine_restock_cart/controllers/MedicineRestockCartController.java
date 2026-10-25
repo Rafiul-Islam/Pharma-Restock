@@ -12,6 +12,7 @@ import com.server.medicine_restock_cart.mappers.MedicineRestockCartMapper;
 import com.server.medicine_restock_cart.services.MedicineRestockCartService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Null;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -71,5 +72,14 @@ public class MedicineRestockCartController {
     MedicineRestockCartItem medicineRestockCartItem = medicineRestockCartService.updateCartItem(medicineRestockCartId, medicineId, request);
     MedicineRestockCartItemDto medicineRestockCartItemDto = medicineRestockCartMapper.toDto(medicineRestockCartItem);
     return ApiResponseBuilder.success(HttpStatus.OK, "Successfully update medicine to restock cart", medicineRestockCartItemDto);
+  }
+
+  @DeleteMapping("/{medicineRestockCartId}/medicine/{medicineId}")
+  public ResponseEntity<ApiResponse<Null>> deleteCartItem(
+    @PathVariable UUID medicineRestockCartId,
+    @PathVariable Long medicineId
+  ) {
+    medicineRestockCartService.deleteCartItem(medicineRestockCartId, medicineId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully delete medicine to restock cart", null);
   }
 }
