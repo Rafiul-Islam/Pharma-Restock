@@ -5,5 +5,6 @@ import lombok.Data;
 @Data
 public class MedicineRestockCartItemDto {
   private MedicineRestockCartMedicineDto medicine;
+  private String lastUpdatedBy;
   private int quantity;
 }

@@ -14,12 +14,14 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface MedicineRestockCartMapper {
   @Mapping(target = "total", expression = "java(medicineRestockCart.getTotal())")
+  @Mapping(target = "status", source = "status.label")
   MedicineRestockCartDto toDto(MedicineRestockCart medicineRestockCart);
 
   List<MedicineRestockCartDto> toDtoList(List<MedicineRestockCart> medicineRestockCarts);
 
   @Mapping(source = "medicine", target = "medicine")
   @Mapping(source = "medicine.company.name", target = "medicine.company")
+  @Mapping(source = "updatedBy.name", target = "lastUpdatedBy")
   MedicineRestockCartItemDto toDto(MedicineRestockCartItem medicineRestockCartItem);
 
   MedicineRestockCartItem toUpdateEntity(UpdateCartItemRequest request, @MappingTarget MedicineRestockCartItem cartItem);

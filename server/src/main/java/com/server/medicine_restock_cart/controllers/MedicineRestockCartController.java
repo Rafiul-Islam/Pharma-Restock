@@ -52,12 +52,22 @@ public class MedicineRestockCartController {
     return ApiResponseBuilder.success(HttpStatus.OK, "All medicine restock carts", medicineRestockCartDto);
   }
 
+  @PostMapping("/{medicineRestockCartId}/pending")
+  public ResponseEntity<ApiResponse<MedicineRestockCartDto>> applyForApproveCart(
+    @PathVariable UUID medicineRestockCartId
+  ) {
+    MedicineRestockCart medicineRestockCart = medicineRestockCartService.applyForApproveCart(medicineRestockCartId);
+    MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Cart sent for approval", medicineRestockCartDto);
+  }
+
   @PostMapping("/{medicineRestockCartId}/approve")
-  public ResponseEntity<ApiResponse<MedicineRestockCart>> approveCart(
+  public ResponseEntity<ApiResponse<MedicineRestockCartDto>> approveCart(
     @PathVariable UUID medicineRestockCartId
   ) {
     MedicineRestockCart medicineRestockCart = medicineRestockCartService.approveCart(medicineRestockCartId);
-    return ApiResponseBuilder.success(HttpStatus.OK, "Cart Verified", medicineRestockCart);
+    MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Cart Approved for delivery", medicineRestockCartDto);
   }
 
   @DeleteMapping("/{medicineRestockCartId}")

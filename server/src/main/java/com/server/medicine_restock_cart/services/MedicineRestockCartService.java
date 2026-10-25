@@ -76,6 +76,20 @@ public class MedicineRestockCartService {
     return updatedCart;
   }
 
+  public MedicineRestockCart applyForApproveCart(UUID medicineRestockCartId) {
+    log.info("Attempting to apply for approval medicine restock cart with ID: {}", medicineRestockCartId);
+    MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
+    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.DRAFT.name())){
+      log.warn("Failed to sent for approval cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
+      throw new IllegalArgumentException("Invalid Cart for getting apply for approval");
+    }
+    medicineRestockCart.setStatus(medicineRestockOrderStatusService.getByName(MedicineRestockOrderStatus.PENDING.name()));
+    medicineRestockCart.setApprovedBy(authService.getCurrentUser());
+    MedicineRestockCart updatedCart = medicineRestockCartRepository.save(medicineRestockCart);
+    log.info("Successfully apply for approval medicine restock cart with ID: {}", medicineRestockCartId);
+    return updatedCart;
+  }
+
   public void deleteCartById(UUID medicineRestockCartId) {
     MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
     medicineRestockCartRepository.delete(medicineRestockCart);

@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MedicineRestockCartSecurityRules implements SecurityRules {
   private static final String[] CAN_CRUD_ON_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name(), Role.SHOP_SALESPERSON_MANAGER.name(), Role.SHOP_SALESPERSON.name()};
-  private static final String[] CAN_VERIFY_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
+  private static final String[] CAN_APPROVE_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
 
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
@@ -36,9 +36,15 @@ public class MedicineRestockCartSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
         )
       )
+      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/pending").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
+        )
+      )
       .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/approve").access(
         AuthorizationManagers.allOf(
-          AuthorityAuthorizationManager.hasAnyRole(CAN_VERIFY_CART_ROLES),
+          AuthorityAuthorizationManager.hasAnyRole(CAN_APPROVE_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_APPROVE.name())
         )
       )
