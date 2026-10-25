@@ -12,35 +12,64 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class MedicineRestockCartSecurityRules implements SecurityRules {
-  private static final String[] CAN_READ_ALL_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_SALESPERSON_MANAGER.name(), Role.SHOP_SALESPERSON.name()};
-  private static final String[] CAN_READ_SINGLE_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_SALESPERSON_MANAGER.name(), Role.SHOP_SALESPERSON.name()};
-  private static final String[] CAN_CREATE_ALL_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_SALESPERSON_MANAGER.name(), Role.SHOP_SALESPERSON.name()};
+  private static final String[] CAN_CRUD_ON_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name(), Role.SHOP_SALESPERSON_MANAGER.name(), Role.SHOP_SALESPERSON.name()};
+  private static final String[] CAN_VERIFY_CART_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
 
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
     registry
       .requestMatchers(HttpMethod.GET, "/medicine-restock-carts").access(
         AuthorizationManagers.allOf(
-          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_ALL_CART_ROLES),
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_READ_ALL.name())
         )
       )
       .requestMatchers(HttpMethod.GET, "/medicine-restock-carts/*").access(
         AuthorizationManagers.allOf(
-          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SINGLE_CART_ROLES),
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_READ_SINGLE.name())
         )
       )
       .requestMatchers(HttpMethod.POST, "/medicine-restock-carts").access(
         AuthorizationManagers.allOf(
-          AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_ALL_CART_ROLES),
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/approve").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_VERIFY_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_APPROVE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.DELETE, "/medicine-restock-carts/*").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_DELETE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.DELETE, "/medicine-restock-carts/*/medicines").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_DELETE.name())
         )
       )
       .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/medicine").access(
         AuthorizationManagers.allOf(
-          AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_ALL_CART_ROLES),
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.PUT, "/medicine-restock-carts/*/medicine/*").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.DELETE, "/medicine-restock-carts/*/medicine/*").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_DELETE.name())
         )
       )
       .requestMatchers("/medicine-restock-carts/**").authenticated();

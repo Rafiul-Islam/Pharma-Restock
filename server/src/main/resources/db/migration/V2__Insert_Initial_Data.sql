@@ -34,8 +34,8 @@ INSERT INTO permissions (id, name, label) VALUES
 (23, 'SHOP_ORDER_UPDATE', 'Update Shop Order'),
 (24, 'SHOP_ORDER_DELETE', 'Delete Shop Order'),
 (25, 'SHOP_ORDER_SUBMIT', 'Submit Shop Order'),
-(26, 'SHOP_ORDER_VERIFY', 'Verify Shop Order'),
-(27, 'SHOP_ORDER_DELIVER', 'Mark Shop Order Delivered'),
+(26, 'SHOP_ORDER_APPROVE', 'Approved Shop Order'),
+(27, 'SHOP_ORDER_DELIVERY', 'Mark Shop Order Delivered'),
 (28, 'MEDICINE_COMPANY_CREATE', 'Create Medicine Company'),
 (29, 'MEDICINE_COMPANY_READ_ALL', 'Read All Medicine Companies'),
 (30, 'MEDICINE_COMPANY_READ_SINGLE_OWN', 'Read Own Medicine Company'),
@@ -93,9 +93,9 @@ INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALU
 INSERT INTO medicine_restock_order_statuses (id, name, label) VALUES
 (1, 'DRAFT', 'Draft'),
 (2, 'PENDING', 'Pending Approval'),
-(3, 'VERIFIED', 'Verified & Sent to SR'),
-(4, 'DELIVERED', 'Delivered'),
-(5, 'CANCELLED', 'Cancelled');
+(3, 'APPROVED', 'Verified & Sent to SR'),
+(4, 'CANCELLED', 'Cancelled'),
+(5, 'DELIVERED', 'Delivered');
 
 -- Insert Pharmaceutical Companies
 INSERT INTO medicine_companies (id, name, email, website, phone_number, office_address)

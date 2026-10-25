@@ -10,6 +10,7 @@ import java.util.UUID;
 @Data
 public class MedicineRestockCartDto {
   private UUID id;
+  private String title;
   private List<MedicineRestockCartItemDto> cartItems = new ArrayList<>();
   private Integer total = 0;
 }

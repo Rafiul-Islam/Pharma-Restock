@@ -2,6 +2,7 @@ package com.server.medicine_restock_cart.entities;
 
 import com.server.common.entities.BaseEntity;
 import com.server.medicine.entities.Medicine;
+import com.server.user.entities.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,8 +25,28 @@ public class MedicineRestockCart extends BaseEntity {
   @Column(name = "id")
   private UUID id;
 
+  @Column(name = "title")
+  private String title;
+
   @OneToMany(mappedBy = "cart", cascade = {CascadeType.MERGE, CascadeType.REMOVE}, fetch = FetchType.EAGER, orphanRemoval = true)
   private Set<MedicineRestockCartItem> cartItems = new HashSet<>();
+
+  @ManyToOne(cascade = {CascadeType.PERSIST})
+  @JoinColumn(name = "status")
+  private MedicineRestockOrderStatus status;
+  
+  @ManyToOne
+  @JoinColumn(name = "updated_by")
+  private User updatedBy;
+  
+  @ManyToOne
+  @JoinColumn(name = "approved_by")
+  private User approvedBy;
+
+  public void setStatus(MedicineRestockOrderStatus status) {
+    this.status = status;
+    status.getMedicineRestockCarts().add(this);
+  }
 
   public MedicineRestockCartItem addCartItem(Medicine medicine, Integer quantity) {
     MedicineRestockCartItem cartItem = getCartItem(medicine.getId());
@@ -57,5 +78,9 @@ public class MedicineRestockCart extends BaseEntity {
   public void removeItem(MedicineRestockCartItem cartItem) {
     cartItems.remove(cartItem);
     cartItem.setCart(null);
+  }
+
+  public void clearCart() {
+    cartItems.clear();
   }
 }

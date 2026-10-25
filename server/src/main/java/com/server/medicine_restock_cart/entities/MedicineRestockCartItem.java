@@ -2,6 +2,7 @@ package com.server.medicine_restock_cart.entities;
 
 import com.server.common.entities.BaseEntity;
 import com.server.medicine.entities.Medicine;
+import com.server.user.entities.User;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,6 +31,10 @@ public class MedicineRestockCartItem extends BaseEntity {
 
   @Column(name = "quantity")
   private Integer quantity;
+
+  @ManyToOne
+  @JoinColumn(name = "updated_by")
+  private User updatedBy;
 
   public void addToCart(MedicineRestockCart cart) {
     this.cart = cart;

@@ -97,6 +97,10 @@ public class User extends BaseEntity {
     return roles.contains(role);
   }
 
+  public boolean hasPermission(Permission permission) {
+    return permissions.contains(permission);
+  }
+
   public void addPermissions(Set<Permission> permissions) {
     permissions.forEach(p -> {
       this.permissions.add(p);

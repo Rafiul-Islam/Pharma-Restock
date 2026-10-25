@@ -3,9 +3,11 @@ package com.server.auth.services;
 import com.server.common.enums.ApiMessage;
 import com.server.auth.exceptions.AuthorizationException;
 import com.server.user.dtos.ChangePasswordRequest;
+import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
 import com.server.user.entities.User;
 import com.server.user.exceptions.UserNotFoundException;
+import com.server.user.repositories.PermissionRepository;
 import com.server.user.repositories.RoleRepository;
 import com.server.user.repositories.UserRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -21,23 +23,30 @@ import java.util.Optional;
 public class UserService {
   private final UserRepository userRepository;
   private final RoleRepository roleRepository;
+  private final PermissionRepository permissionRepository;
   private final AuthService authService;
   private final PasswordEncoder passwordEncoder;
 
   public UserService(
     UserRepository userRepository,
     RoleRepository roleRepository,
+    PermissionRepository permissionRepository,
     @Lazy AuthService authService,
     PasswordEncoder passwordEncoder
   ) {
     this.userRepository = userRepository;
     this.roleRepository = roleRepository;
+    this.permissionRepository = permissionRepository;
     this.authService = authService;
     this.passwordEncoder = passwordEncoder;
   }
 
   public Role getRoleByName(com.server.user.enums.Role role) {
     return roleRepository.findByName(role.name()).orElseThrow(() -> new RuntimeException(ApiMessage.USER_ROLE_NOT_FOUND_MESSAGE.getMessage()));
+  }
+
+  public Permission getPermissionsByName(com.server.user.enums.Permission permission) {
+    return permissionRepository.findByName(permission.name()).orElseThrow(() -> new RuntimeException(ApiMessage.USER_ROLE_NOT_FOUND_MESSAGE.getMessage()));
   }
 
   public Optional<User> getUserByEmail(String email) {
