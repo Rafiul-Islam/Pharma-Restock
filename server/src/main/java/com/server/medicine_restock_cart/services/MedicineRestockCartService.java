@@ -62,17 +62,17 @@ public class MedicineRestockCartService {
     return savedCart;
   }
 
-  public MedicineRestockCart approveCart(UUID medicineRestockCartId) {
-    log.info("Attempting to approve medicine restock cart with ID: {}", medicineRestockCartId);
+  public MedicineRestockCart backToDraftCart(UUID medicineRestockCartId) {
+    log.info("Attempting to sent back to draft status, medicine restock cart with ID: {}", medicineRestockCartId);
     MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
     if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.PENDING.name())){
-      log.warn("Failed to approve cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
-      throw new IllegalArgumentException("Invalid Cart for getting approved");
+      log.warn("Failed to sent back to draft, cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
+      throw new IllegalArgumentException("Invalid Cart for sent back to draft");
     }
-    medicineRestockCart.setStatus(medicineRestockOrderStatusService.getByName(MedicineRestockOrderStatus.APPROVED.name()));
+    medicineRestockCart.setStatus(medicineRestockOrderStatusService.getByName(MedicineRestockOrderStatus.DRAFT.name()));
     medicineRestockCart.setApprovedBy(authService.getCurrentUser());
     MedicineRestockCart updatedCart = medicineRestockCartRepository.save(medicineRestockCart);
-    log.info("Successfully approved medicine restock cart with ID: {}", medicineRestockCartId);
+    log.info("Successfully sent back to draft medicine restock cart with ID: {}", medicineRestockCartId);
     return updatedCart;
   }
 
@@ -87,6 +87,20 @@ public class MedicineRestockCartService {
     medicineRestockCart.setApprovedBy(authService.getCurrentUser());
     MedicineRestockCart updatedCart = medicineRestockCartRepository.save(medicineRestockCart);
     log.info("Successfully apply for approval medicine restock cart with ID: {}", medicineRestockCartId);
+    return updatedCart;
+  }
+
+  public MedicineRestockCart approveCart(UUID medicineRestockCartId) {
+    log.info("Attempting to approve medicine restock cart with ID: {}", medicineRestockCartId);
+    MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
+    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.PENDING.name())){
+      log.warn("Failed to approve cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
+      throw new IllegalArgumentException("Invalid Cart for getting approved");
+    }
+    medicineRestockCart.setStatus(medicineRestockOrderStatusService.getByName(MedicineRestockOrderStatus.APPROVED.name()));
+    medicineRestockCart.setApprovedBy(authService.getCurrentUser());
+    MedicineRestockCart updatedCart = medicineRestockCartRepository.save(medicineRestockCart);
+    log.info("Successfully approved medicine restock cart with ID: {}", medicineRestockCartId);
     return updatedCart;
   }
 

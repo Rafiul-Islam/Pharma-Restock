@@ -52,6 +52,15 @@ public class MedicineRestockCartController {
     return ApiResponseBuilder.success(HttpStatus.OK, "All medicine restock carts", medicineRestockCartDto);
   }
 
+  @PostMapping("/{medicineRestockCartId}/draft")
+  public ResponseEntity<ApiResponse<MedicineRestockCartDto>> backToDraftCart(
+    @PathVariable UUID medicineRestockCartId
+  ) {
+    MedicineRestockCart medicineRestockCart = medicineRestockCartService.backToDraftCart(medicineRestockCartId);
+    MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Cart sent back to draft phase", medicineRestockCartDto);
+  }
+
   @PostMapping("/{medicineRestockCartId}/pending")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> applyForApproveCart(
     @PathVariable UUID medicineRestockCartId
