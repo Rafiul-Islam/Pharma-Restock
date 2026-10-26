@@ -10,6 +10,7 @@ import com.server.common.exceptions.NotFoundException;
 import com.server.user.entities.*;
 import com.server.user.exceptions.UserNotFoundException;
 import com.server.user.mappers.UserMapper;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +20,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -85,28 +88,6 @@ public class AuthService {
     userService.createUser(user);
   }
 
-  public void validateSignupUserVerificationToken(TokenValidateRequest request) {
-    try {
-      String email = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
-      if (!email.equals(request.getEmail())) {
-        log.info("Token email {} and user email {} are not same.", email, request.getEmail());
-        throw new IllegalArgumentException("Invalid signup user verification link");
-      }
-      SignupVerificationRecords signupVerificationRecords = signupVerificationRecordsService.getByToken(request.getToken())
-        .orElseThrow(() -> new NotFoundException("Invalid signup user verification link"));
-      log.info("Signup user verification record found for {}", email);
-
-      if (!signupVerificationRecords.getUserEmail().equals(email) || !signupVerificationRecords.getToken().equals(request.getToken())) {
-        log.error("Token {} or email {} does not match in signup email verification record", request.getToken(), email);
-        throw new BadCredentialsException("Invalid signup user verification link");
-      }
-
-    } catch (Exception e) {
-      log.error("Invalid signup user verification token", e);
-      throw new IllegalArgumentException("Invalid signup user verification link");
-    }
-  }
-
   @Transactional
   public LoginResponse loginWithUserVerificationToken(LoginWithEmailVerificationTokenRequest loginRequest) {
     TokenValidateRequest loginWithEmailVerificationTokenRequest = new TokenValidateRequest();
@@ -138,17 +119,36 @@ public class AuthService {
   }
 
   public LoginResponse login(LoginRequest request) {
-    authenticationManager.authenticate(
-      new UsernamePasswordAuthenticationToken(
-        request.getEmail(),
-        request.getPassword()
-      )
-    );
-    User user = userService.getUserByEmail(request.getEmail()).orElseThrow(UserNotFoundException::new);
+    String clientIp = getClientIp();
+    log.info("Login attempt initiated for email: [{}] from IP: [{}]", request.getEmail(), clientIp);
+
+    try {
+      authenticationManager.authenticate(
+        new UsernamePasswordAuthenticationToken(
+          request.getEmail(),
+          request.getPassword()
+        )
+      );
+      log.info("Credentials authenticated successfully for email: [{}] from IP: [{}]", request.getEmail(), clientIp);
+    } catch (Exception e) {
+      log.warn("Authentication failed for email: [{}] from IP: [{}] - Reason: {}", request.getEmail(), clientIp, e.getMessage());
+      throw e;
+    }
+
+    User user = userService.getUserByEmail(request.getEmail())
+      .orElseThrow(() -> {
+        log.error("CRITICAL: User not found post-authentication for email: [{}] from IP: [{}]", request.getEmail(), clientIp);
+        return new UserNotFoundException();
+      });
+
+    log.debug("Validating account verification status for user ID: [{}]", user.getId());
     validateVerification(user);
 
     var accessToken = issueAccessToken(user);
     var refreshToken = jwtService.generateRefreshToken(user).toString();
+
+    log.info("Login completed successfully for user ID: [{}] (Email: [{}]) from IP: [{}]",
+      user.getId(), request.getEmail(), clientIp);
 
     return getLoginResponse(user, accessToken, refreshToken);
   }
@@ -198,8 +198,48 @@ public class AuthService {
     }
   }
 
+  @Transactional
+  public void resetPassword(ResetPasswordRequest request) {
+    validatePasswordsEquality(request.getNewPassword(), request.getConfirmPassword());
+    log.info("Passwords validated successfully");
+
+    validateResetPasswordToken(new TokenValidateRequest(request.getToken(), request.getEmail()));
+    log.info("Reset password token validated successfully");
+
+    String userEmail = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
+    User existingUser = userService.getUserByEmail(userEmail).orElseThrow(() -> new BadCredentialsException("Invalid reset password token"));
+    existingUser.setPassword(passwordEncoder.encode(request.getNewPassword()));
+    userService.createUser(existingUser);
+    log.info("Password reset successfully for {}", userEmail);
+
+    resetPasswordRecordsService.deleteByToken(request.getToken());
+    log.info("Reset password record deleted for {}", userEmail);
+  }
+
   private void validateVerification(User user) {
     if (!user.getIsVerified()) throw new AccessDeniedException(ApiMessage.AUTH_USER_NOT_VERIFIED_MESSAGE.getMessage());
+  }
+
+  public void validateSignupUserVerificationToken(TokenValidateRequest request) {
+    try {
+      String email = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
+      if (!email.equals(request.getEmail())) {
+        log.info("Token email {} and user email {} are not same.", email, request.getEmail());
+        throw new IllegalArgumentException("Invalid signup user verification link");
+      }
+      SignupVerificationRecords signupVerificationRecords = signupVerificationRecordsService.getByToken(request.getToken())
+        .orElseThrow(() -> new NotFoundException("Invalid signup user verification link"));
+      log.info("Signup user verification record found for {}", email);
+
+      if (!signupVerificationRecords.getUserEmail().equals(email) || !signupVerificationRecords.getToken().equals(request.getToken())) {
+        log.error("Token {} or email {} does not match in signup email verification record", request.getToken(), email);
+        throw new BadCredentialsException("Invalid signup user verification link");
+      }
+
+    } catch (Exception e) {
+      log.error("Invalid signup user verification token", e);
+      throw new IllegalArgumentException("Invalid signup user verification link");
+    }
   }
 
   public void validateResetPasswordToken(TokenValidateRequest request) {
@@ -227,28 +267,27 @@ public class AuthService {
     }
   }
 
-  @Transactional
-  public void resetPassword(ResetPasswordRequest request) {
-    validatePasswordsEquality(request.getNewPassword(), request.getConfirmPassword());
-    log.info("Passwords validated successfully");
-
-    validateResetPasswordToken(new TokenValidateRequest(request.getToken(), request.getEmail()));
-    log.info("Reset password token validated successfully");
-
-    String userEmail = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
-    User existingUser = userService.getUserByEmail(userEmail).orElseThrow(() -> new BadCredentialsException("Invalid reset password token"));
-    existingUser.setPassword(passwordEncoder.encode(request.getNewPassword()));
-    userService.createUser(existingUser);
-    log.info("Password reset successfully for {}", userEmail);
-
-    resetPasswordRecordsService.deleteByToken(request.getToken());
-    log.info("Reset password record deleted for {}", userEmail);
-  }
-
   private void validatePasswordsEquality(String password, String confirmPassword) {
     if (!password.equals(confirmPassword)) {
       log.error("'{}' and '{}' Passwords do not match", password, confirmPassword);
       throw new IllegalArgumentException("Passwords do not match");
     }
+  }
+
+  private String getClientIp() {
+    try {
+      ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+      if (attributes != null) {
+        HttpServletRequest httpRequest = attributes.getRequest();
+        String xForwardedFor = httpRequest.getHeader("X-Forwarded-For");
+        if (xForwardedFor != null && !xForwardedFor.isEmpty()) {
+          return xForwardedFor.split(",")[0].trim();
+        }
+        return httpRequest.getRemoteAddr();
+      }
+    } catch (Exception e) {
+      log.debug("Could not retrieve request attributes to determine client IP", e);
+    }
+    return "UNKNOWN";
   }
 }
