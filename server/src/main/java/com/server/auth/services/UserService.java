@@ -1,23 +1,24 @@
 package com.server.auth.services;
 
 import com.server.common.enums.ApiMessage;
-import com.server.auth.exceptions.AuthorizationException;
 import com.server.user.dtos.ChangePasswordRequest;
+import com.server.user.dtos.UpdateUserRequest;
 import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
 import com.server.user.entities.User;
 import com.server.user.exceptions.UserNotFoundException;
+import com.server.user.mappers.UserMapper;
 import com.server.user.repositories.PermissionRepository;
 import com.server.user.repositories.RoleRepository;
 import com.server.user.repositories.UserRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.coyote.BadRequestException;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Slf4j
 @Service
@@ -27,19 +28,21 @@ public class UserService {
   private final PermissionRepository permissionRepository;
   private final AuthService authService;
   private final PasswordEncoder passwordEncoder;
+  private final UserMapper userMapper;
 
   public UserService(
     UserRepository userRepository,
     RoleRepository roleRepository,
     PermissionRepository permissionRepository,
     @Lazy AuthService authService,
-    PasswordEncoder passwordEncoder
-  ) {
+    PasswordEncoder passwordEncoder,
+    UserMapper userMapper) {
     this.userRepository = userRepository;
     this.roleRepository = roleRepository;
     this.permissionRepository = permissionRepository;
     this.authService = authService;
     this.passwordEncoder = passwordEncoder;
+    this.userMapper = userMapper;
   }
 
 
@@ -88,6 +91,33 @@ public class UserService {
     userRepository.save(user);
   }
 
+  public User update(Long userId, UpdateUserRequest request) {
+    log.info("Update request initiated for user ID: {}", userId);
+
+    User currentUser = authService.getCurrentUser();
+    log.debug("Current authenticated user ID: {} attempting to update target user ID: {}", currentUser.getId(), userId);
+
+    if (!currentUser.getId().equals(userId)) {
+      log.warn("Security violation: User ID: {} attempted to update profile of user ID: {} without permission",
+        currentUser.getId(), userId);
+      throw new IllegalArgumentException("You are not allow to do this operation");
+    }
+
+    User targetUser = userRepository.findById(userId)
+      .orElseThrow(() -> {
+        log.warn("User update failed: User not found with ID: {}", userId);
+        return new UserNotFoundException("User not found");
+      });
+
+    log.debug("Mapping update request fields to entity for user ID: {}", userId);
+    userMapper.updateEntity(request, targetUser);
+
+    User savedUser = userRepository.save(targetUser);
+    log.info("User updated successfully for user ID: {}", userId);
+
+    return savedUser;
+  }
+
   public void changePassword(ChangePasswordRequest request) {
     User currentUser = authService.getCurrentUser();
     if (!passwordEncoder.matches(request.getOldPassword(), currentUser.getPassword())) {
@@ -99,6 +129,24 @@ public class UserService {
 
     userRepository.save(currentUser);
     log.info("User with Id {} changed password successfully", currentUser.getId());
+  }
+
+  public Set<Role> getUserRoles(Long userId) {
+    User existingUser = userRepository.findById(userId)
+      .orElseThrow(() -> {
+        log.warn("User not found with ID: {}", userId);
+        return new UserNotFoundException();
+      });
+    return existingUser.getRoles();
+  }
+
+  public Set<Permission> getUserPermissions(Long userId) {
+    User existingUser = userRepository.findById(userId)
+      .orElseThrow(() -> {
+        log.warn("User not found with ID: {}", userId);
+        return new UserNotFoundException();
+      });
+    return existingUser.getPermissions();
   }
 
   public Optional<User> getUserById(Long userId) {

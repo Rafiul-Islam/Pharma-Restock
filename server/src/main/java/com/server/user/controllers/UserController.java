@@ -3,8 +3,9 @@ package com.server.user.controllers;
 import com.server.auth.services.UserService;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
-import com.server.user.dtos.ChangePasswordRequest;
-import com.server.user.dtos.UserDto;
+import com.server.user.dtos.*;
+import com.server.user.entities.Permission;
+import com.server.user.entities.Role;
 import com.server.user.entities.User;
 import com.server.user.mappers.UserMapper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @RequiredArgsConstructor
 @RestController
@@ -43,6 +45,37 @@ public class UserController {
     User user = userService.findById(userId);
     UserDto userDto = userMapper.toDto(user);
     return ApiResponseBuilder.success(HttpStatus.OK, "User retrieved successfully.", userDto);
+  }
+
+  @PutMapping("/{userId}")
+  @Operation(summary = "Update user", description = "Update user details by ID.")
+  public ResponseEntity<ApiResponse<UserDto>> updateUser(
+    @PathVariable Long userId,
+    @Valid @RequestBody UpdateUserRequest request
+  ) {
+    User updatedUser = userService.update(userId, request);
+    UserDto userDto = userMapper.toDto(updatedUser);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User updated successfully.", userDto);
+  }
+
+  @GetMapping("/{userId}/roles")
+  @Operation(summary = "Get user roles by ID", description = "Fetch a single user roles by their unique ID.")
+  private ResponseEntity<ApiResponse<Set<RoleDto>>> getUserRolesById(
+    @PathVariable Long userId
+  ) {
+    Set<Role> userRoles = userService.getUserRoles(userId);
+    Set<RoleDto> roleDtos = userMapper.toRoleDtoList(userRoles);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User retrieved successfully.", roleDtos);
+  }
+
+  @GetMapping("/{userId}/permissions")
+  @Operation(summary = "Get user permissions by ID", description = "Fetch a single user permissions by their unique ID.")
+  private ResponseEntity<ApiResponse<Set<PermissionDto>>> getUserPermissionsById(
+    @PathVariable Long userId
+  ) {
+    Set<Permission> userPermissions = userService.getUserPermissions(userId);
+    Set<PermissionDto> permissions = userMapper.toPermissionDtoList(userPermissions);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User retrieved successfully.", permissions);
   }
 
   @PostMapping("/change-password")
