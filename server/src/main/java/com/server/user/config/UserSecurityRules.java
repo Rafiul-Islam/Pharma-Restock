@@ -48,6 +48,11 @@ public class UserSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_SINGLE_OTHER.name())
         )
       )
+      .requestMatchers(HttpMethod.PUT, "/users/*").access(
+        AuthorizationManagers.anyOf(
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_UPDATE.name())
+        )
+      )
       .requestMatchers("/users/**").authenticated();
   }
 }
