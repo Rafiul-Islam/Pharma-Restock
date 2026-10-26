@@ -7,6 +7,8 @@ import com.server.medicine_restock_cart.entities.MedicineRestockCart;
 import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import com.server.medicine_restock_cart.mappers.MedicineRestockCartMapper;
 import com.server.medicine_restock_cart.services.MedicineRestockCartService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Null;
@@ -22,12 +24,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/medicine-restock-carts")
+@SecurityRequirement(name = "bearerAuth")
 public class MedicineRestockCartController {
 
   private final MedicineRestockCartService medicineRestockCartService;
   private final MedicineRestockCartMapper medicineRestockCartMapper;
 
   @GetMapping
+  @Operation(summary = "Get all restock carts", description = "Retrieves a list of all medicine restock carts")
   public ResponseEntity<ApiResponse<List<MedicineRestockCartDto>>> getAllCarts() {
     List<MedicineRestockCart> medicineRestockCarts = medicineRestockCartService.findAll();
     List<MedicineRestockCartDto> medicineRestockCartDtos = medicineRestockCartMapper.toDtoList(medicineRestockCarts);
@@ -35,6 +39,7 @@ public class MedicineRestockCartController {
   }
 
   @GetMapping("/{medicineRestockCartId}")
+  @Operation(summary = "Get restock cart by ID", description = "Retrieves a specific medicine restock cart by its UUID")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> getCart(
     @PathVariable UUID medicineRestockCartId
   ) {
@@ -44,6 +49,7 @@ public class MedicineRestockCartController {
   }
 
   @PostMapping
+  @Operation(summary = "Create restock cart", description = "Creates a new medicine restock cart")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> createCart(
     @Valid @RequestBody CreateMedicineRestockCartRequest request
   ) {
@@ -53,6 +59,7 @@ public class MedicineRestockCartController {
   }
 
   @PostMapping("/{medicineRestockCartId}/draft")
+  @Operation(summary = "Send cart back to draft", description = "Returns a restock cart to draft status")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> backToDraftCart(
     @PathVariable UUID medicineRestockCartId
   ) {
@@ -62,6 +69,7 @@ public class MedicineRestockCartController {
   }
 
   @PostMapping("/{medicineRestockCartId}/pending")
+  @Operation(summary = "Apply for cart approval", description = "Submits a restock cart for approval")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> applyForApproveCart(
     @PathVariable UUID medicineRestockCartId
   ) {
@@ -71,6 +79,7 @@ public class MedicineRestockCartController {
   }
 
   @PostMapping("/{medicineRestockCartId}/approve")
+  @Operation(summary = "Approve restock cart", description = "Approves a restock cart for delivery")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> approveCart(
     @PathVariable UUID medicineRestockCartId
   ) {
@@ -80,6 +89,7 @@ public class MedicineRestockCartController {
   }
 
   @DeleteMapping("/{medicineRestockCartId}")
+  @Operation(summary = "Delete restock cart", description = "Permanently removes a restock cart from the system")
   public ResponseEntity<ApiResponse<Null>> deleteCart(
     @PathVariable UUID medicineRestockCartId
   ) {
@@ -88,6 +98,7 @@ public class MedicineRestockCartController {
   }
 
   @DeleteMapping("/{medicineRestockCartId}/medicines")
+  @Operation(summary = "Clear restock cart", description = "Removes all medicines from a restock cart")
   public ResponseEntity<ApiResponse<MedicineRestockCartDto>> clearCart(
     @PathVariable UUID medicineRestockCartId
   ) {
@@ -97,6 +108,7 @@ public class MedicineRestockCartController {
   }
 
   @PostMapping("/{medicineRestockCartId}/medicine")
+  @Operation(summary = "Add medicine to cart", description = "Adds a medicine to a restock cart")
   public ResponseEntity<ApiResponse<MedicineRestockCartItemDto>> addToCart(
     @PathVariable UUID medicineRestockCartId,
     @Valid @RequestBody AddItemToMedicineRestockCartRequest request
@@ -107,6 +119,7 @@ public class MedicineRestockCartController {
   }
 
   @PutMapping("/{medicineRestockCartId}/medicine/{medicineId}")
+  @Operation(summary = "Update cart item", description = "Updates the quantity of a medicine in a restock cart")
   public ResponseEntity<ApiResponse<MedicineRestockCartItemDto>> updateCartItem(
     @PathVariable UUID medicineRestockCartId,
     @PathVariable Long medicineId,
@@ -118,6 +131,7 @@ public class MedicineRestockCartController {
   }
 
   @DeleteMapping("/{medicineRestockCartId}/medicine/{medicineId}")
+  @Operation(summary = "Remove medicine from cart", description = "Removes a specific medicine from a restock cart")
   public ResponseEntity<ApiResponse<Null>> deleteCartItem(
     @PathVariable UUID medicineRestockCartId,
     @PathVariable Long medicineId

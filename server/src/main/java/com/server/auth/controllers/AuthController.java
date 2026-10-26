@@ -18,12 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
 @RestController
-@Tag(name = "Authentication", description = "All authentication related endpoints")
+@Tag(name = "Authentication", description = "Endpoints for user authentication, registration, and password management")
 @RequestMapping("/auth")
 public class AuthController {
   private final AuthService authService;
 
   @PostMapping("/registration")
+  @Operation(summary = "Register a new user", description = "Creates a new user account and sends a verification email")
   public ResponseEntity<ApiResponse<Object>> registerUser (
     @Valid @RequestBody UserRegistrationRequest request
   ) {
@@ -32,7 +33,7 @@ public class AuthController {
   }
 
   @PostMapping("/login-with-email-verification-token")
-  @Operation(summary = "Login a user")
+  @Operation(summary = "Login with email verification token", description = "Authenticates a user using the token sent to their email after registration")
   public ResponseEntity<ApiResponse<LoginResponse>> loginWithEmailVerificationToken(
     @Valid @RequestBody LoginWithEmailVerificationTokenRequest request
   ) {
@@ -41,6 +42,7 @@ public class AuthController {
   }
 
   @PostMapping("/login")
+  @Operation(summary = "User login", description = "Authenticates a user with email and password credentials")
   public ResponseEntity<ApiResponse<LoginResponse>> login(
     @Valid @RequestBody LoginRequest request
   ) {
@@ -49,7 +51,7 @@ public class AuthController {
   }
 
   @PostMapping("/refresh")
-  @Operation(summary = "Refresh a user's access token")
+  @Operation(summary = "Refresh access token", description = "Generates a new access token using a valid refresh token")
   public ResponseEntity<ApiResponse<RefreshTokenResponse>> refresh(
     @RequestBody RefreshTokenRequest request
   ) {
@@ -58,7 +60,7 @@ public class AuthController {
   }
 
   @PostMapping("/forgot-password")
-  @Operation(summary = "Forgot a user's password")
+  @Operation(summary = "Request password reset", description = "Sends a password reset email to the user's registered email address")
   public ResponseEntity<ApiResponse<Void>> forgotPassword(
     @Valid @RequestBody ForgotPasswordRequest request
   ) {
@@ -67,7 +69,7 @@ public class AuthController {
   }
 
   @PostMapping("/reset-password")
-  @Operation(summary = "Reset a user's password")
+  @Operation(summary = "Reset password", description = "Resets the user's password using the token sent via email")
   public ResponseEntity<ApiResponse<Void>> resetPassword(
     @Valid @RequestBody ResetPasswordRequest request
   ) {

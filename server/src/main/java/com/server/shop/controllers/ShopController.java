@@ -11,6 +11,9 @@ import com.server.shop.services.ShopService;
 import com.server.user.dtos.UserDto;
 import com.server.user.entities.User;
 import com.server.user.mappers.UserMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Null;
 import lombok.RequiredArgsConstructor;
@@ -22,13 +25,16 @@ import java.util.Set;
 
 @RestController
 @RequiredArgsConstructor
+@Tag(name = "Shop Management", description = "Endpoints for managing pharmacy shops and their employees")
 @RequestMapping("/shops")
+@SecurityRequirement(name = "bearerAuth")
 public class ShopController {
   private final ShopService shopService;
   private final ShopMapper shopMapper;
   private final UserMapper userMapper;
 
   @GetMapping
+  @Operation(summary = "Get user's shops", description = "Retrieves all shops owned by the authenticated user")
   public ResponseEntity<ApiResponse<Set<ShopDto>>> getOwnShops() {
     Set<Shop> shops = shopService.getOwnShops();
     Set<ShopDto> shopDtos = shopMapper.toDtoList(shops);
@@ -36,6 +42,7 @@ public class ShopController {
   }
 
   @PostMapping
+  @Operation(summary = "Create new shop", description = "Registers a new pharmacy shop for the authenticated user")
   public ResponseEntity<ApiResponse<ShopDto>> createShop(
     @Valid @RequestBody ShopCreateRequest request
   ) {
@@ -45,6 +52,7 @@ public class ShopController {
   }
 
   @PostMapping("/{shopId}/employee")
+  @Operation(summary = "Add shop employee", description = "Adds an employee to a specific shop")
   public ResponseEntity<ApiResponse<Null>> addShopEmployee(
     @PathVariable Long shopId,
     @Valid @RequestBody AddShopEmployeeRequest request
@@ -54,6 +62,7 @@ public class ShopController {
   }
 
   @GetMapping("/{shopId}/employees")
+  @Operation(summary = "Get shop employees", description = "Retrieves all employees belonging to a specific shop")
   public ResponseEntity<ApiResponse<Set<UserDto>>> getShopEmployees(
     @PathVariable Long shopId
   ) {

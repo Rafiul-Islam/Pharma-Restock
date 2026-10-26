@@ -5,6 +5,9 @@ import com.server.admin.services.SystemAdminService;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
 import com.server.common.enums.ApiMessage;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,11 +19,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
 @RestController
+@Tag(name = "System Administration", description = "Endpoints for system-level administrative operations")
 @RequestMapping("/system")
+@SecurityRequirement(name = "bearerAuth")
 public class SystemAdminController {
   private final SystemAdminService systemAdminService;
 
   @PostMapping("/member")
+  @Operation(summary = "Add system member", description = "Registers a new system employee and sends verification email")
   public ResponseEntity<ApiResponse<Object>> addSystemMember(
     @Valid @RequestBody SystemEmployeeRegistrationRequest request
   ) {

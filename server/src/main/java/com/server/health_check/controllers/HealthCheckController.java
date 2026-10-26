@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequestMapping("/health-check")
-@Tag(name = "Health Check", description = "Health Check")
+@Tag(name = "Health Check", description = "Endpoint for monitoring API health status")
 public class HealthCheckController {
   @GetMapping
-  @Operation(summary = "Health Check", description = "Health Check")
+  @Operation(summary = "Health check", description = "Returns the current health status of the API")
   public ResponseEntity<ApiResponse<Object>> healthCheck() {
     log.info("Health check successful");
     return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.HEALTH_CHECK_SUCCESS_MESSAGE.getMessage(), null);

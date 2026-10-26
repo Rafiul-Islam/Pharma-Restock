@@ -9,6 +9,9 @@ import com.server.medicine.dtos.MedicineDto;
 import com.server.medicine.entities.MedicineCompany;
 import com.server.medicine.mappers.MedicineCompanyMapper;
 import com.server.medicine.services.MedicineCompanyService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,12 +22,15 @@ import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
+@Tag(name = "Medicine Company Management", description = "Endpoints for managing pharmaceutical companies and their associated medicines")
 @RequestMapping("/medicines/companies")
+@SecurityRequirement(name = "bearerAuth")
 public class MedicineCompanyController {
   private final MedicineCompanyService medicineCompanyService;
   private final MedicineCompanyMapper medicineCompanyMapper;
 
   @GetMapping
+  @Operation(summary = "Get all medicine companies", description = "Retrieves a list of all registered pharmaceutical companies")
   public ResponseEntity<ApiResponse<List<MedicineCompanyDto>>> getAllMedicineCompany() {
     List<MedicineCompany> medicineCompanies = medicineCompanyService.getAll();
     List<MedicineCompanyDto> dtoList = medicineCompanyMapper.toDtoList(medicineCompanies);
@@ -32,6 +38,7 @@ public class MedicineCompanyController {
   }
 
   @PostMapping
+  @Operation(summary = "Create medicine company", description = "Registers a new pharmaceutical company")
   public ResponseEntity<ApiResponse<MedicineCompanyDto>> createCompany(
     @Valid @RequestBody MedicineCompanyAddRequest request
     ) {
@@ -41,6 +48,7 @@ public class MedicineCompanyController {
   }
 
   @PutMapping("/{medicineId}")
+  @Operation(summary = "Update medicine company", description = "Updates an existing medicine company with new information")
   public ResponseEntity<ApiResponse<MedicineCompanyDto>> addMedicine(
     @PathVariable Long medicineId,
     @Valid @RequestBody MedicineCompanyUpdateRequest request
@@ -51,6 +59,7 @@ public class MedicineCompanyController {
   }
 
   @DeleteMapping("/{medicineCompanyId}")
+  @Operation(summary = "Delete medicine company", description = "Permanently removes a medicine company from the system")
   public ResponseEntity<ApiResponse<MedicineDto>> deleteMedicine(
     @PathVariable Long medicineCompanyId
   ) {
