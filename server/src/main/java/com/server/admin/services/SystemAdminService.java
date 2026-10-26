@@ -52,7 +52,7 @@ public class SystemAdminService {
       throw new RuntimeException(e);
     }
 
-    userService.save(user);
+    userService.createUser(user);
   }
 
   @Transactional
@@ -77,6 +77,6 @@ public class SystemAdminService {
     user.setAddedBy(1L);
     user.setIsVerified(true);
 
-    userService.save(user);
+    userService.createUser(user);
   }
 }

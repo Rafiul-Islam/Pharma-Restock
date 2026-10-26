@@ -2,6 +2,11 @@ package com.server.user.config;
 
 
 import com.server.common.configs.SecurityRules;
+import com.server.user.enums.Permission;
+import com.server.user.enums.Role;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authorization.AuthorityAuthorizationManager;
+import org.springframework.security.authorization.AuthorizationManagers;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
 import org.springframework.stereotype.Component;
@@ -9,9 +14,25 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserSecurityRules implements SecurityRules {
 
+  private static final String[] CAN_READ_ALL_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+  private static final String[] CAN_READ_SINGLE_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
     registry
+      .requestMatchers(HttpMethod.GET, "/users").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_ALL_USER_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_ALL.name())
+        )
+      )
+      .requestMatchers(HttpMethod.GET, "/users/*").access(
+        AuthorizationManagers.anyOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SINGLE_USER_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_SINGLE_OWN.name()),
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_SINGLE_OTHER.name())
+        )
+      )
       .requestMatchers("/users/**").authenticated();
   }
 }

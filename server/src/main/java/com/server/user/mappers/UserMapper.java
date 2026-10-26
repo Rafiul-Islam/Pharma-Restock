@@ -18,6 +18,7 @@ import java.util.Set;
 public interface UserMapper {
   UserDto toDto(User user);
   Set<UserDto> toDtoList(Set<User> users);
+  List<UserDto> toDtoList(List<User> users);
   Set<RoleDto> toRoleDtoList(Set<Role> roles);
   Set<PermissionDto> toPermissionDtoList(Set<Permission> permissions);
   User toEntity(UserRegistrationRequest request);

@@ -84,7 +84,7 @@ public class ShopService {
       throw new RuntimeException(e);
     }
 
-    userService.save(user);
+    userService.createUser(user);
   }
 
   public Set<User> getShopEmployees(Long shopId) {
