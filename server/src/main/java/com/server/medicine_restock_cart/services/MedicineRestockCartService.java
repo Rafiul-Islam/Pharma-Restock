@@ -7,7 +7,6 @@ import com.server.medicine.services.MedicineService;
 import com.server.medicine_restock_cart.dtos.AddItemListToMedicineRestockCartRequest;
 import com.server.medicine_restock_cart.dtos.AddItemToMedicineRestockCartRequest;
 import com.server.medicine_restock_cart.dtos.CreateMedicineRestockCartRequest;
-import com.server.medicine_restock_cart.dtos.UpdateCartItemRequest;
 import com.server.medicine_restock_cart.entities.MedicineRestockCart;
 import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import com.server.medicine_restock_cart.enums.MedicineRestockOrderStatus;
@@ -22,7 +21,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -111,174 +112,82 @@ public class MedicineRestockCartService {
     medicineRestockCartRepository.delete(medicineRestockCart);
   }
 
-  public MedicineRestockCartItem addCartItem(UUID medicineRestockCartId, AddItemToMedicineRestockCartRequest request) {
-    log.info(
-      "Adding item to cart ID: {} for medicine ID: {} with quantity: {}",
-      medicineRestockCartId,
-      request.getMedicineId(),
-      request.getQuantity()
-    );
-
-    MedicineRestockCart existingCart = medicineRestockCartRepository.findById(medicineRestockCartId)
-      .orElseThrow(() -> {
-        log.warn("Failed to add item. Cart not found with ID: {}", medicineRestockCartId);
-        return new MedicineRestockCartNotFoundException();
-      });
-
-    if (
-      !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DRAFT.name()) &&
-        !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.APPROVED.name()) &&
-        !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
-        !authService.getCurrentUser().hasPermission(userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE))
-    ){
-      log.warn("Failed to add cart ID: {}. Invalid current status: {}", medicineRestockCartId, existingCart.getStatus().getName());
-      throw new IllegalArgumentException("Invalid Cart for adding item");
-    }
-
-
-
-    Medicine medicine = medicineService.getById(request.getMedicineId())
-      .orElseThrow(() -> {
-        log.warn("Failed to add item. Medicine not found with ID: {}", request.getMedicineId());
-        return new IllegalArgumentException("Medicine not found");
-      });
-
-    MedicineRestockCartItem medicineRestockCartItem = existingCart.addCartItem(medicine, request.getQuantity());
-    medicineRestockCartItem.setUpdatedBy(authService.getCurrentUser());
-    medicineRestockCartRepository.save(existingCart);
-    log.info("Successfully added item to cart ID: {}", medicineRestockCartId);
-
-    return medicineRestockCartItem;
-  }
-
-  public List<MedicineRestockCartItem> addCartItems(
+  public List<MedicineRestockCartItem> addItemsToCart(
     UUID medicineRestockCartId,
     AddItemListToMedicineRestockCartRequest request
   ) {
-    log.info(
-      "Adding {} items to cart ID: {}",
-      request.getMedicines().size(),
-      medicineRestockCartId
-    );
+    log.info("Starting cart sync for cart ID: {} with {} requested items", medicineRestockCartId, request.getMedicines().size());
+    MedicineRestockCart cart = medicineRestockCartRepository.findById(medicineRestockCartId).orElseThrow(() -> {
+      log.warn("Cart not found with ID: {}", medicineRestockCartId);
+      return new MedicineRestockCartNotFoundException();
+    });
 
-    MedicineRestockCart existingCart = medicineRestockCartRepository
-      .findById(medicineRestockCartId)
-      .orElseThrow(() -> {
-        log.warn(
-          "Failed to add items. Cart not found with ID: {}",
-          medicineRestockCartId
-        );
-        return new MedicineRestockCartNotFoundException();
-      });
-
-    String status = existingCart.getStatus().getName();
+    String status = cart.getStatus().getName();
+    log.debug("Cart ID: {} current status: {}", medicineRestockCartId, status);
 
     if (
       !status.equals(MedicineRestockOrderStatus.DRAFT.name()) &&
         !status.equals(MedicineRestockOrderStatus.APPROVED.name()) &&
         !status.equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
-        !authService.getCurrentUser().hasPermission(
-          userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE)
-        )
+        !authService.getCurrentUser().hasPermission(userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE))
     ) {
-      log.warn(
-        "Failed to add items to cart ID: {}. Invalid current status: {}",
-        medicineRestockCartId,
-        status
-      );
-      throw new IllegalArgumentException("Invalid Cart for adding items");
+      log.warn("Cart sync rejected for cart ID: {} due to invalid status: {}", medicineRestockCartId, status);
+      throw new IllegalArgumentException("Invalid Cart for updating items");
     }
 
-    List<MedicineRestockCartItem> cartItems = new ArrayList<>();
+    var currentUser = authService.getCurrentUser();
+
+    Set<Long> requestedMedicineIds = request.getMedicines().stream()
+      .map(AddItemToMedicineRestockCartRequest::getMedicineId)
+      .collect(Collectors.toSet());
+
+    int initialItemCount = cart.getCartItems().size();
+
+    boolean itemsRemoved = cart.getCartItems().removeIf(item -> !requestedMedicineIds.contains(item.getMedicine().getId()));
+
+    if (itemsRemoved) {
+      log.info("Removed items not present in request from cart ID: {}", medicineRestockCartId);
+    }
 
     for (AddItemToMedicineRestockCartRequest itemRequest : request.getMedicines()) {
-      log.info(
-        "Adding medicine ID: {} with quantity: {} to cart ID: {}",
+      log.debug(
+        "Processing medicine ID: {} with requested quantity: {} for cart ID: {}",
         itemRequest.getMedicineId(),
         itemRequest.getQuantity(),
         medicineRestockCartId
       );
 
-      Medicine medicine = medicineService
-        .getById(itemRequest.getMedicineId())
-        .orElseThrow(() -> {
-          log.warn(
-            "Failed to add item. Medicine not found with ID: {}",
-            itemRequest.getMedicineId()
-          );
-          return new IllegalArgumentException("Medicine not found");
-        });
-
-      MedicineRestockCartItem cartItem = existingCart.addCartItem(
-        medicine,
-        itemRequest.getQuantity()
-      );
-
-      cartItem.setUpdatedBy(authService.getCurrentUser());
-      cartItems.add(cartItem);
-    }
-
-    medicineRestockCartRepository.save(existingCart);
-
-    log.info(
-      "Successfully added {} items to cart ID: {}",
-      cartItems.size(),
-      medicineRestockCartId
-    );
-
-    return cartItems;
-  }
-
-  public MedicineRestockCartItem updateCartItem(UUID medicineRestockCartId, Long medicineId, UpdateCartItemRequest request) {
-    log.info("Updating cart item for cart ID: {} and medicine ID: {}", medicineRestockCartId, medicineId);
-
-    MedicineRestockCart existingCart = medicineRestockCartRepository.findById(medicineRestockCartId)
-      .orElseThrow(() -> {
-        log.warn("Failed to update cart item. Cart not found with ID: {}", medicineRestockCartId);
-        return new MedicineRestockCartNotFoundException("Cart not found");
+      Medicine medicine = medicineService.getById(itemRequest.getMedicineId()).orElseThrow(() -> {
+        log.warn("Medicine not found with ID: {} while syncing cart ID: {}", itemRequest.getMedicineId(), medicineRestockCartId);
+        return new IllegalArgumentException("Medicine not found");
       });
 
-    if (
-      !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DRAFT.name()) &&
-      !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.APPROVED.name()) &&
-      !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
-       !authService.getCurrentUser().hasPermission(userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE))
-    ){
-      log.warn("Failed to update cart ID: {}. Invalid current status: {}", medicineRestockCartId, existingCart.getStatus().getName());
-      throw new IllegalArgumentException("Invalid Cart for updating item");
+      MedicineRestockCartItem existingItem = cart.getCartItems().stream()
+        .filter(item -> item.getMedicine().getId().equals(itemRequest.getMedicineId()))
+        .findFirst()
+        .orElse(null);
+
+      if (existingItem != null) {
+        Integer oldQuantity = existingItem.getQuantity();
+        existingItem.setQuantity(itemRequest.getQuantity());
+        existingItem.setUpdatedBy(currentUser);
+
+        log.info("Updated medicine ID: {} quantity from {} to {} in cart ID: {}", itemRequest.getMedicineId(), oldQuantity, itemRequest.getQuantity(), medicineRestockCartId);
+      } else {
+        MedicineRestockCartItem newItem = cart.addCartItem(medicine, itemRequest.getQuantity());
+        newItem.setUpdatedBy(currentUser);
+
+        log.info("Added medicine ID: {} with quantity: {} to cart ID: {}", itemRequest.getMedicineId(), itemRequest.getQuantity(), medicineRestockCartId);
+      }
     }
 
-    MedicineRestockCartItem cartItem = existingCart.getCartItem(medicineId);
-    if (cartItem == null) {
-      log.warn("Failed to update cart item. Cart item not found with ID: {}", medicineId);
-      throw new IllegalArgumentException("Medicine in cart not found");
-    }
-    MedicineRestockCartItem updateEntity = medicineRestockCartMapper.toUpdateEntity(request, cartItem);
-    updateEntity.setUpdatedBy(authService.getCurrentUser());
-    medicineRestockCartRepository.save(existingCart);
-    log.info("Successfully updated cart item for cart ID: {} and medicine ID: {}", medicineRestockCartId, medicineId);
+    medicineRestockCartRepository.save(cart);
 
-    return updateEntity;
-  }
+    int finalItemCount = cart.getCartItems().size();
 
-  public void deleteCartItem(UUID medicineRestockCartId, Long medicineId) {
-    log.info("Attempting to delete cart item with medicine ID: {} from cart ID: {}", medicineId, medicineRestockCartId);
+    log.info("Successfully synced cart ID: {}. Initial items: {}, requested items: {}, final items: {}", medicineRestockCartId, initialItemCount, request.getMedicines().size(), finalItemCount);
 
-    MedicineRestockCart existingCart = medicineRestockCartRepository.findById(medicineRestockCartId)
-      .orElseThrow(() -> {
-        log.warn("Failed to delete cart item. Cart not found with ID: {}", medicineRestockCartId);
-        return new MedicineRestockCartNotFoundException("Cart not found");
-      });
-
-    MedicineRestockCartItem cartItem = existingCart.getCartItem(medicineId);
-    if (cartItem == null) {
-      log.warn("Failed to delete cart item. Cart item not found with ID: {}", medicineId);
-      throw new IllegalArgumentException("Medicine in cart not found");
-    }
-
-    existingCart.removeItem(cartItem);
-    medicineRestockCartRepository.save(existingCart);
-    log.info("Successfully deleted cart item with medicine ID: {} from cart ID: {}", medicineId, medicineRestockCartId);
+    return new ArrayList<>(cart.getCartItems());
   }
 
   public MedicineRestockCart clearCart(UUID medicineRestockCartId) {

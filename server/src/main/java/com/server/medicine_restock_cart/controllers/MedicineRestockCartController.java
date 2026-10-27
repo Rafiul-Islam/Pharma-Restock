@@ -107,47 +107,14 @@ public class MedicineRestockCartController {
     return ApiResponseBuilder.success(HttpStatus.OK, "Successfully clear restock cart", medicineRestockCartDto);
   }
 
-  @PostMapping("/{medicineRestockCartId}/medicine")
-  @Operation(summary = "Add medicine to cart", description = "Adds a medicine to a restock cart")
-  public ResponseEntity<ApiResponse<MedicineRestockCartItemDto>> addMedicineToCart(
-    @PathVariable UUID medicineRestockCartId,
-    @Valid @RequestBody AddItemToMedicineRestockCartRequest request
-  ) {
-    MedicineRestockCartItem medicineRestockCartItem = medicineRestockCartService.addCartItem(medicineRestockCartId, request);
-    MedicineRestockCartItemDto medicineRestockCartItemDto = medicineRestockCartMapper.toDto(medicineRestockCartItem);
-    return ApiResponseBuilder.success(HttpStatus.CREATED, "Successfully add medicine to restock cart", medicineRestockCartItemDto);
-  }
-
   @PostMapping("/{medicineRestockCartId}/medicines")
   @Operation(summary = "Add medicine list to cart", description = "Adds a medicine list to a restock cart")
-  public ResponseEntity<ApiResponse<List<MedicineRestockCartItemDto>>> addMedicineListToCart(
+  public ResponseEntity<ApiResponse<List<MedicineRestockCartItemDto>>> addItemsToCart(
     @PathVariable UUID medicineRestockCartId,
     @Valid @RequestBody AddItemListToMedicineRestockCartRequest request
   ) {
-    List<MedicineRestockCartItem> medicineRestockCartItems = medicineRestockCartService.addCartItems(medicineRestockCartId, request);
+    List<MedicineRestockCartItem> medicineRestockCartItems = medicineRestockCartService.addItemsToCart(medicineRestockCartId, request);
     List<MedicineRestockCartItemDto> medicineRestockCartItemDtos = medicineRestockCartMapper.toCartItemDtoList(medicineRestockCartItems);
-    return ApiResponseBuilder.success(HttpStatus.CREATED, "Successfully add medicine list to restock cart", medicineRestockCartItemDtos);
-  }
-
-  @PutMapping("/{medicineRestockCartId}/medicine/{medicineId}")
-  @Operation(summary = "Update cart item", description = "Updates the quantity of a medicine in a restock cart")
-  public ResponseEntity<ApiResponse<MedicineRestockCartItemDto>> updateCartItem(
-    @PathVariable UUID medicineRestockCartId,
-    @PathVariable Long medicineId,
-    @Valid @RequestBody UpdateCartItemRequest request
-  ) {
-    MedicineRestockCartItem medicineRestockCartItem = medicineRestockCartService.updateCartItem(medicineRestockCartId, medicineId, request);
-    MedicineRestockCartItemDto medicineRestockCartItemDto = medicineRestockCartMapper.toDto(medicineRestockCartItem);
-    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully update medicine to restock cart", medicineRestockCartItemDto);
-  }
-
-  @DeleteMapping("/{medicineRestockCartId}/medicine/{medicineId}")
-  @Operation(summary = "Remove medicine from cart", description = "Removes a specific medicine from a restock cart")
-  public ResponseEntity<ApiResponse<Null>> deleteCartItem(
-    @PathVariable UUID medicineRestockCartId,
-    @PathVariable Long medicineId
-  ) {
-    medicineRestockCartService.deleteCartItem(medicineRestockCartId, medicineId);
-    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully delete medicine to restock cart", null);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully add medicine list to restock cart", medicineRestockCartItemDtos);
   }
 }
