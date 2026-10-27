@@ -4,6 +4,7 @@ import com.server.auth.services.AuthService;
 import com.server.auth.services.UserService;
 import com.server.medicine.entities.Medicine;
 import com.server.medicine.services.MedicineService;
+import com.server.medicine_restock_cart.dtos.AddItemListToMedicineRestockCartRequest;
 import com.server.medicine_restock_cart.dtos.AddItemToMedicineRestockCartRequest;
 import com.server.medicine_restock_cart.dtos.CreateMedicineRestockCartRequest;
 import com.server.medicine_restock_cart.dtos.UpdateCartItemRequest;
@@ -19,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -133,6 +135,8 @@ public class MedicineRestockCartService {
       throw new IllegalArgumentException("Invalid Cart for adding item");
     }
 
+
+
     Medicine medicine = medicineService.getById(request.getMedicineId())
       .orElseThrow(() -> {
         log.warn("Failed to add item. Medicine not found with ID: {}", request.getMedicineId());
@@ -145,6 +149,84 @@ public class MedicineRestockCartService {
     log.info("Successfully added item to cart ID: {}", medicineRestockCartId);
 
     return medicineRestockCartItem;
+  }
+
+  public List<MedicineRestockCartItem> addCartItems(
+    UUID medicineRestockCartId,
+    AddItemListToMedicineRestockCartRequest request
+  ) {
+    log.info(
+      "Adding {} items to cart ID: {}",
+      request.getMedicines().size(),
+      medicineRestockCartId
+    );
+
+    MedicineRestockCart existingCart = medicineRestockCartRepository
+      .findById(medicineRestockCartId)
+      .orElseThrow(() -> {
+        log.warn(
+          "Failed to add items. Cart not found with ID: {}",
+          medicineRestockCartId
+        );
+        return new MedicineRestockCartNotFoundException();
+      });
+
+    String status = existingCart.getStatus().getName();
+
+    if (
+      !status.equals(MedicineRestockOrderStatus.DRAFT.name()) &&
+        !status.equals(MedicineRestockOrderStatus.APPROVED.name()) &&
+        !status.equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
+        !authService.getCurrentUser().hasPermission(
+          userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE)
+        )
+    ) {
+      log.warn(
+        "Failed to add items to cart ID: {}. Invalid current status: {}",
+        medicineRestockCartId,
+        status
+      );
+      throw new IllegalArgumentException("Invalid Cart for adding items");
+    }
+
+    List<MedicineRestockCartItem> cartItems = new ArrayList<>();
+
+    for (AddItemToMedicineRestockCartRequest itemRequest : request.getMedicines()) {
+      log.info(
+        "Adding medicine ID: {} with quantity: {} to cart ID: {}",
+        itemRequest.getMedicineId(),
+        itemRequest.getQuantity(),
+        medicineRestockCartId
+      );
+
+      Medicine medicine = medicineService
+        .getById(itemRequest.getMedicineId())
+        .orElseThrow(() -> {
+          log.warn(
+            "Failed to add item. Medicine not found with ID: {}",
+            itemRequest.getMedicineId()
+          );
+          return new IllegalArgumentException("Medicine not found");
+        });
+
+      MedicineRestockCartItem cartItem = existingCart.addCartItem(
+        medicine,
+        itemRequest.getQuantity()
+      );
+
+      cartItem.setUpdatedBy(authService.getCurrentUser());
+      cartItems.add(cartItem);
+    }
+
+    medicineRestockCartRepository.save(existingCart);
+
+    log.info(
+      "Successfully added {} items to cart ID: {}",
+      cartItems.size(),
+      medicineRestockCartId
+    );
+
+    return cartItems;
   }
 
   public MedicineRestockCartItem updateCartItem(UUID medicineRestockCartId, Long medicineId, UpdateCartItemRequest request) {

@@ -24,5 +24,7 @@ public interface MedicineRestockCartMapper {
   @Mapping(source = "updatedBy.name", target = "lastUpdatedBy")
   MedicineRestockCartItemDto toDto(MedicineRestockCartItem medicineRestockCartItem);
 
+  List<MedicineRestockCartItemDto> toCartItemDtoList(List<MedicineRestockCartItem> medicineRestockCartItem);
+
   MedicineRestockCartItem toUpdateEntity(UpdateCartItemRequest request, @MappingTarget MedicineRestockCartItem cartItem);
 }
