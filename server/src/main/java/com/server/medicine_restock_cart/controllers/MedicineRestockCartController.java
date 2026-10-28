@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -94,6 +95,16 @@ public class MedicineRestockCartController {
     MedicineRestockCart medicineRestockCart = medicineRestockCartService.approveCart(shopId, medicineRestockCartId);
     MedicineRestockCartDto medicineRestockCartDto = medicineRestockCartMapper.toDto(medicineRestockCart);
     return ApiResponseBuilder.success(HttpStatus.OK, "Cart Approved for delivery", medicineRestockCartDto);
+  }
+
+  @PostMapping("/{medicineRestockCartId}/delivery")
+  @Operation(summary = "Deliver cart order to representative", description = "Delivers a restock cart order to the designated company representative")
+  public ResponseEntity<ApiResponse<CartDeliveryResponse>> deliverCartOrderToRepresentative(
+    @PathVariable Long shopId,
+    @PathVariable UUID medicineRestockCartId
+  ) {
+    CartDeliveryResponse cartDeliveryResponse = medicineRestockCartService.deliverCartOrderToRepresentative(shopId, medicineRestockCartId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Cart order successfully delivered to representatives", cartDeliveryResponse);
   }
 
   @DeleteMapping("/{medicineRestockCartId}")

@@ -3,21 +3,26 @@ package com.server.medicine_restock_cart.services;
 import com.server.auth.services.AuthService;
 import com.server.auth.services.UserService;
 import com.server.medicine.entities.Medicine;
+import com.server.medicine.entities.MedicineCompanyRepresentative;
+import com.server.medicine.services.MedicineCompanyRepresentativeService;
 import com.server.medicine.services.MedicineService;
-import com.server.medicine_restock_cart.dtos.AddItemListToMedicineRestockCartRequest;
-import com.server.medicine_restock_cart.dtos.AddItemToMedicineRestockCartRequest;
-import com.server.medicine_restock_cart.dtos.CreateMedicineRestockCartRequest;
+import com.server.medicine_restock_cart.dtos.*;
 import com.server.medicine_restock_cart.entities.MedicineRestockCart;
 import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import com.server.medicine_restock_cart.enums.MedicineRestockOrderStatus;
 import com.server.medicine_restock_cart.exceptions.MedicineRestockCartNotFoundException;
+import com.server.medicine_restock_cart.mappers.MedicineRestockCartMapper;
+import com.server.medicine_restock_cart.repositories.MedicineRestockCartItemRepository;
 import com.server.medicine_restock_cart.repositories.MedicineRestockCartRepository;
+import com.server.shop.dtos.ShopDto;
 import com.server.shop.entities.Shop;
+import com.server.shop.mappers.ShopMapper;
 import com.server.shop.services.ShopService;
 import com.server.user.entities.User;
 import com.server.user.enums.Permission;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.antlr.v4.runtime.misc.Triple;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +39,10 @@ public class MedicineRestockCartService {
   private final AuthService authService;
   private final UserService userService;
   private final ShopService shopService;
+  private final MedicineRestockCartItemRepository medicineRestockCartItemRepository;
+  private final MedicineCompanyRepresentativeService medicineCompanyRepresentativeService;
+  private final MedicineRestockCartMapper medicineRestockCartMapper;
+  private final ShopMapper shopMapper;
 
   public MedicineRestockCart findById(Long shopId, UUID medicineRestockCartId) {
     User currentUser = authService.getCurrentUser();
@@ -266,6 +275,59 @@ public class MedicineRestockCartService {
     log.info("Successfully cleared cart with ID: {}", medicineRestockCartId);
 
     return existingCart;
+  }
+
+  public CartDeliveryResponse deliverCartOrderToRepresentative(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    log.info("User ID: {} starting cart order delivery to representative for Shop ID: {}, Cart ID: {}",
+      currentUser.getId(), shopId, medicineRestockCartId);
+
+
+    Shop shop = shopService.getById(shopId).orElseThrow(() -> {
+      log.warn("Shop not found with ID {} for User ID {}", shopId, currentUser.getId());
+      return new IllegalArgumentException("Shop not found with ID: " + shopId);
+    });
+    ShopDto shopDto = shopMapper.toDto(shop);
+
+    MedicineRestockCart cart = getByShopIdAndCartId(shopId, medicineRestockCartId).orElseThrow(() -> {
+      log.warn("Cart delivery failed: Cart not found with ID: {} for Shop ID: {} by User ID: {}",
+        medicineRestockCartId, shopId, currentUser.getId());
+      return new MedicineRestockCartNotFoundException();
+    });
+
+    String status = cart.getStatus().getName();
+    log.debug("Cart ID: {} current status: {}", medicineRestockCartId, status);
+
+    if (!status.equals(MedicineRestockOrderStatus.APPROVED.name())) {
+      log.warn("Cart delivery rejected for Cart ID: {} (Shop ID: {}) due to invalid status: {}. Expected status: {}",
+        medicineRestockCartId, shopId, status, MedicineRestockOrderStatus.APPROVED.name());
+      throw new IllegalArgumentException("Invalid Cart for delivery processing");
+    }
+
+    Set<MedicineCompanyRepresentative> cartCompanyRepresentatives = shopService.getCartItemsCompanyRepresentatives(shopId, medicineRestockCartId);
+    log.debug("Found {} company representatives for Cart ID: {}", cartCompanyRepresentatives.size(), medicineRestockCartId);
+
+    Map<String, List<MedicineRestockCartItemDto>> cartCompanyItemsMap = new HashMap<>();
+
+    cartCompanyRepresentatives.forEach(r -> {
+      Long companyId = r.getMedicineCompany().getId();
+      MedicineCompanyRepresentative shopCompanyRepresentative = medicineCompanyRepresentativeService.getByRepresentativeByShopIdAndCompanyId(shopId, companyId);
+
+      List<MedicineRestockCartItem> cartCompanyItems = medicineRestockCartItemRepository.findAllByCart_IdAndMedicine_Company_Id(medicineRestockCartId, companyId);
+      List<MedicineRestockCartItemDto> cartItemDtoList = medicineRestockCartMapper.toCartItemDtoList(cartCompanyItems);
+
+      cartCompanyItemsMap.put(shopCompanyRepresentative.getEmail(), cartItemDtoList);
+
+      log.debug("Mapped {} items for representative email: {} (Company ID: {}) for Cart ID: {}",
+        cartItemDtoList.size(), shopCompanyRepresentative.getEmail(), companyId, medicineRestockCartId);
+    });
+
+    log.info("Successfully prepared delivery data with Shop ID: {} for {} company representatives for Cart ID: {} by User ID: {}",
+      shopId, cartCompanyItemsMap.size(), medicineRestockCartId, currentUser.getId());
+
+    return new CartDeliveryResponse(shopDto, cartCompanyItemsMap);
   }
 
   public Optional<MedicineRestockCart> getByShopIdAndCartId(Long shopId, UUID medicineRestockCartId) {

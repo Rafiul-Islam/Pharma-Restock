@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Restock Order Request</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 0;
+      color: #333333;
+    }
+    .email-container {
+      max-width: 600px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e0e5eb;
+    }
+    .header {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      padding: 24px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .content {
+      padding: 30px 24px;
+    }
+    .greeting {
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    /* Shop Card Styling */
+    .shop-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .shop-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: #1a202c;
+      border-bottom: 2px solid #cbd5e0;
+      padding-bottom: 6px;
+    }
+    .shop-details {
+      font-size: 14px;
+      color: #4a5568;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .info-box {
+      background-color: #ebf8ff;
+      border-left: 4px solid #3182ce;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      border-radius: 0 4px 4px 0;
+      font-size: 14px;
+      color: #2b6cb0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th {
+      background-color: #f7fafc;
+      color: #4a5568;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #2d3748;
+    }
+    tr:nth-child(even) {
+      background-color: #fcfcfc;
+    }
+    .badge-power {
+      background-color: #edf2f7;
+      color: #4a5568;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-qty {
+      background-color: #e6fffa;
+      color: #234e52;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    .total-count {
+      margin-top: 20px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4a5568;
+    }
+    .footer {
+      background-color: #f7fafc;
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>New Restock Order Request</h1>
+  </div>
+
+  <!-- Body Content -->
+  <div class="content">
+    <p class="greeting">Dear Representative (<span th:text="${email}">representative@email.com</span>),</p>
+    <p style="font-size: 14px; color: #4a5568;">
+      You have received a new medicine restock order from the following pharmacy:
+    </p>
+
+    <!-- Shop Information Card -->
+    <div class="shop-card">
+      <h3 th:text="${shop.name}">Pharmacy Name</h3>
+      <p class="shop-details">
+        <strong>Address:</strong> <span th:text="${shop.address}">House #00, Road #00</span><br>
+        <strong>Area:</strong> <span th:text="${shop.area}">Area Name</span><br>
+        <strong>City / District:</strong> <span th:text="${shop.city + ', ' + shop.district}">City, District</span>
+      </p>
+    </div>
+
+    <div class="info-box">
+      <strong>Order Overview:</strong> Total <span th:text="${#lists.size(items)}">0</span> medicine item(s) requested for your company.
+    </div>
+
+    <!-- Medicine Items Table -->
+    <table>
+      <thead>
+      <tr>
+        <th style="width: 10%;">#</th>
+        <th style="width: 45%;">Medicine Name</th>
+        <th style="width: 25%;">Strength</th>
+        <th style="width: 20%; text-align: center;">Quantity</th>
+      </tr>
+      </thead>
+      <tbody>
+      <!-- Dynamic Loop over individual representative's items list -->
+      <tr th:each="item, iterStat : ${items}">
+        <td th:text="${iterStat.count}">1</td>
+        <td style="font-weight: 600;" th:text="${item.medicine.name}">Fexo</td>
+        <td>
+          <span class="badge-power" th:text="${item.medicine.power + ' mg'}">120 mg</span>
+        </td>
+        <td style="text-align: center;">
+          <span class="badge-qty" th:text="${item.quantity}">3</span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <!-- Footer Info inside card -->
+    <div class="total-count">
+      Total Items: <span style="color: #2b6cb0;" th:text="${#lists.size(items)}">0</span>
+    </div>
+  </div>
+
+  <!-- Email Footer -->
+  <div class="footer">
+    <p>This is an automated order delivery email from your Partner Pharmacy System.</p>
+    <p>&copy; 2026 Pharmacy Management System. All rights reserved.</p>
+  </div>
+</div>
+
+</body>
+</html>
