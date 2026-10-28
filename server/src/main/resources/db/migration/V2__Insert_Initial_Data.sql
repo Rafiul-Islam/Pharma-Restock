@@ -93,7 +93,7 @@ INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALU
 INSERT INTO medicine_restock_order_statuses (id, name, label) VALUES
 (1, 'DRAFT', 'Draft'),
 (2, 'PENDING', 'Pending Approval'),
-(3, 'APPROVED', 'Verified & Sent to SR'),
+(3, 'APPROVED', 'Approved'),
 (4, 'CANCELLED', 'Cancelled'),
 (5, 'DELIVERED', 'Delivered');
 

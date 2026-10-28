@@ -10,6 +10,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import java.util.List;
+import java.util.Set;
 
 @Mapper(componentModel = "spring")
 public interface MedicineRestockCartMapper {
@@ -17,7 +18,7 @@ public interface MedicineRestockCartMapper {
   @Mapping(target = "status", source = "status.label")
   MedicineRestockCartDto toDto(MedicineRestockCart medicineRestockCart);
 
-  List<MedicineRestockCartDto> toDtoList(List<MedicineRestockCart> medicineRestockCarts);
+  Set<MedicineRestockCartDto> toDtos(Set<MedicineRestockCart> medicineRestockCarts);
 
   @Mapping(source = "medicine", target = "medicine")
   @Mapping(source = "medicine.company.name", target = "medicine.company")

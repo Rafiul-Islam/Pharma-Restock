@@ -3,7 +3,7 @@ package com.server.user.mappers;
 import com.server.admin.dtos.SystemEmployeeRegistrationRequest;
 import com.server.auth.dtos.LoginResponse;
 import com.server.auth.dtos.UserRegistrationRequest;
-import com.server.shop.dtos.AddShopEmployeeRequest;
+import com.server.shop.dtos.ShopEmployeeAddRequest;
 import com.server.user.dtos.*;
 import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
@@ -23,7 +23,7 @@ public interface UserMapper {
   Set<PermissionDto> toPermissionDtoList(Set<Permission> permissions);
   User toEntity(UserRegistrationRequest request);
   User toEntity(SystemEmployeeRegistrationRequest request);
-  User toEntity(AddShopEmployeeRequest request);
+  User toEntity(ShopEmployeeAddRequest request);
   void updateEntity(UpdateUserRequest request, @MappingTarget User user);
   LoginResponse convertTo(User user, @MappingTarget LoginResponse loginResponse);
 }

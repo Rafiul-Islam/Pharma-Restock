@@ -11,64 +11,87 @@ import com.server.medicine_restock_cart.entities.MedicineRestockCart;
 import com.server.medicine_restock_cart.entities.MedicineRestockCartItem;
 import com.server.medicine_restock_cart.enums.MedicineRestockOrderStatus;
 import com.server.medicine_restock_cart.exceptions.MedicineRestockCartNotFoundException;
-import com.server.medicine_restock_cart.mappers.MedicineRestockCartMapper;
 import com.server.medicine_restock_cart.repositories.MedicineRestockCartRepository;
+import com.server.shop.entities.Shop;
+import com.server.shop.services.ShopService;
+import com.server.user.entities.User;
 import com.server.user.enums.Permission;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
 @RequiredArgsConstructor
 @Service
 public class MedicineRestockCartService {
-
   private final MedicineRestockCartRepository medicineRestockCartRepository;
   private final MedicineService medicineService;
-  private final MedicineRestockCartMapper medicineRestockCartMapper;
   private final MedicineRestockOrderStatusService medicineRestockOrderStatusService;
   private final AuthService authService;
   private final UserService userService;
+  private final ShopService shopService;
 
-  public MedicineRestockCart findById(UUID medicineRestockCartId) {
+  public MedicineRestockCart findById(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Fetching medicine restock cart by ID: {}", medicineRestockCartId);
-    return medicineRestockCartRepository.findById(medicineRestockCartId)
+    return medicineRestockCartRepository.findByIdAndShop_Id(medicineRestockCartId, shopId)
       .orElseThrow(() -> {
         log.warn("Medicine restock cart not found with ID: {}", medicineRestockCartId);
         return new MedicineRestockCartNotFoundException();
       });
   }
 
-  public List<MedicineRestockCart> findAll() {
+  public Set<MedicineRestockCart> findAll(Long shopId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Fetching all medicine restock carts");
-    List<MedicineRestockCart> carts = medicineRestockCartRepository.findAll();
-    log.info("Successfully fetched {} medicine restock cart(s)", carts.size());
-    return carts;
+    Shop existingShop = shopService.getById(shopId).orElseThrow(() -> {
+      log.info("");
+      return new IllegalArgumentException("Invalid shop id");
+    });
+    return existingShop.getMedicineRestockCarts();
   }
 
   @Transactional
-  public MedicineRestockCart create(CreateMedicineRestockCartRequest request) {
+  public MedicineRestockCart create(Long shopId, CreateMedicineRestockCartRequest request) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Creating a new medicine restock cart");
     MedicineRestockCart cart = new MedicineRestockCart();
     cart.setTitle(request.getTitle());
     cart.setStatus(medicineRestockOrderStatusService.getByName(MedicineRestockOrderStatus.DRAFT.name()));
     cart.setUpdatedBy(authService.getCurrentUser());
+
+    Shop existingShop = shopService.getById(shopId).orElseThrow(() -> {
+      log.info("Shop not found with Id {}", shopId);
+      return new IllegalArgumentException("Invalid Shop Id");
+    });
+    cart.setShop(existingShop);
+
     MedicineRestockCart savedCart = medicineRestockCartRepository.save(cart);
     log.info("Successfully created medicine restock cart with ID: {}", savedCart.getId());
     return savedCart;
   }
 
-  public MedicineRestockCart backToDraftCart(UUID medicineRestockCartId) {
+  public MedicineRestockCart backToDraftCart(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Attempting to sent back to draft status, medicine restock cart with ID: {}", medicineRestockCartId);
-    MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
-    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.PENDING.name())){
+    MedicineRestockCart medicineRestockCart = getByShopIdAndCartId(shopId, medicineRestockCartId)
+      .orElseThrow(() -> {
+        log.warn("Failed to sent back to draft status. Cart not found with ID: {}", medicineRestockCartId);
+        return new RuntimeException("Cart not found");
+      });
+    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.PENDING.name())) {
       log.warn("Failed to sent back to draft, cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
       throw new IllegalArgumentException("Invalid Cart for sent back to draft");
     }
@@ -79,10 +102,17 @@ public class MedicineRestockCartService {
     return updatedCart;
   }
 
-  public MedicineRestockCart applyForApproveCart(UUID medicineRestockCartId) {
+  public MedicineRestockCart applyForApproveCart(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Attempting to apply for approval medicine restock cart with ID: {}", medicineRestockCartId);
-    MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
-    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.DRAFT.name())){
+    MedicineRestockCart medicineRestockCart = getByShopIdAndCartId(shopId, medicineRestockCartId)
+      .orElseThrow(() -> {
+        log.warn("Failed to apply for approval medicine restock cart. Cart not found with ID: {}", medicineRestockCartId);
+        return new RuntimeException("Cart not found");
+      });
+    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.DRAFT.name())) {
       log.warn("Failed to sent for approval cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
       throw new IllegalArgumentException("Invalid Cart for getting apply for approval");
     }
@@ -93,10 +123,17 @@ public class MedicineRestockCartService {
     return updatedCart;
   }
 
-  public MedicineRestockCart approveCart(UUID medicineRestockCartId) {
+  public MedicineRestockCart approveCart(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Attempting to approve medicine restock cart with ID: {}", medicineRestockCartId);
-    MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
-    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.PENDING.name())){
+    MedicineRestockCart medicineRestockCart = getByShopIdAndCartId(shopId, medicineRestockCartId)
+      .orElseThrow(() -> {
+        log.warn("Failed to approve medicine restock cart. Cart not found with ID: {}", medicineRestockCartId);
+        return new RuntimeException("Cart not found");
+      });
+    if (!medicineRestockCart.getStatus().getName().equals(MedicineRestockOrderStatus.PENDING.name())) {
       log.warn("Failed to approve cart ID: {}. Invalid current status: {}", medicineRestockCartId, medicineRestockCart.getStatus().getName());
       throw new IllegalArgumentException("Invalid Cart for getting approved");
     }
@@ -107,17 +144,28 @@ public class MedicineRestockCartService {
     return updatedCart;
   }
 
-  public void deleteCartById(UUID medicineRestockCartId) {
-    MedicineRestockCart medicineRestockCart = findById(medicineRestockCartId);
+  public void deleteCartById(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    MedicineRestockCart medicineRestockCart = getByShopIdAndCartId(shopId, medicineRestockCartId)
+      .orElseThrow(() -> {
+        log.warn("Failed to delete cart. Cart not found with ID: {}", medicineRestockCartId);
+        return new RuntimeException("Cart not found");
+      });
     medicineRestockCartRepository.delete(medicineRestockCart);
   }
 
   public List<MedicineRestockCartItem> addItemsToCart(
+    Long shopId,
     UUID medicineRestockCartId,
     AddItemListToMedicineRestockCartRequest request
   ) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
     log.info("Starting cart sync for cart ID: {} with {} requested items", medicineRestockCartId, request.getMedicines().size());
-    MedicineRestockCart cart = medicineRestockCartRepository.findById(medicineRestockCartId).orElseThrow(() -> {
+    MedicineRestockCart cart = getByShopIdAndCartId(shopId, medicineRestockCartId).orElseThrow(() -> {
       log.warn("Cart not found with ID: {}", medicineRestockCartId);
       return new MedicineRestockCartNotFoundException();
     });
@@ -126,16 +174,12 @@ public class MedicineRestockCartService {
     log.debug("Cart ID: {} current status: {}", medicineRestockCartId, status);
 
     if (
-      !status.equals(MedicineRestockOrderStatus.DRAFT.name()) &&
-        !status.equals(MedicineRestockOrderStatus.APPROVED.name()) &&
-        !status.equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
-        !authService.getCurrentUser().hasPermission(userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE))
+      status.equals(MedicineRestockOrderStatus.APPROVED.name()) ||
+      status.equals(MedicineRestockOrderStatus.DELIVERED.name())
     ) {
       log.warn("Cart sync rejected for cart ID: {} due to invalid status: {}", medicineRestockCartId, status);
       throw new IllegalArgumentException("Invalid Cart for updating items");
     }
-
-    var currentUser = authService.getCurrentUser();
 
     Set<Long> requestedMedicineIds = request.getMedicines().stream()
       .map(AddItemToMedicineRestockCartRequest::getMedicineId)
@@ -185,15 +229,23 @@ public class MedicineRestockCartService {
 
     int finalItemCount = cart.getCartItems().size();
 
-    log.info("Successfully synced cart ID: {}. Initial items: {}, requested items: {}, final items: {}", medicineRestockCartId, initialItemCount, request.getMedicines().size(), finalItemCount);
+    log.info(
+      "Successfully synced cart ID: {}. Initial items: {}, requested items: {}, final items: {}",
+      medicineRestockCartId,
+      initialItemCount,
+      request.getMedicines().size(),
+      finalItemCount
+    );
 
     return new ArrayList<>(cart.getCartItems());
   }
 
-  public MedicineRestockCart clearCart(UUID medicineRestockCartId) {
-    log.info("Attempting to clear cart with ID: {}", medicineRestockCartId);
+  public MedicineRestockCart clearCart(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
 
-    MedicineRestockCart existingCart = medicineRestockCartRepository.findById(medicineRestockCartId)
+    log.info("Attempting to clear cart with ID: {}", medicineRestockCartId);
+    MedicineRestockCart existingCart = getByShopIdAndCartId(shopId, medicineRestockCartId)
       .orElseThrow(() -> {
         log.warn("Failed to clear cart. Cart not found with ID: {}", medicineRestockCartId);
         return new RuntimeException("Cart not found");
@@ -204,7 +256,7 @@ public class MedicineRestockCartService {
         !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.APPROVED.name()) &&
         !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
         !authService.getCurrentUser().hasPermission(userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE))
-    ){
+    ) {
       log.warn("Failed to clear cart ID: {}. Invalid current status: {}", medicineRestockCartId, existingCart.getStatus().getName());
       throw new IllegalArgumentException("Invalid Cart for clear items");
     }
@@ -214,5 +266,9 @@ public class MedicineRestockCartService {
     log.info("Successfully cleared cart with ID: {}", medicineRestockCartId);
 
     return existingCart;
+  }
+
+  public Optional<MedicineRestockCart> getByShopIdAndCartId(Long shopId, UUID medicineRestockCartId) {
+    return medicineRestockCartRepository.findByIdAndShop_Id(medicineRestockCartId, shopId);
   }
 }

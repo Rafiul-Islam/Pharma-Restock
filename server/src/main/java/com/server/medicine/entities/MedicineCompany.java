@@ -40,6 +40,9 @@ public class MedicineCompany extends BaseEntity {
   @OneToMany(mappedBy = "company", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
   private Set<Medicine> medicines = new HashSet<>();
 
+  @OneToMany(mappedBy = "medicineCompany", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, orphanRemoval = true)
+  private Set<MedicineCompanyRepresentative> companyRepresentatives = new HashSet<>();
+
   public void addMedicine(Medicine medicine) {
     this.medicines.add(medicine);
     medicine.setCompany(this);
@@ -49,4 +52,15 @@ public class MedicineCompany extends BaseEntity {
     this.medicines.remove(medicine);
     medicine.setCompany(null);
   }
+
+  public void addRepresentative(MedicineCompanyRepresentative medicineCompanyRepresentative) {
+    companyRepresentatives.add(medicineCompanyRepresentative);
+    medicineCompanyRepresentative.setMedicineCompany(this);
+  }
+
+  public void removeMedicine(MedicineCompanyRepresentative medicineCompanyRepresentative) {
+    companyRepresentatives.remove(medicineCompanyRepresentative);
+    medicineCompanyRepresentative.setMedicineCompany(this);
+  }
+
 }

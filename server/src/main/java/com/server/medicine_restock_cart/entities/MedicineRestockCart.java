@@ -2,6 +2,7 @@ package com.server.medicine_restock_cart.entities;
 
 import com.server.common.entities.BaseEntity;
 import com.server.medicine.entities.Medicine;
+import com.server.shop.entities.Shop;
 import com.server.user.entities.User;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -43,6 +44,10 @@ public class MedicineRestockCart extends BaseEntity {
   @JoinColumn(name = "approved_by")
   private User approvedBy;
 
+  @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+  @JoinColumn(name = "shop_id")
+  private Shop shop;
+
   public void setStatus(MedicineRestockOrderStatus status) {
     this.status = status;
     status.getMedicineRestockCarts().add(this);
@@ -82,5 +87,10 @@ public class MedicineRestockCart extends BaseEntity {
 
   public void clearCart() {
     cartItems.clear();
+  }
+
+  public void setShop(Shop shop) {
+    this.shop = shop;
+    shop.getMedicineRestockCarts().add(this);
   }
 }

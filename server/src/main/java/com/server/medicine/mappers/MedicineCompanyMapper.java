@@ -8,6 +8,7 @@ import com.server.medicine.entities.MedicineCompany;
 import org.mapstruct.*;
 
 import java.util.List;
+import java.util.Set;
 
 @Mapper(componentModel = "spring")
 public interface MedicineCompanyMapper {

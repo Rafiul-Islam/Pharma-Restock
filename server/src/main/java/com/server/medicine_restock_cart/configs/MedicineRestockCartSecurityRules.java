@@ -18,61 +18,61 @@ public class MedicineRestockCartSecurityRules implements SecurityRules {
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
     registry
-      .requestMatchers(HttpMethod.GET, "/medicine-restock-carts").access(
+      .requestMatchers(HttpMethod.GET, "/shops/*/medicine-restock-carts").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_READ_ALL.name())
         )
       )
-      .requestMatchers(HttpMethod.GET, "/medicine-restock-carts/*").access(
+      .requestMatchers(HttpMethod.GET, "/shops/*/medicine-restock-carts/*").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_READ_SINGLE.name())
         )
       )
-      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts").access(
+      .requestMatchers(HttpMethod.POST, "/shops/*/medicine-restock-carts").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
         )
       )
-      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/draft").access(
+      .requestMatchers(HttpMethod.POST, "/shops/*/medicine-restock-carts/*/draft").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
         )
       )
-      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/pending").access(
+      .requestMatchers(HttpMethod.POST, "/shops/*/medicine-restock-carts/*/pending").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name())
         )
       )
-      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/approve").access(
+      .requestMatchers(HttpMethod.POST, "/shops/*/medicine-restock-carts/*/approve").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_APPROVE_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_APPROVE.name())
         )
       )
-      .requestMatchers(HttpMethod.DELETE, "/medicine-restock-carts/*").access(
+      .requestMatchers(HttpMethod.DELETE, "/shops/*/medicine-restock-carts/*").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_DELETE.name())
         )
       )
-      .requestMatchers(HttpMethod.DELETE, "/medicine-restock-carts/*/medicines").access(
+      .requestMatchers(HttpMethod.DELETE, "/shops/*/medicine-restock-carts/*/medicines").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_DELETE.name())
         )
       )
-      .requestMatchers(HttpMethod.POST, "/medicine-restock-carts/*/medicines").access(
+      .requestMatchers(HttpMethod.POST, "/shops/*/medicine-restock-carts/*/medicines").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CRUD_ON_CART_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_CREATE.name()),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_ORDER_UPDATE.name())
         )
       )
-      .requestMatchers("/medicine-restock-carts/**").authenticated();
+      .requestMatchers("/shops/*/medicine-restock-carts/**").authenticated();
   }
 }

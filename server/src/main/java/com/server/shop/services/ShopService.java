@@ -6,7 +6,14 @@ import com.server.auth.services.UserService;
 import com.server.common.enums.ApiMessage;
 import com.server.auth.exceptions.AuthorizationException;
 import com.server.common.exceptions.NotFoundException;
-import com.server.shop.dtos.AddShopEmployeeRequest;
+import com.server.medicine.entities.MedicineCompany;
+import com.server.medicine.entities.MedicineCompanyRepresentative;
+import com.server.medicine.services.MedicineCompanyRepresentativeService;
+import com.server.medicine.services.MedicineCompanyService;
+import com.server.medicine_restock_cart.entities.MedicineRestockCart;
+import com.server.medicine_restock_cart.services.MedicineRestockCartService;
+import com.server.shop.dtos.RepresentativeAddRequest;
+import com.server.shop.dtos.ShopEmployeeAddRequest;
 import com.server.shop.dtos.ShopCreateRequest;
 import com.server.shop.entities.Shop;
 import com.server.shop.mappers.ShopMapper;
@@ -14,18 +21,18 @@ import com.server.shop.repositories.ShopRepository;
 import com.server.user.entities.User;
 import com.server.user.enums.Role;
 import com.server.user.mappers.UserMapper;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class ShopService {
   private final ShopRepository shopRepository;
   private final AuthService authService;
@@ -34,6 +41,33 @@ public class ShopService {
   private final UserMapper userMapper;
   private final PasswordEncoder passwordEncoder;
   private final SignupEmailService signupEmailService;
+  private final MedicineCompanyService medicineCompanyService;
+  private final MedicineCompanyRepresentativeService medicineCompanyRepresentativeService;
+  private final MedicineRestockCartService medicineRestockCartService;
+
+  public ShopService(
+    ShopRepository shopRepository,
+    AuthService authService,
+    ShopMapper shopMapper,
+    UserService userService,
+    UserMapper userMapper,
+    PasswordEncoder passwordEncoder,
+    SignupEmailService signupEmailService,
+    MedicineCompanyService medicineCompanyService,
+    MedicineCompanyRepresentativeService medicineCompanyRepresentativeService,
+    @Lazy
+    MedicineRestockCartService medicineRestockCartService) {
+    this.shopRepository = shopRepository;
+    this.authService = authService;
+    this.shopMapper = shopMapper;
+    this.userService = userService;
+    this.userMapper = userMapper;
+    this.passwordEncoder = passwordEncoder;
+    this.signupEmailService = signupEmailService;
+    this.medicineCompanyService = medicineCompanyService;
+    this.medicineCompanyRepresentativeService = medicineCompanyRepresentativeService;
+    this.medicineRestockCartService = medicineRestockCartService;
+  }
 
   public Set<Shop> getOwnShops() {
     User currentUser = authService.getCurrentUser();
@@ -59,7 +93,7 @@ public class ShopService {
     return savedShop;
   }
 
-  public void addShopEmployee(Long shopId, AddShopEmployeeRequest request) {
+  public void addShopEmployee(Long shopId, ShopEmployeeAddRequest request) {
     User currentUser = authService.getCurrentUser();
     validateShopEmployeeCreationAuthorization(currentUser, shopId, request.getRole().name());
 
@@ -105,22 +139,145 @@ public class ShopService {
     return shopEmployees;
   }
 
+  public Set<MedicineCompanyRepresentative> getShopRepresentatives(Long shopId) {
+    User currentUser = authService.getCurrentUser();
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    Shop existingShop = shopRepository.findById(shopId)
+      .orElseThrow(() -> {
+        log.warn("Shop not found with ID {} for User ID {}", shopId, currentUser.getId());
+        return new IllegalArgumentException("Shop not found with ID: " + shopId);
+      });
+
+    return existingShop.getCompanyRepresentatives();
+  }
+
+  @Transactional
+  public MedicineCompanyRepresentative setShopMedicineCompanyRepresentative(Long shopId, Long companyId, RepresentativeAddRequest request) {
+    User currentUser = authService.getCurrentUser();
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    Shop existingShop = shopRepository.findById(shopId)
+      .orElseThrow(() -> {
+        log.warn("Shop not found with ID {} for User ID {}", shopId, currentUser.getId());
+        return new IllegalArgumentException("Shop not found with ID: " + shopId);
+      });
+
+    MedicineCompany existingMedicineCompany = medicineCompanyService.getById(companyId)
+      .orElseThrow(() -> {
+        log.warn("Medicine company not found with ID {} (Shop ID: {}, User ID: {})",
+          companyId, shopId, currentUser.getId());
+        return new IllegalArgumentException("Medicine company not found with ID: " + companyId);
+      });
+
+    existingShop.getCompanyRepresentatives().removeIf(rep -> rep.getMedicineCompany().getId().equals(companyId));
+
+    MedicineCompanyRepresentative existingRepresentative = medicineCompanyRepresentativeService
+      .getByRepresentativeEmailAndCompanyId(request.getEmail(), companyId)
+      .orElse(null);
+
+    if (existingRepresentative == null) {
+      existingRepresentative = MedicineCompanyRepresentative.builder()
+        .name(request.getName())
+        .email(request.getEmail())
+        .phone(request.getPhone())
+        .medicineCompany(existingMedicineCompany)
+        .updatedBy(currentUser)
+        .build();
+
+      existingMedicineCompany.addRepresentative(existingRepresentative);
+
+      log.info("Created new medicine company representative '{}' (Email: {}) for Company ID: {} by User ID: {}",
+        request.getName(), request.getEmail(), companyId, currentUser.getId());
+    } else {
+      existingRepresentative.setName(request.getName());
+      existingRepresentative.setEmail(request.getEmail());
+      existingRepresentative.setPhone(request.getPhone());
+      existingRepresentative.setUpdatedBy(currentUser);
+
+      log.info(
+        "Updated existing medicine company representative ID {} (Email: {}) for Company ID: {} by User ID: {}",
+        existingRepresentative.getId(),
+        request.getEmail(),
+        companyId,
+        currentUser.getId());
+    }
+
+    existingShop.setCompanyRepresentative(existingRepresentative);
+
+    MedicineCompanyRepresentative savedRepresentative = medicineCompanyRepresentativeService.saveUpdatedEntity(existingRepresentative);
+
+    log.info(
+      "Successfully set representative ID {} for Shop ID {} and Company ID {} by User ID {}",
+      savedRepresentative.getId(),
+      shopId,
+      companyId,
+      currentUser.getId()
+    );
+
+    return savedRepresentative;
+  }
+
+  @Transactional
+  public Set<MedicineCompanyRepresentative> getCartItemsCompanyRepresentatives(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    MedicineRestockCart medicineRestockCart = medicineRestockCartService.getByShopIdAndCartId(shopId, medicineRestockCartId)
+      .orElseThrow(() -> {
+      log.warn("Restock cart not found with ID {} for User ID {}", medicineRestockCartId, currentUser.getId());
+      return new IllegalArgumentException("Order Not Found");
+    });
+
+    List<MedicineCompany> cartItemsMedicineCompanies = medicineRestockCart.getCartItems().stream()
+      .map(item -> item.getMedicine().getCompany())
+      .distinct()
+      .toList();
+
+    Set<MedicineCompanyRepresentative> companyRepresentatives = new HashSet<>();
+    for (MedicineCompany medicineCompany : cartItemsMedicineCompanies) {
+      companyRepresentatives.addAll(medicineCompanyRepresentativeService.getByRepresentativeByShopIdAndCompanyId(shopId, medicineCompany.getId()));
+    }
+
+    return companyRepresentatives;
+  }
+
+  public List<MedicineCompany> getCartItemsCompanies(Long shopId, UUID medicineRestockCartId) {
+    User currentUser = authService.getCurrentUser();
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+
+    MedicineRestockCart medicineRestockCart = medicineRestockCartService.getByShopIdAndCartId(shopId, medicineRestockCartId)
+      .orElseThrow(() -> {
+        log.warn("Restock cart not found with ID {} for User ID {}", medicineRestockCartId, currentUser.getId());
+        return new IllegalArgumentException("Order Not Found");
+      });
+
+    return medicineRestockCart.getCartItems().stream()
+      .map(item -> item.getMedicine().getCompany())
+      .distinct()
+      .toList();
+  }
+
+  public Optional<Shop> getById(Long shopId) {
+    return shopRepository.findById(shopId);
+  }
+
   private void validateShopEmployeeCreationAuthorization(User currentUser, Long shopId, String roleOfAddedEmployee) {
     validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
 
     com.server.user.entities.Role shopOwnerRole = userService.getRoleByName(Role.SHOP_OWNER);
-    if (roleOfAddedEmployee.equals(Role.SHOP_OWNER.name()) && !currentUser.hasRole(shopOwnerRole)){
+    if (roleOfAddedEmployee.equals(Role.SHOP_OWNER.name()) && !currentUser.hasRole(shopOwnerRole)) {
       log.warn("User Id {} not a SHOP OWNER try to add SHOP OWNER to Shop Id {}.", currentUser.getId(), shopId);
       throw new AuthorizationException();
     }
 
-    if (roleOfAddedEmployee.equals(Role.SHOP_MANAGER.name()) && !currentUser.hasRole(shopOwnerRole)){
+    if (roleOfAddedEmployee.equals(Role.SHOP_MANAGER.name()) && !currentUser.hasRole(shopOwnerRole)) {
       log.warn("User Id {} not a SHOP OWNER try to add SHOP MANAGER to Shop Id {}.", currentUser.getId(), shopId);
       throw new AuthorizationException();
     }
   }
 
-  private static void validateDoesCurrentUserBelongsToTheShop(User currentUser, Long shopId) {
+  public void validateDoesCurrentUserBelongsToTheShop(User currentUser, Long shopId) {
     currentUser.getShops().stream()
       .filter(shop -> shop.getId().equals(shopId))
       .findAny()

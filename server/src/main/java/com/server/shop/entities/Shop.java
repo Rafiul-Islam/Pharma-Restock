@@ -3,6 +3,8 @@ package com.server.shop.entities;
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import com.server.common.entities.BaseEntity;
+import com.server.medicine.entities.MedicineCompanyRepresentative;
+import com.server.medicine_restock_cart.entities.MedicineRestockCart;
 import com.server.user.entities.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -19,7 +21,6 @@ import java.util.Set;
 @Setter
 @Getter
 @Builder
-@ToString(exclude = "users")
 @AllArgsConstructor
 @NoArgsConstructor
 @SQLDelete(sql = "UPDATE shops SET is_deleted = true WHERE id = ?")
@@ -51,9 +52,23 @@ public class Shop extends BaseEntity {
   @Column(name = "created_by")
   private Long createdBy;
 
-  @ManyToMany(mappedBy = "shops")
+  @ManyToMany
+  @JoinTable(
+    name = "shop_company_representatives",
+    joinColumns = @JoinColumn(name = "shop_id"),
+    inverseJoinColumns = @JoinColumn(name = "representative_id")
+  )
   @Builder.Default
+  @ToString.Exclude
+  private Set<MedicineCompanyRepresentative> companyRepresentatives = new HashSet<>();
+
+  @ManyToMany(mappedBy = "shops", cascade = {CascadeType.PERSIST})
+  @Builder.Default
+  @ToString.Exclude
   private Set<User> users = new HashSet<>();
+
+  @OneToMany(mappedBy = "shop")
+  private Set<MedicineRestockCart> medicineRestockCarts = new HashSet<>();
 
   public void addEmployee(User user) {
     users.add(user);
@@ -64,4 +79,20 @@ public class Shop extends BaseEntity {
     users.remove(user);
     user.getShops().remove(this);
   }
+
+  public void setCompanyRepresentative(MedicineCompanyRepresentative medicineCompanyRepresentative) {
+    companyRepresentatives.add(medicineCompanyRepresentative);
+    medicineCompanyRepresentative.getShops().add(this);
+  }
+
+  public void addCart(MedicineRestockCart medicineRestockCart) {
+    medicineRestockCarts.add(medicineRestockCart);
+    medicineRestockCart.setShop(this);
+  }
+
+  public void removeCart(MedicineRestockCart medicineRestockCart) {
+    medicineRestockCarts.remove(medicineRestockCart);
+    medicineRestockCart.setShop(null);
+  }
+
 }

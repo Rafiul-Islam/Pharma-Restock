@@ -15,6 +15,7 @@ public class ShopSecurityRules implements SecurityRules {
   private static final String[] CAN_CREATE_SHOP_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name()};
   private static final String[] CAN_CREATE_SHOP_EMPLOYEE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
   private static final String[] CAN_READ_SHOP_EMPLOYEE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
+  private static final String[] CAN_READ_SHOP_REPRESENTATIVE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
 
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
@@ -35,6 +36,26 @@ public class ShopSecurityRules implements SecurityRules {
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_EMPLOYEE_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_EMPLOYEE_READ_ALL.name())
+        )
+      )
+      .requestMatchers(HttpMethod.GET, "/shops/*/representatives").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_REPRESENTATIVE_ROLES)
+        )
+      )
+      .requestMatchers(HttpMethod.GET, "/shops/*/carts/*/medicine-companies").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_REPRESENTATIVE_ROLES)
+        )
+      )
+      .requestMatchers(HttpMethod.POST, "/shops/*/medicine-companies/*/representative").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_REPRESENTATIVE_ROLES)
+        )
+      )
+      .requestMatchers(HttpMethod.POST, "/shops/*/carts/*/representatives").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SHOP_REPRESENTATIVE_ROLES)
         )
       )
       .requestMatchers("/shops/**").authenticated();

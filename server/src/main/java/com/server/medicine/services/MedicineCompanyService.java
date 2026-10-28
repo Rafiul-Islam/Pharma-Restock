@@ -72,4 +72,8 @@ public class MedicineCompanyService {
 
     medicineCompanyRepository.delete(existingMedicine);
   }
+
+  public void saveUpdateEntity(MedicineCompany existingMedicineCompany) {
+    medicineCompanyRepository.save(existingMedicineCompany);
+  }
 }

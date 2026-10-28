@@ -2,7 +2,14 @@ package com.server.shop.controllers;
 
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
-import com.server.shop.dtos.AddShopEmployeeRequest;
+import com.server.medicine.dtos.MedicineCompanyDto;
+import com.server.medicine.dtos.MedicineCompanyRepresentativeDto;
+import com.server.medicine.entities.MedicineCompany;
+import com.server.medicine.entities.MedicineCompanyRepresentative;
+import com.server.medicine.mappers.MedicineCompanyMapper;
+import com.server.medicine.mappers.MedicineCompanyRepresentativeMapper;
+import com.server.shop.dtos.RepresentativeAddRequest;
+import com.server.shop.dtos.ShopEmployeeAddRequest;
 import com.server.shop.dtos.ShopCreateRequest;
 import com.server.shop.dtos.ShopDto;
 import com.server.shop.entities.Shop;
@@ -21,7 +28,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -32,6 +41,8 @@ public class ShopController {
   private final ShopService shopService;
   private final ShopMapper shopMapper;
   private final UserMapper userMapper;
+  private final MedicineCompanyRepresentativeMapper medicineCompanyRepresentativeMapper;
+  private final MedicineCompanyMapper medicineCompanyMapper;
 
   @GetMapping
   @Operation(summary = "Get user's shops", description = "Retrieves all shops owned by the authenticated user")
@@ -55,7 +66,7 @@ public class ShopController {
   @Operation(summary = "Add shop employee", description = "Adds an employee to a specific shop")
   public ResponseEntity<ApiResponse<Null>> addShopEmployee(
     @PathVariable Long shopId,
-    @Valid @RequestBody AddShopEmployeeRequest request
+    @Valid @RequestBody ShopEmployeeAddRequest request
   ) {
     shopService.addShopEmployee(shopId, request);
     return ApiResponseBuilder.success(HttpStatus.OK, "Employee added successfully", null);
@@ -69,5 +80,49 @@ public class ShopController {
     Set<User> shopEmployees = shopService.getShopEmployees(shopId);
     Set<UserDto> userDtos = userMapper.toDtoList(shopEmployees);
     return ApiResponseBuilder.success(HttpStatus.OK, "All employees of shop ID " + shopId, userDtos);
+  }
+
+  @GetMapping("/{shopId}/representatives")
+  @Operation(summary = "Get shop representatives", description = "Retrieves all representatives belonging to a specific shop")
+  public ResponseEntity<ApiResponse<Set<MedicineCompanyRepresentativeDto>>> getShopRepresentatives(
+    @PathVariable Long shopId
+  ) {
+    Set<MedicineCompanyRepresentative> representatives = shopService.getShopRepresentatives(shopId);
+    Set<MedicineCompanyRepresentativeDto> representativeDtos = medicineCompanyRepresentativeMapper.toDtos(representatives);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully retrieved all representatives for shop ID " + shopId, representativeDtos);
+  }
+
+  @PostMapping("/{shopId}/medicine-companies/{companyId}/representative")
+  @Operation(summary = "Set shop medicine company representative", description = "Sets or updates the representative for a specific medicine company belonging to a shop")
+  public ResponseEntity<ApiResponse<MedicineCompanyRepresentativeDto>> setShopMedicineCompanyRepresentative(
+    @PathVariable Long shopId,
+    @PathVariable Long companyId,
+    @RequestBody RepresentativeAddRequest request
+  ) {
+    MedicineCompanyRepresentative medicineCompanyRepresentative = shopService.setShopMedicineCompanyRepresentative(shopId, companyId, request);
+    MedicineCompanyRepresentativeDto medicineCompanyRepresentativeDto = medicineCompanyRepresentativeMapper.toDto(medicineCompanyRepresentative);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully set representative for shop ID " + shopId + " and company ID " + companyId, medicineCompanyRepresentativeDto);
+  }
+
+  @GetMapping("/{shopId}/carts/{medicineRestockCartId}/medicine-companies")
+  @Operation(summary = "Get shop representatives", description = "Retrieves all medicine companies belonging to a specific cart of specific shop shop")
+  public ResponseEntity<ApiResponse<List<MedicineCompanyDto>>> getCartItemsCompanies(
+    @PathVariable Long shopId,
+    @PathVariable UUID medicineRestockCartId
+  ) {
+    List<MedicineCompany> representatives = shopService.getCartItemsCompanies(shopId, medicineRestockCartId);
+    List<MedicineCompanyDto> representativeDtos = medicineCompanyMapper.toDtoList(representatives);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully retrieved all companies for a shop's cart", representativeDtos);
+  }
+
+  @GetMapping("/{shopId}/carts/{medicineRestockCartId}/representatives")
+  @Operation(summary = "Get shop representatives", description = "Retrieves all representatives belonging to a specific cart of specific shop shop")
+  public ResponseEntity<ApiResponse<Set<MedicineCompanyRepresentativeDto>>> getCartItemsCompanyRepresentatives(
+    @PathVariable Long shopId,
+    @PathVariable UUID medicineRestockCartId
+  ) {
+    Set<MedicineCompanyRepresentative> representatives = shopService.getCartItemsCompanyRepresentatives(shopId, medicineRestockCartId);
+    Set<MedicineCompanyRepresentativeDto> representativeDtos = medicineCompanyRepresentativeMapper.toDtos(representatives);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Successfully retrieved all representatives for shop ID " + shopId, representativeDtos);
   }
 }
