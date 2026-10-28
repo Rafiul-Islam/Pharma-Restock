@@ -14,7 +14,7 @@ public interface MedicineCompanyRepresentativeRepository extends JpaRepository<M
   Optional<MedicineCompanyRepresentative> findByEmailAndMedicineCompany_Id(String email, Long medicineCompanyId);
 
   @Query("SELECT m FROM MedicineCompanyRepresentative m JOIN m.shops s WHERE s.id = :shopId AND m.medicineCompany.id = :medicineCompanyId")
-  Collection<MedicineCompanyRepresentative> findAllByShopIdAndMedicineCompanyId(
+  MedicineCompanyRepresentative findByShopIdAndMedicineCompanyId(
     @Param("shopId") long shopId,
     @Param("medicineCompanyId") long medicineCompanyId
   );

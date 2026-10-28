@@ -225,9 +225,9 @@ public class ShopService {
 
     MedicineRestockCart medicineRestockCart = medicineRestockCartService.getByShopIdAndCartId(shopId, medicineRestockCartId)
       .orElseThrow(() -> {
-      log.warn("Restock cart not found with ID {} for User ID {}", medicineRestockCartId, currentUser.getId());
-      return new IllegalArgumentException("Order Not Found");
-    });
+        log.warn("Restock cart not found with ID {} for User ID {}", medicineRestockCartId, currentUser.getId());
+        return new IllegalArgumentException("Order Not Found");
+      });
 
     List<MedicineCompany> cartItemsMedicineCompanies = medicineRestockCart.getCartItems().stream()
       .map(item -> item.getMedicine().getCompany())
@@ -236,7 +236,17 @@ public class ShopService {
 
     Set<MedicineCompanyRepresentative> companyRepresentatives = new HashSet<>();
     for (MedicineCompany medicineCompany : cartItemsMedicineCompanies) {
-      companyRepresentatives.addAll(medicineCompanyRepresentativeService.getByRepresentativeByShopIdAndCompanyId(shopId, medicineCompany.getId()));
+      MedicineCompanyRepresentative representative = medicineCompanyRepresentativeService.getByRepresentativeByShopIdAndCompanyId(shopId, medicineCompany.getId());
+      if (representative == null) {
+        RepresentativeAddRequest newRepresentative = new RepresentativeAddRequest();
+        newRepresentative.setName("");
+        newRepresentative.setEmail("");
+        newRepresentative.setPhone("");
+        MedicineCompanyRepresentative savedRepresentative = setShopMedicineCompanyRepresentative(shopId, medicineCompany.getId(), newRepresentative);
+        companyRepresentatives.add(savedRepresentative);
+      } else {
+        companyRepresentatives.add(representative);
+      }
     }
 
     return companyRepresentatives;

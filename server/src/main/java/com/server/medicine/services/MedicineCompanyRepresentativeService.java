@@ -26,7 +26,7 @@ public class MedicineCompanyRepresentativeService {
     return medicineCompanyRepresentativeRepository.save(existingRep);
   }
 
-  public Collection<? extends MedicineCompanyRepresentative> getByRepresentativeByShopIdAndCompanyId(long shopId, long medicineCompanyId) {
-    return medicineCompanyRepresentativeRepository.findAllByShopIdAndMedicineCompanyId(shopId, medicineCompanyId);
+  public MedicineCompanyRepresentative getByRepresentativeByShopIdAndCompanyId(long shopId, long medicineCompanyId) {
+    return medicineCompanyRepresentativeRepository.findByShopIdAndMedicineCompanyId(shopId, medicineCompanyId);
   }
 }
