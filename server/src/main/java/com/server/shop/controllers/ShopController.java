@@ -81,6 +81,16 @@ public class ShopController {
     return ApiResponseBuilder.success(HttpStatus.OK, "Employee added successfully", null);
   }
 
+  @DeleteMapping("/{shopId}/employee/{employeeId}")
+  @Operation(summary = "Remove shop employee", description = "Removes an employee from a specific shop")
+  public ResponseEntity<ApiResponse<Void>> removeShopEmployee(
+    @PathVariable Long shopId,
+    @PathVariable Long employeeId
+  ) {
+    shopService.removeShopEmployee(shopId, employeeId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Employee removed successfully", null);
+  }
+
   @GetMapping("/{shopId}/employees")
   @Operation(summary = "Get shop employees", description = "Retrieves all employees belonging to a specific shop")
   public ResponseEntity<ApiResponse<Set<UserDto>>> getShopEmployees(

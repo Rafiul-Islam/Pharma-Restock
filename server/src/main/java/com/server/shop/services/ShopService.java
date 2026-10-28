@@ -302,4 +302,28 @@ public class ShopService {
     validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
     shopRepository.deleteById(shopId);
   }
+
+  public void removeShopEmployee(Long shopId, Long employeeId) {
+    User currentUser = authService.getCurrentUser();
+
+    log.info("User ID: {} attempting to remove employee ID: {} from Shop ID: {}", currentUser.getId(), employeeId, shopId);
+
+    User employee = userService.getUserById(employeeId).orElseThrow(() -> {
+      log.warn("Employee removal failed: User/Employee not found with ID: {} by User ID: {}", employeeId, currentUser.getId());
+      return new NotFoundException("Employee not found with ID: " + employeeId);
+    });
+
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+    validateDoesCurrentUserBelongsToTheShop(employee, shopId);
+
+    Shop existingShop = shopRepository.findById(shopId).orElseThrow(() -> {
+      log.warn("Employee removal failed: Shop not found with ID: {} by User ID: {}", shopId, currentUser.getId());
+      return new NotFoundException("Shop not found with ID: " + shopId);
+    });
+
+    existingShop.removeEmployee(employee);
+    shopRepository.save(existingShop);
+
+    log.info("Successfully removed employee ID: {} from Shop ID: {} by User ID: {}", employeeId, shopId, currentUser.getId());
+  }
 }
