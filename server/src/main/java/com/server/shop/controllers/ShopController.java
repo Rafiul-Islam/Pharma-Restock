@@ -62,6 +62,15 @@ public class ShopController {
     return ApiResponseBuilder.success(HttpStatus.CREATED, "Shop successfully create", shopDto);
   }
 
+  @DeleteMapping("/{shopId}")
+  @Operation(summary = "Delete shop", description = "Deletes an existing pharmacy shop for the authenticated user")
+  public ResponseEntity<ApiResponse<Void>> deleteShop(
+    @PathVariable Long shopId
+  ) {
+    shopService.deleteShop(shopId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Shop successfully deleted", null);
+  }
+
   @PostMapping("/{shopId}/employee")
   @Operation(summary = "Add shop employee", description = "Adds an employee to a specific shop")
   public ResponseEntity<ApiResponse<Null>> addShopEmployee(

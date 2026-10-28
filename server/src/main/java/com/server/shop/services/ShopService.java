@@ -296,4 +296,10 @@ public class ShopService {
         return new AuthorizationException();
       });
   }
+
+  public void deleteShop(Long shopId) {
+    User currentUser = authService.getCurrentUser();
+    validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
+    shopRepository.deleteById(shopId);
+  }
 }
