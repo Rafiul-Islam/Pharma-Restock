@@ -49,6 +49,11 @@ app:
       fromName: ${RESET_PASSWORD_EMAIL_FROM_NAME}
       subject: ${RESET_PASSWORD_EMAIL_SUBJECT}
       sendVia: ${RESET_PASSWORD_EMAIL_SEND_VIA}
+    cart-delivery:
+      fromEmail: ${CART_DELIVERY_EMAIL_FROM_EMAIL}
+      fromName: ${CART_DELIVERY_EMAIL_FROM_NAME}
+      subject: ${CART_DELIVERY_EMAIL_SUBJECT}
+      sendVia: ${CART_DELIVERY_EMAIL_SEND_VIA}
     jwt-token:
       expiration-in-seconds: ${SIGNUP_AND_RESET_PASSWORD_EMAIL_VERIFICATION_JWT_TOKEN_EXPIRATION_IN_SEC}
     system-member:

@@ -26,6 +26,7 @@ import org.antlr.v4.runtime.misc.Triple;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -43,6 +44,7 @@ public class MedicineRestockCartService {
   private final MedicineCompanyRepresentativeService medicineCompanyRepresentativeService;
   private final MedicineRestockCartMapper medicineRestockCartMapper;
   private final ShopMapper shopMapper;
+  private final RestockOrderEmailService restockOrderEmailService;
 
   public MedicineRestockCart findById(Long shopId, UUID medicineRestockCartId) {
     User currentUser = authService.getCurrentUser();
@@ -281,9 +283,7 @@ public class MedicineRestockCartService {
     User currentUser = authService.getCurrentUser();
     shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
 
-    log.info("User ID: {} starting cart order delivery to representative for Shop ID: {}, Cart ID: {}",
-      currentUser.getId(), shopId, medicineRestockCartId);
-
+    log.info("User ID: {} starting cart order delivery to representative for Shop ID: {}, Cart ID: {}", currentUser.getId(), shopId, medicineRestockCartId);
 
     Shop shop = shopService.getById(shopId).orElseThrow(() -> {
       log.warn("Shop not found with ID {} for User ID {}", shopId, currentUser.getId());
@@ -292,8 +292,7 @@ public class MedicineRestockCartService {
     ShopDto shopDto = shopMapper.toDto(shop);
 
     MedicineRestockCart cart = getByShopIdAndCartId(shopId, medicineRestockCartId).orElseThrow(() -> {
-      log.warn("Cart delivery failed: Cart not found with ID: {} for Shop ID: {} by User ID: {}",
-        medicineRestockCartId, shopId, currentUser.getId());
+      log.warn("Cart delivery failed: Cart not found with ID: {} for Shop ID: {} by User ID: {}", medicineRestockCartId, shopId, currentUser.getId());
       return new MedicineRestockCartNotFoundException();
     });
 
@@ -301,8 +300,7 @@ public class MedicineRestockCartService {
     log.debug("Cart ID: {} current status: {}", medicineRestockCartId, status);
 
     if (!status.equals(MedicineRestockOrderStatus.APPROVED.name())) {
-      log.warn("Cart delivery rejected for Cart ID: {} (Shop ID: {}) due to invalid status: {}. Expected status: {}",
-        medicineRestockCartId, shopId, status, MedicineRestockOrderStatus.APPROVED.name());
+      log.warn("Cart delivery rejected for Cart ID: {} (Shop ID: {}) due to invalid status: {}. Expected status: {}", medicineRestockCartId, shopId, status, MedicineRestockOrderStatus.APPROVED.name());
       throw new IllegalArgumentException("Invalid Cart for delivery processing");
     }
 
@@ -311,21 +309,39 @@ public class MedicineRestockCartService {
 
     Map<String, List<MedicineRestockCartItemDto>> cartCompanyItemsMap = new HashMap<>();
 
-    cartCompanyRepresentatives.forEach(r -> {
+    for (MedicineCompanyRepresentative r : cartCompanyRepresentatives) {
       Long companyId = r.getMedicineCompany().getId();
+      String companyName = r.getMedicineCompany().getName();
+
       MedicineCompanyRepresentative shopCompanyRepresentative = medicineCompanyRepresentativeService.getByRepresentativeByShopIdAndCompanyId(shopId, companyId);
+
+      if (shopCompanyRepresentative == null
+        || shopCompanyRepresentative.getEmail() == null
+        || shopCompanyRepresentative.getEmail().trim().isEmpty()) {
+
+        log.warn("Cart delivery aborted: Representative email missing for Company '{}' (ID: {}) in Shop ID: {}", companyName, companyId, shopId);
+        throw new IllegalArgumentException(String.format("Please add a representative for '%s' before delivering the order.", companyName));
+      }
+
+      String representativeEmail = shopCompanyRepresentative.getEmail().trim();
 
       List<MedicineRestockCartItem> cartCompanyItems = medicineRestockCartItemRepository.findAllByCart_IdAndMedicine_Company_Id(medicineRestockCartId, companyId);
       List<MedicineRestockCartItemDto> cartItemDtoList = medicineRestockCartMapper.toCartItemDtoList(cartCompanyItems);
 
-      cartCompanyItemsMap.put(shopCompanyRepresentative.getEmail(), cartItemDtoList);
+      cartCompanyItemsMap.put(representativeEmail, cartItemDtoList);
 
-      log.debug("Mapped {} items for representative email: {} (Company ID: {}) for Cart ID: {}",
-        cartItemDtoList.size(), shopCompanyRepresentative.getEmail(), companyId, medicineRestockCartId);
-    });
+      log.debug("Mapped {} items for representative email: {} (Company ID: {}) for Cart ID: {}", cartItemDtoList.size(), representativeEmail, companyId, medicineRestockCartId);
+    }
 
     log.info("Successfully prepared delivery data with Shop ID: {} for {} company representatives for Cart ID: {} by User ID: {}",
       shopId, cartCompanyItemsMap.size(), medicineRestockCartId, currentUser.getId());
+
+    try {
+      restockOrderEmailService.sendEmail(shopDto, cartCompanyItemsMap);
+    } catch (IOException e) {
+      log.error("Failed to send restock order email for Cart ID: {}", medicineRestockCartId, e);
+      throw new RuntimeException("Failed to send order delivery emails", e);
+    }
 
     return new CartDeliveryResponse(shopDto, cartCompanyItemsMap);
   }
