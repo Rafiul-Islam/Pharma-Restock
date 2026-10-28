@@ -3,7 +3,7 @@ package com.server.admin.services;
 import com.server.admin.dtos.SystemEmployeeRegistrationRequest;
 import com.server.auth.services.AuthService;
 import com.server.auth.services.SignupEmailService;
-import com.server.auth.services.UserService;
+import com.server.user.services.UserService;
 import com.server.common.enums.ApiMessage;
 import com.server.user.entities.User;
 import com.server.user.enums.Role;

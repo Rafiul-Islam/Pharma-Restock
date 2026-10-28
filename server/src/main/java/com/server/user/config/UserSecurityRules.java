@@ -16,6 +16,7 @@ public class UserSecurityRules implements SecurityRules {
 
   private static final String[] CAN_READ_ALL_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
   private static final String[] CAN_READ_SINGLE_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+  private static final String[] CAN_DELETE_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
   private static final String[] CAN_SET_ROLE_AND_PERMISSION_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
 
   @Override
@@ -46,6 +47,12 @@ public class UserSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasAnyRole(CAN_READ_SINGLE_USER_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_SINGLE_OWN.name()),
           AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_SINGLE_OTHER.name())
+        )
+      )
+      .requestMatchers(HttpMethod.DELETE, "/users/*").access(
+        AuthorizationManagers.anyOf(
+          AuthorityAuthorizationManager.hasAnyRole(CAN_DELETE_USER_ROLES),
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_DELETE.name())
         )
       )
       .requestMatchers(HttpMethod.PUT, "/users/*").access(

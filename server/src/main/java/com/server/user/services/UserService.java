@@ -1,5 +1,6 @@
-package com.server.auth.services;
+package com.server.user.services;
 
+import com.server.auth.services.AuthService;
 import com.server.common.enums.ApiMessage;
 import com.server.user.dtos.ChangePasswordRequest;
 import com.server.user.dtos.UpdateUserRequest;
@@ -163,5 +164,9 @@ public class UserService {
 
   public Permission getPermissionsByName(com.server.user.enums.Permission permission) {
     return permissionRepository.findByName(permission.name()).orElseThrow(() -> new RuntimeException(ApiMessage.USER_ROLE_NOT_FOUND_MESSAGE.getMessage()));
+  }
+
+  public void delete(Long userId) {
+    userRepository.deleteById(userId);
   }
 }

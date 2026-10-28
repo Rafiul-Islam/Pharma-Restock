@@ -2,7 +2,7 @@ package com.server.configs;
 
 import com.server.admin.dtos.SystemEmployeeRegistrationRequest;
 import com.server.admin.services.SystemAdminService;
-import com.server.auth.services.UserService;
+import com.server.user.services.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;

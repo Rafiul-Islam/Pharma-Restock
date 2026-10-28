@@ -10,6 +10,7 @@ import com.server.common.exceptions.NotFoundException;
 import com.server.user.entities.*;
 import com.server.user.exceptions.UserNotFoundException;
 import com.server.user.mappers.UserMapper;
+import com.server.user.services.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;

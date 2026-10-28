@@ -2,7 +2,7 @@ package com.server.shop.services;
 
 import com.server.auth.services.AuthService;
 import com.server.auth.services.SignupEmailService;
-import com.server.auth.services.UserService;
+import com.server.user.services.UserService;
 import com.server.common.enums.ApiMessage;
 import com.server.auth.exceptions.AuthorizationException;
 import com.server.common.exceptions.NotFoundException;

@@ -1,6 +1,6 @@
 package com.server.user.controllers;
 
-import com.server.auth.services.UserService;
+import com.server.user.services.UserService;
 import com.server.common.dtos.ApiResponse;
 import com.server.common.dtos.ApiResponseBuilder;
 import com.server.user.dtos.*;
@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Null;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -56,6 +57,15 @@ public class UserController {
     User updatedUser = userService.update(userId, request);
     UserDto userDto = userMapper.toDto(updatedUser);
     return ApiResponseBuilder.success(HttpStatus.OK, "User updated successfully.", userDto);
+  }
+
+  @DeleteMapping("/{userId}")
+  @Operation(summary = "Update user", description = "Delete user details by ID.")
+  public ResponseEntity<ApiResponse<Null>> deletedUser(
+    @PathVariable Long userId
+  ) {
+    userService.delete(userId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User updated successfully.", null);
   }
 
   @GetMapping("/{userId}/roles")

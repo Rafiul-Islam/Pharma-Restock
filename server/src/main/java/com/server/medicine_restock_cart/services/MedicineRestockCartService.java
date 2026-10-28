@@ -1,7 +1,7 @@
 package com.server.medicine_restock_cart.services;
 
 import com.server.auth.services.AuthService;
-import com.server.auth.services.UserService;
+import com.server.user.services.UserService;
 import com.server.medicine.entities.Medicine;
 import com.server.medicine.entities.MedicineCompanyRepresentative;
 import com.server.medicine.services.MedicineCompanyRepresentativeService;
@@ -22,7 +22,6 @@ import com.server.user.entities.User;
 import com.server.user.enums.Permission;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.antlr.v4.runtime.misc.Triple;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
