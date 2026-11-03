@@ -265,7 +265,7 @@ public class MedicineRestockCartService {
       !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DRAFT.name()) &&
         !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.APPROVED.name()) &&
         !existingCart.getStatus().getName().equals(MedicineRestockOrderStatus.DELIVERED.name()) &&
-        !authService.getCurrentUser().hasPermission(userService.getPermissionsByName(Permission.SHOP_ORDER_APPROVE))
+        !authService.getCurrentUser().hasPermission(userService.getPermissionByName(Permission.SHOP_ORDER_APPROVE))
     ) {
       log.warn("Failed to clear cart ID: {}. Invalid current status: {}", medicineRestockCartId, existingCart.getStatus().getName());
       throw new IllegalArgumentException("Invalid Cart for clear items");

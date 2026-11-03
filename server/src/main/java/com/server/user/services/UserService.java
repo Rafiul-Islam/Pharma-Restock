@@ -1,9 +1,12 @@
 package com.server.user.services;
 
+import com.server.auth.exceptions.AuthenticationException;
 import com.server.auth.services.AuthService;
 import com.server.common.enums.ApiMessage;
 import com.server.user.dtos.ChangePasswordRequest;
+import com.server.user.dtos.UpdateUserPermissionsRequest;
 import com.server.user.dtos.UpdateUserRequest;
+import com.server.user.dtos.UpdateUserRolesRequest;
 import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
 import com.server.user.entities.User;
@@ -16,10 +19,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -64,7 +67,7 @@ public class UserService {
       : com.server.user.enums.Permission.USER_READ_SINGLE_OTHER;
     log.debug("Determined required permission: {}", requiredPermission);
 
-    if (currentUser.getId().equals(userId) && currentUser.hasPermission(getPermissionsByName(requiredPermission))) {
+    if (currentUser.getId().equals(userId) && currentUser.hasPermission(getPermissionByName(requiredPermission))) {
       log.debug("User {} is accessing their own profile and has permission", userId);
       return userRepository.findById(userId)
         .orElseThrow(() -> {
@@ -72,7 +75,7 @@ public class UserService {
           return new UserNotFoundException("User not found");
         });
 
-    } else if (!currentUser.getId().equals(userId) && currentUser.hasPermission(getPermissionsByName(requiredPermission))) {
+    } else if (!currentUser.getId().equals(userId) && currentUser.hasPermission(getPermissionByName(requiredPermission))) {
       log.debug("User {} is accessing another user's profile ({}) and has permission", currentUser.getId(), userId);
 
       return userRepository.findById(userId)
@@ -132,6 +135,59 @@ public class UserService {
     log.info("User with Id {} changed password successfully", currentUser.getId());
   }
 
+  @Transactional
+  public User updateRoles(Long userId, UpdateUserRolesRequest request) {
+    User currentUser = authService.getCurrentUser();
+
+    User existingUser = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
+    validateAdminLevelAccess(existingUser, currentUser);
+
+    Set<Role> newRoles = validateRoles(request);
+
+    Set<Role> addedRoles = new HashSet<>(newRoles);
+    addedRoles.removeAll(existingUser.getRoles());
+
+    Set<Role> removedRoles = new HashSet<>(existingUser.getRoles());
+    removedRoles.removeAll(newRoles);
+
+    Set<Permission> permissionsToAdd = addedRoles.stream()
+      .flatMap(role -> role.getPermissions().stream())
+      .collect(Collectors.toSet());
+
+    Set<Role> remainingRoles = new HashSet<>(existingUser.getRoles());
+    remainingRoles.retainAll(newRoles);
+
+    Set<Permission> remainingRolePermissions = remainingRoles.stream()
+      .flatMap(role -> role.getPermissions().stream())
+      .collect(Collectors.toSet());
+
+    Set<Permission> permissionsToRemove = removedRoles.stream()
+      .flatMap(role -> role.getPermissions().stream())
+      .filter(p -> !remainingRolePermissions.contains(p))
+      .collect(Collectors.toSet());
+
+    existingUser.getRoles().retainAll(newRoles);
+    existingUser.getRoles().addAll(newRoles);
+
+    existingUser.getPermissions().removeAll(permissionsToRemove);
+    existingUser.getPermissions().addAll(permissionsToAdd);
+
+    return userRepository.save(existingUser);
+  }
+
+  @Transactional
+  public User updatePermissions(Long userId, UpdateUserPermissionsRequest request, String authHeader) {
+    User currentUser = authService.getCurrentUser();
+    User existingUser = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
+    validateAdminLevelAccess(existingUser, currentUser);
+
+    Set<Permission> permissions = validatePermissions(request);
+    existingUser.getPermissions().retainAll(permissions);
+    existingUser.getPermissions().addAll(permissions);
+
+    return userRepository.save(existingUser);
+  }
+
   public Set<Role> getUserRoles(Long userId) {
     User existingUser = userRepository.findById(userId)
       .orElseThrow(() -> {
@@ -162,11 +218,54 @@ public class UserService {
     return roleRepository.findByName(role.name()).orElseThrow(() -> new RuntimeException(ApiMessage.USER_ROLE_NOT_FOUND_MESSAGE.getMessage()));
   }
 
-  public Permission getPermissionsByName(com.server.user.enums.Permission permission) {
+  public Permission getPermissionByName(com.server.user.enums.Permission permission) {
     return permissionRepository.findByName(permission.name()).orElseThrow(() -> new RuntimeException(ApiMessage.USER_ROLE_NOT_FOUND_MESSAGE.getMessage()));
   }
 
   public void delete(Long userId) {
     userRepository.deleteById(userId);
+  }
+
+  private Set<Permission> validatePermissions(UpdateUserPermissionsRequest request) {
+    Set<Permission> permissions = new HashSet<>();
+    List<String> invalidPermissions = new ArrayList<>();
+    for (String permissionName : request.getPermissions()) {
+      try {
+        permissions.add(getPermissionByName(com.server.user.enums.Permission.valueOf(permissionName)));
+      } catch (IllegalArgumentException e) {
+        invalidPermissions.add(permissionName);
+      }
+    }
+    if (!invalidPermissions.isEmpty()) {
+      throw new IllegalArgumentException("Invalid permission(s): " + String.join(", ", invalidPermissions));
+    }
+    return permissions;
+  }
+
+  private Set<Role> validateRoles(UpdateUserRolesRequest request) {
+    Set<Role> roles = new HashSet<>();
+    List<String> invalidRoles = new ArrayList<>();
+    for (String roleName : request.getRoles()) {
+      try {
+        roles.add(getRoleByName(com.server.user.enums.Role.valueOf(roleName)));
+      } catch (IllegalArgumentException e) {
+        invalidRoles.add(roleName);
+      }
+    }
+    if (!invalidRoles.isEmpty()) {
+      throw new IllegalArgumentException("Invalid role(s): " + String.join(", ", invalidRoles));
+    }
+    return roles;
+  }
+
+  private void validateAdminLevelAccess(User existingUser, User currentUser) {
+    var superAdminRole = getRoleByName(com.server.user.enums.Role.SUPER_ADMIN);
+    var adminRole = getRoleByName(com.server.user.enums.Role.ADMIN);
+    if (existingUser.hasRole(superAdminRole) && !currentUser.hasRole(superAdminRole)) {
+      throw new AuthenticationException("Only a super admin can update another super admin's roles");
+    }
+    if (existingUser.hasRole(adminRole) && !currentUser.hasRole(superAdminRole)) {
+      throw new AuthenticationException("Only a super admin can update admin's roles");
+    }
   }
 }

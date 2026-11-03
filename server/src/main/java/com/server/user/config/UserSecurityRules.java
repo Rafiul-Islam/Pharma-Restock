@@ -18,6 +18,8 @@ public class UserSecurityRules implements SecurityRules {
   private static final String[] CAN_READ_SINGLE_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
   private static final String[] CAN_DELETE_USER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
   private static final String[] CAN_SET_ROLE_AND_PERMISSION_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
+  private static final String[] CAN_UPDATE_ROLE_ROLES = {Role.ADMIN.name(), Role.SUPER_ADMIN.name()};
+  private static final String[] CAN_UPDATE_PERMISSION_ROLES = {Role.ADMIN.name(), Role.SUPER_ADMIN.name()};
 
   @Override
   public void configure(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
@@ -60,6 +62,8 @@ public class UserSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasAuthority(Permission.USER_UPDATE.name())
         )
       )
+      .requestMatchers(HttpMethod.PUT, "/users/*/roles").hasAnyRole(CAN_UPDATE_ROLE_ROLES)
+      .requestMatchers(HttpMethod.PUT, "/users/*/permissions").hasAnyRole(CAN_UPDATE_PERMISSION_ROLES)
       .requestMatchers("/users/**").authenticated();
   }
 }

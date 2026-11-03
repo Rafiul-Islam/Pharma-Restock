@@ -96,4 +96,28 @@ public class UserController {
     userService.changePassword(request);
     return ApiResponseBuilder.success(HttpStatus.OK, "Password changed successfully.", null);
   }
+
+  @PutMapping("/{userId}/roles")
+  @Operation(summary = "Update user roles", description = "Update user roles")
+  private ResponseEntity<ApiResponse<UserDto>> updateUserRoles(
+    @PathVariable Long userId,
+    @Valid @RequestBody UpdateUserRolesRequest request,
+    @RequestHeader("Authorization") String authHeader
+  ) {
+    User updatedUser = userService.updateRoles(userId, request);
+    UserDto userDto = userMapper.toDto(updatedUser);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User roles updated successfully.", userDto);
+  }
+
+  @PutMapping("/{userId}/permissions")
+  @Operation(summary = "Update user permissions", description = "Update user permissions.")
+  private ResponseEntity<ApiResponse<UserDto>> updateUserPermissions(
+    @PathVariable Long userId,
+    @Valid @RequestBody UpdateUserPermissionsRequest request,
+    @RequestHeader("Authorization") String authHeader
+  ) {
+    User updatedUser = userService.updatePermissions(userId, request, authHeader);
+    UserDto userDto = userMapper.toDto(updatedUser);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User permissions updated successfully.", userDto);
+  }
 }
