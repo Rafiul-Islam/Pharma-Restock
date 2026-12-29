@@ -39,26 +39,20 @@ public class AuthController {
 
     @PostMapping("/login-with-email-verification-token")
     @Operation(summary = "Login with email verification token", description = "Authenticates a user using the token sent to their email after registration")
-    public ResponseEntity<ApiResponse<LoginResponse>> loginWithEmailVerificationToken(
-            HttpServletResponse httpServletResponse,
+    public ResponseEntity<ApiResponse<LoginServiceResponse>> loginWithEmailVerificationToken(
             @Valid @RequestBody LoginWithEmailVerificationTokenRequest request
     ) {
         LoginServiceResponse response = authService.loginWithUserVerificationToken(request);
-        LoginResponse loginResponse = authMapper.toLoginDto(response, new LoginResponse());
-        cookieService.setAuthCookie(httpServletResponse, response);
-        return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_USER_VERIFICATION_SUCCESS_MESSAGE.getMessage(), loginResponse);
+        return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_USER_VERIFICATION_SUCCESS_MESSAGE.getMessage(), response);
     }
 
     @PostMapping("/login")
     @Operation(summary = "User login", description = "Authenticates a user with email and password credentials")
-    public ResponseEntity<ApiResponse<LoginResponse>> login(
-            HttpServletResponse httpServletResponse,
+    public ResponseEntity<ApiResponse<LoginServiceResponse>> login(
             @Valid @RequestBody LoginRequest request
     ) {
         LoginServiceResponse response = authService.login(request);
-        LoginResponse loginResponse = authMapper.toLoginDto(response, new LoginResponse());
-        cookieService.setAuthCookie(httpServletResponse, response);
-        return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_LOGIN_SUCCESS.getMessage(), loginResponse);
+        return ApiResponseBuilder.success(HttpStatus.OK, ApiMessage.AUTH_LOGIN_SUCCESS.getMessage(), response);
     }
 
     @PostMapping("/refresh")
