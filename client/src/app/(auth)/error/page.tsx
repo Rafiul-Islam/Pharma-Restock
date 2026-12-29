@@ -2,35 +2,33 @@
 
 import {useSearchParams} from "next/navigation";
 import SectionContainer from "@/components/SectionContainer";
-import {useTranslation} from "react-i18next";
 
 const AuthErrorPage = () => {
-  const {t} = useTranslation();
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
 
-  let message = t("auth.errorPage.unknownError");
+  let message = "An unknown error occurred.";
 
   switch (error) {
     case "OAuthAccountNotLinked":
-      message = t("auth.errorPage.oauthAccountNotLinked");
+      message = "This account is linked with a different sign-in method.";
       break;
     case "Callback":
-      message = t("auth.errorPage.callback");
+      message = "Something went wrong during sign in. Please try again.";
       break;
     case "AccessDenied":
-      message = t("auth.errorPage.accessDenied");
+      message = "Access denied.";
       break;
     case "Configuration":
-      message = t("auth.errorPage.configuration");
+      message = "There is a problem with the server configuration.";
       break;
   }
 
   return (
     <div className='page-top-section-sm'>
       <SectionContainer>
-        <h1 suppressHydrationWarning>{t("auth.errorPage.title")}</h1>
-        <p suppressHydrationWarning>{message}</p>
+        <h1>Authentication Error</h1>
+        <p>{message}</p>
       </SectionContainer>
     </div>
   );

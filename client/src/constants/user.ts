@@ -1,5 +1,5 @@
 export const USER_ROUTES = {
-  DASHBOARD: "/history",
+  DASHBOARD: "/dashboard",
   PROFILE: "/profile",
   CHANGE_PASSWORD: "/change-password",
 };

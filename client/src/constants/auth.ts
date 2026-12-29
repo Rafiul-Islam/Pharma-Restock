@@ -1,5 +1,3 @@
-import { countries } from "countries-list";
-
 export const AUTH_PROVIDERS = {
   CREDENTIALS: {
     TYPE: "credentials",
@@ -111,7 +109,7 @@ export const AUTH_FIELD_VALIDATION_MESSAGE = {
 
   PASSWORD: {
     MIN_LENGTH: "Password must be at least 6 characters",
-    MAX_LENGTH: "Password must be at most 12 characters",
+    MAX_LENGTH: "Password must be at most 20 characters",
     UPPERCASE: "Password must contain at least one uppercase letter",
     LOWERCASE: "Password must contain at least one lowercase letter",
     NUMBER: "Password must contain at least one number",

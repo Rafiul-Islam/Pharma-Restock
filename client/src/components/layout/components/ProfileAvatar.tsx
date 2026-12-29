@@ -12,7 +12,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {doLogout} from "@/app/actions/authActions";
 import {USER_ROUTES} from "@/constants/user";
-import {useTranslation} from "react-i18next";
 
 interface Props {
   username: string;
@@ -21,25 +20,23 @@ interface Props {
 
 const PROFILE_MENU_LIST = [
   {
-    titleKey: "profileMenu.yourLibrary",
+    title: "Your Library",
     items: [
-      {titleKey: "profileMenu.savedItem", iconName: "saved-icon", href: USER_ROUTES.MY_LIBRARY.SAVED_ITEMS},
+      {title: "Saved Items", iconName: "saved-icon", href: USER_ROUTES.MY_LIBRARY.SAVED_ITEMS},
       // {title: "Highlights", iconName: "highlight-icon", href: USER_ROUTES.MY_LIBRARY.HIGHLIGHTS},
       // {title: "Reading History", iconName: "reading-history-icon", href: USER_ROUTES.MY_LIBRARY.READING_HISTORY},
     ]
   },
   {
-    titleKey: "profileMenu.account",
+    title: "Account",
     items: [
-      {titleKey: "profileMenu.changePassword", iconName: "change-password-icon", href: "/change-password"},
-      // {titleKey: "profileMenu.help", iconName: "help-icon", href: "/help"},
+      {title: "Change Password", iconName: "change-password-icon", href: "/change-password"},
+      // {title: "Help", iconName: "help-icon", href: "/help"},
     ]
   }
 ]
 
 const ProfileAvatar = ({imageUrl, username}: Props) => {
-  const {t} = useTranslation();
-
   return (
     <>
       <DropdownMenu>
@@ -66,7 +63,7 @@ const ProfileAvatar = ({imageUrl, username}: Props) => {
                 <p className="text-lg leading-none">{username}</p>
                 <Link href={USER_ROUTES.PROFILE} className="text-sm text-natural-500">
                   <DropdownMenuItem className="cursor-pointer pl-0 hover:text-black focus:bg-transparent">
-                    {t("profileMenu.viewProfile")}
+                    View Profile
                   </DropdownMenuItem>
                 </Link>
               </div>
@@ -74,16 +71,16 @@ const ProfileAvatar = ({imageUrl, username}: Props) => {
           </DropdownMenuGroup>
           {PROFILE_MENU_LIST.map((item, index) => (
             <DropdownMenuGroup className="mt-2" key={index}>
-              <label className="text-[14px] font-normal text-[#6B7280] uppercase">{t(item.titleKey)}</label>
+              <label className="text-[14px] font-normal text-[#6B7280] uppercase">{item.title}</label>
               {item.items.map((menuItem, index) => (
                 <DropdownMenuItem className='cursor-pointer' asChild key={index}>
                   <Link href={menuItem.href}>
                     <div className="flex items-center gap-2">
                       <Avatar className="w-9 h-9">
-                        <AvatarImage src={`/images/navbar/${menuItem.iconName}.png`} alt={t(menuItem.titleKey)}/>
+                        <AvatarImage src={`/images/navbar/${menuItem.iconName}.png`} alt={menuItem.title}/>
                         <AvatarFallback/>
                       </Avatar>
-                      <span className="text-[16px] font-normal leading-none">{t(menuItem.titleKey)}</span>
+                      <span className="text-[16px] font-normal leading-none">{menuItem.title}</span>
                     </div>
                   </Link>
                 </DropdownMenuItem>
@@ -98,7 +95,7 @@ const ProfileAvatar = ({imageUrl, username}: Props) => {
                   <AvatarImage src={`/images/navbar/signout-icon.png`} alt=""/>
                   <AvatarFallback></AvatarFallback>
                 </Avatar>
-                <span className="text-[16px] font-normal leading-none">{t("profileMenu.signout")}</span>
+                <span className="text-[16px] font-normal leading-none">Sign Out</span>
               </div>
             </DropdownMenuItem>
           </DropdownMenuGroup>

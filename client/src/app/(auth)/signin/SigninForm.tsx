@@ -12,16 +12,15 @@ import {AUTH_ROUTES} from "@/constants/auth";
 import {useState} from "react";
 import {toast} from "react-toastify";
 import ButtonWithLoader from "@/components/ButtonWithLoader";
-import {useTranslation} from "react-i18next";
 
 interface Props {
   token: string
+  callbackUrl?: string
 }
 
 type FormData = z.infer<typeof signinSchema>;
 
-const SigninForm = ({token}: Props) => {
-  const {t} = useTranslation();
+const SigninForm = ({token, callbackUrl}: Props) => {
   const [isProcessign, setProcessign] = useState(false);
   const {
     register,
@@ -34,7 +33,8 @@ const SigninForm = ({token}: Props) => {
   const handleCredentialLogin = async (data: FormData) => {
     setProcessign(true);
     const result = await doCredentialLogin({
-      data: {...data, token}
+      data: {...data, token},
+      callbackUrl,
     });
     if (result.error) toast.error(result.error);
     setTimeout(() => {
@@ -45,27 +45,27 @@ const SigninForm = ({token}: Props) => {
   return (
     <form onSubmit={handleSubmit((data) => handleCredentialLogin(data))}>
       <InputField
-        title={t("auth.fields.email")}
+        title="Email"
         inputProps={{
           ...register('email'),
           type: 'email',
-          placeholder: t("auth.placeholders.email"),
+          placeholder: "Enter your email",
         }}
         error={errors.email}
       />
       <PasswordInputField
-        title={t("auth.fields.password")}
+        title="Password"
         inputProps={{
           ...register('password'),
-          placeholder: t("auth.placeholders.password"),
+          placeholder: "Enter your password",
         }}
         error={errors.password}
       />
       <div className="form-control mt-5 mb-4">
         <ButtonWithLoader
           className="auth-submit-button"
-          text={t("auth.signin.login")}
-          loadingText={t("auth.signin.loggingIn")}
+          text="Login"
+          loadingText="Logging in..."
           isLoading={isProcessign}
           disabled={isProcessign}
         />

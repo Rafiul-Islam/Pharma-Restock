@@ -1,26 +1,22 @@
 "use client";
 
-import { doSignup } from "@/app/actions/authActions";
-import { signupSchema } from "@/app/validationSchema";
+import {doSignup} from "@/app/actions/authActions";
+import {signupSchema} from "@/app/validationSchema";
 import ButtonWithLoader from "@/components/ButtonWithLoader";
-import { DropdownField } from "@/components/DropdownField";
 import InputField from "@/components/InputField";
 import PasswordInputField from "@/components/PasswordInputField";
-import { AUTH_MESSAGES, AUTH_ROUTES, COUNTRY_OPTIONS } from "@/constants/auth";
-import { GENDERS } from "@/constants/quiz";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import {AUTH_MESSAGES, AUTH_ROUTES} from "@/constants/auth";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {useRouter} from "next/navigation";
+import {useState} from "react";
+import {useForm} from "react-hook-form";
+import {toast} from "react-toastify";
 import Swal from "sweetalert2";
-import { z } from "zod";
-import {useTranslation} from "react-i18next";
+import {z} from "zod";
 
 type FormData = z.infer<typeof signupSchema>;
 
 const SignupForm = () => {
-  const {t} = useTranslation();
   const router = useRouter();
   const [isProcessign, setProcessign] = useState(false);
 
@@ -28,7 +24,6 @@ const SignupForm = () => {
     register,
     handleSubmit,
     reset,
-    control,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(signupSchema),
@@ -44,10 +39,10 @@ const SignupForm = () => {
       await doSignup({ data });
 
       Swal.fire({
-        title: t("auth.common.success"),
+        title: "Success",
         text: AUTH_MESSAGES.SIGN_UP.SUCCESS,
         icon: "success",
-        confirmButtonText: t("auth.common.ok"),
+        confirmButtonText: "OK",
         confirmButtonColor: "#669f2a",
       }).then((result) => {
         if (result.isConfirmed) {
@@ -70,72 +65,36 @@ const SignupForm = () => {
   return (
     <form onSubmit={handleSubmit((data) => handleSignup(data))}>
       <InputField
-        title={t("auth.fields.name")}
+        title="Name"
         inputProps={{
           ...register("name"),
           type: "text",
-          placeholder: t("auth.placeholders.name"),
+          placeholder: "Enter your name",
         }}
         error={errors.name}
       />
       <InputField
-        title={t("auth.fields.email")}
+        title="Email"
         inputProps={{
           ...register("email"),
           type: "email",
-          placeholder: t("auth.placeholders.email"),
+          placeholder: "Enter your email",
         }}
         error={errors.email}
       />
-      <InputField
-        title={t("auth.fields.phone")}
-        inputProps={{
-          ...register("phone"),
-          type: "number",
-          placeholder: t("auth.placeholders.phone"),
-        }}
-        error={errors.phone}
-      />
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-        <Controller
-          name="gender"
-          control={control}
-          render={({ field }) => (
-            <DropdownField
-              label={t("auth.fields.genderOptional")}
-              value={field.value || ""}
-              onChange={field.onChange}
-              options={GENDERS}
-            />
-          )}
-        />
-
-        <Controller
-          name="country"
-          control={control}
-          render={({ field }) => (
-            <DropdownField
-              label={t("auth.fields.country")}
-              value={field.value}
-              onChange={field.onChange}
-              options={COUNTRY_OPTIONS}
-            />
-          )}
-        />
-      </div>
       <PasswordInputField
-        title={t("auth.fields.password")}
+        title="Password"
         inputProps={{
           ...register("password"),
-          placeholder: t("auth.placeholders.password"),
+          placeholder: "Enter your password",
         }}
         error={errors.password}
       />
       <div className="form-control my-5">
         <ButtonWithLoader
           className="auth-submit-button"
-          text={t("auth.signup.createAccount")}
-          loadingText={t("auth.signup.creatingAccount")}
+          text="Create Account"
+          loadingText="Creating account..."
           isLoading={isProcessign}
           disabled={isProcessign}
         />

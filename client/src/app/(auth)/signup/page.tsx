@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import SignupClient from "@/app/(auth)/signup/SignupClient";
 
 export const metadata: Metadata = {
-  title: "Sign Up - Deen Discovery",
+  title: "Sign Up - Pharma Restock",
 };
 
 export default function SignupPage() {

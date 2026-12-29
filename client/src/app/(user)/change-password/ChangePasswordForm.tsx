@@ -10,13 +10,11 @@ import {AUTH_MESSAGES} from "@/constants/auth";
 import {useState} from "react";
 import {toast} from "react-toastify";
 import ButtonWithLoader from "@/components/ButtonWithLoader";
-import {useTranslation} from "react-i18next";
 import Swal from "sweetalert2";
 
 type FormData = z.infer<typeof changePasswordSchema>;
 
 const ChangePasswordForm = () => {
-  const {t} = useTranslation();
   const [isProcessign, setProcessign] = useState(false);
   const {
     register,
@@ -33,10 +31,10 @@ const ChangePasswordForm = () => {
       await doChangePassword({ data });
 
       Swal.fire({
-        title: t("auth.common.success"),
+        title: "Success",
         text: AUTH_MESSAGES.CHANGE_PASSWORD.SUCCESS,
         icon: "success",
-        confirmButtonText: t("auth.common.ok"),
+        confirmButtonText: "OK",
         confirmButtonColor: "#669f2a",
       }).then((result) => {
         if (result.isConfirmed) {
@@ -58,34 +56,34 @@ const ChangePasswordForm = () => {
   return (
     <form onSubmit={handleSubmit((data) => handleChangePassword(data))}>
       <PasswordInputField
-        title={t("auth.fields.currentPassword")}
+        title="Current Password"
         inputProps={{
           ...register('currentPassword'),
-          placeholder: t("auth.placeholders.currentPassword"),
+          placeholder: "Enter current password",
         }}
         error={errors.currentPassword}
       />
       <PasswordInputField
-        title={t("auth.fields.newPassword")}
+        title="New Password"
         inputProps={{
           ...register('newPassword'),
-          placeholder: t("auth.placeholders.newPassword"),
+          placeholder: "Enter new password",
         }}
         error={errors.newPassword}
       />
       <PasswordInputField
-        title={t("auth.fields.confirmNewPassword")}
+        title="Confirm New Password"
         inputProps={{
           ...register('confirmNewPassword'),
-          placeholder: t("auth.placeholders.confirmNewPassword"),
+          placeholder: "Re-enter new password",
         }}
         error={errors.confirmNewPassword}
       />
       <div className="form-control mt-5 mb-4">
         <ButtonWithLoader
           className="auth-submit-button"
-          text={t("auth.fields.changePassword")}
-          loadingText={t("auth.fields.changingPassword")}
+          text="Change Password"
+          loadingText="Changing..."
           isLoading={isProcessign}
           disabled={isProcessign}
         />

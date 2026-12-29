@@ -1,7 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="chore: initial frontend setup" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="chore: initial frontend setup">
+      <change afterPath="$PROJECT_DIR$/public/images/auth/auth-page-header-background-img.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/not-found.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/file.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/globe.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/next.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vercel.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/window.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/error/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/error/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/forgot-password/ForgotPasswordClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/forgot-password/ForgotPasswordClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/forgot-password/ForgotPasswordForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/forgot-password/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/forgot-password/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/reset-password/ResetPasswordForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/reset-password/ResetPasswordForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/reset-password/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/reset-password/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signin/SigninClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signin/SigninClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signin/SigninForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signin/SigninForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signin/SocialLoginForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signin/SocialLoginForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signin/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signin/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signup/SignupClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signup/SignupClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signup/SignupForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signup/SignupForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signup/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signup/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/change-password/ChangePasswordClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/change-password/ChangePasswordClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/change-password/ChangePasswordForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/change-password/ChangePasswordForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/change-password/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/change-password/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/actions/authActions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/actions/authActions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/providers/I18nProvider.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/InputField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/InputField.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/PasswordInputField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PasswordInputField.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/components/FooterColumn.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/components/FooterColumn.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/components/FooterLogo.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/components/FooterLogo.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/components/ProfileAvatar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/components/ProfileAvatar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/auth.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/fetcher.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/fetcher.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/auth.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -10,10 +53,13 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 1,
-  "fromUser": false
-}]]></component>
+  <component name="PackageJsonUpdateNotifier">
+    <dismissed value="$PROJECT_DIR$/package.json" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3O8befrRcixqntfKlLBpTbdKzJJ" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -24,24 +70,30 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
     "js.debugger.nextJs.config.created.client": "true",
     "js.debugger.nextJs.config.created.server": "true",
-    "last_opened_file_path": "D:/Projects/PharmaRestock/client/src",
+    "last_opened_file_path": "D:/Projects/PharmaRestock/client/public/images",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "npm.Next.js: server-side.executor": "Run",
-    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2025.3.6.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "ts.external.directory.path": "D:\\Projects\\PharmaRestock\\client\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Projects\PharmaRestock\client\public\images" />
+      <recent name="D:\Projects\PharmaRestock\client\public" />
       <recent name="D:\Projects\PharmaRestock\client\src" />
       <recent name="D:\Projects\PharmaRestock\client\src\app" />
       <recent name="D:\Projects\PharmaRestock\client" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Projects\PharmaRestock\client\public\images" />
     </key>
   </component>
   <component name="RunManager" selected="npm.Next.js: server-side">
@@ -73,7 +125,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798528237888</updated>
-      <workItem from="1798528239338" duration="5660000" />
+      <workItem from="1798528239338" duration="7068000" />
+      <workItem from="1798560148101" duration="2781000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -88,6 +141,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="chore: initial frontend setup" />

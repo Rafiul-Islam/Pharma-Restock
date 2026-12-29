@@ -2,11 +2,8 @@
 
 import {signIn} from "next-auth/react";
 import Image from "next/image";
-import {useTranslation} from "react-i18next";
 
 const SocialLoginForm = () => {
-  const {t} = useTranslation();
-
   return (
     <div className='my-3 space-y-3'>
       <button
@@ -21,7 +18,7 @@ const SocialLoginForm = () => {
           alt="Google Logo"
         />
         <div className='mt-[3px]'>
-          <span suppressHydrationWarning>{t("auth.signin.continueWithGoogle")}</span>
+          <span>Continue with Google</span>
         </div>
       </button>
       <button
@@ -36,7 +33,7 @@ const SocialLoginForm = () => {
           alt="Google Logo"
         />
         <div className='mt-[3px]'>
-          <span suppressHydrationWarning>{t("auth.signin.continueWithFacebook")}</span>
+          <span>Continue with Facebook</span>
         </div>
       </button>
     </div>

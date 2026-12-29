@@ -1,1 +1,250 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+@layer base {
+    :root {
+        --primary-950: #1A280B;
+        --primary-900: #2B4212;
+        --primary-800: #335015;
+        --primary-700: #3F621A;
+        --primary-600: #4F7A21;
+        --primary-500: #669F2A;
+        --primary-400: #86CB3C;
+        --primary-300: #ACDC79;
+        --primary-200: #CEEAB0;
+        --primary-100: #E6F4D7;
+        --primary-50: #F5FBEE;
+        --primary-25: #FAFDF7;
+
+        --natural-950: #0C111D;
+        --natural-900: #101828;
+        --natural-800: #182230;
+        --natural-700: #344054;
+        --natural-600: #475467;
+        --natural-500: #667085;
+        --natural-400: #98A2B3;
+        --natural-300: #D0D5DD;
+        --natural-200: #EAECF0;
+        --natural-100: #F2F4F7;
+        --natural-50: #F9FAFB;
+        --natural-25: #FCFCFD;
+
+        --background: 0 0% 100%;
+        --foreground: #0c111d;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: #669f2a;
+        --primary-foreground: #fff;
+        --secondary: 0 0% 96.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 45.1%;
+        --accent: 0 0% 96.1%;
+        --accent-foreground: 0 0% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 89.8%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+    }
+
+    .dark {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: #101828;
+        --primary-foreground: #669f2a;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 14.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14.9%;
+        --input: 0 0% 14.9%;
+        --ring: 0 0% 83.1%;
+        --chart-1: 220 70% 50%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 30 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+.btn-primary {
+    @apply bg-primary-500 text-[13px] text-white hover:bg-primary-600 rounded-lg px-5 pt-5 pb-[17px] transition-colors duration-200 ease-in-out text-center;
+}
+
+.search-field-button {
+    @apply bg-primary-500 text-[13px] text-white hover:bg-primary-600 rounded-full px-5 pt-5 pb-[17px] transition-colors duration-200 ease-in-out text-center;
+}
+
+.btn-primary-outline {
+    @apply bg-transparent border border-primary-500 text-[13px] text-primary-500 hover:bg-primary-600 hover:text-white rounded-lg px-5 pt-5 pb-[17px] transition-colors duration-200 ease-in-out text-center;
+}
+
+.btn-primary-dark-outline {
+    @apply bg-transparent border border-primary-800 text-[13px] text-primary-800 hover:bg-primary-700 hover:text-white rounded-lg px-5 pt-5 pb-[17px] transition-colors duration-200 ease-in-out text-center;
+}
+
+.top-navbar-home {
+    @apply fixed w-full z-50 p-4 border-b border-gray-50 transition-all duration-500 backdrop-blur-md bg-white/50;
+}
+
+.top-navbar-home-for-hero {
+    @apply fixed w-full z-50 p-4 border-b border-transparent transition-all duration-500;
+}
+
+.navbar-link {
+    @apply text-sm text-natural-800 hover:text-primary-500 transition-colors duration-200 ease-in-out;
+}
+
+.navbar-link-footer {
+    @apply text-sm text-white hover:text-slate-200 transition-colors duration-200 ease-in-out;
+}
+
+.navbar-link-active {
+    @apply text-sm text-primary-500 transition-colors font-semibold duration-200 ease-in-out;
+}
+
+.history-card-hover-effect {
+    @apply cursor-pointer transition duration-500 ease-out hover:-translate-y-3;
+}
+
+.page-top-section {
+    @apply pt-[170px] lg:pt-[160px] ;
+}
+
+.page-top-section-sm {
+    @apply pt-[140px] lg:pt-[130px] ;
+}
+
+/* Hide number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.form-group {
+    @apply w-full mb-5;
+}
+
+.form-label {
+    @apply text-sm text-gray-600;
+}
+
+.form-input {
+    @apply w-full py-[22px] px-4 rounded-xl border border-gray-300 focus:border-green-700 focus:outline-none text-gray-900;
+}
+
+.form-textarea {
+    @apply w-full h-24 rounded-xl px-4 py-3 border placeholder:text-gray-400 border-gray-300 focus:border-green-700 focus:outline-none text-gray-900;
+}
+
+
+/* Enhanced Button Styles */
+.btn {
+    @apply cursor-pointer rounded-xl pt-3 pb-2 px-4
+    duration-300 font-semibold leading-none
+    flex items-center justify-center
+    active:scale-[0.98]
+    disabled:opacity-60 disabled:cursor-not-allowed
+    disabled:transform-none disabled:hover:scale-100;
+}
+
+.btn-green {
+    @apply btn bg-gradient-to-r from-primary-600 to-primary-700
+    hover:from-primary-700 hover:to-primary-800
+    text-white
+}
+
+.btn-slate {
+    @apply btn bg-gradient-to-r from-slate-500 to-slate-600
+    hover:from-slate-600 hover:to-slate-700
+    text-white
+}
+
+.btn-danger {
+    @apply btn bg-gradient-to-r from-red-600 to-red-700
+    hover:from-red-700 hover:to-red-800
+    text-white
+}
+
+.btn-warning {
+    @apply btn bg-gradient-to-r from-yellow-400 to-yellow-500
+    hover:from-yellow-500 hover:to-yellow-600
+    text-black
+}
+
+.btn-outline {
+    @apply btn border-2 border-gray-300 bg-transparent
+    hover:bg-gray-50 hover:border-gray-400
+    text-gray-700
+}
+
+.btn-ghost {
+    @apply btn bg-transparent
+    hover:bg-gray-100
+    text-gray-700
+}
+
+/* Button Block */
+.btn-block {
+    @apply w-full;
+}
+
+.auth-submit-button {
+    @apply bg-primary-500 py-2.5 pt-[12px] rounded-xl hover:bg-primary-600 duration-300 text-white btn-block disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.auth-social-button {
+    @apply py-2.5 pt-[12px] border border-natural-300 rounded-xl text-natural-900 btn-block flex items-center justify-center gap-2 hover:bg-natural-50 duration-300;
+}
+
+.assessment-progress-bar {
+    @apply w-full h-[6px] bg-gray-300 rounded-full overflow-hidden;
+}
+
+.assessment-progress-bar.filled {
+    @apply bg-primary-500;
+}

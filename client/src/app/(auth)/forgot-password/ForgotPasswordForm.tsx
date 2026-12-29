@@ -12,12 +12,10 @@ import {AUTH_MESSAGES, AUTH_ROUTES} from "@/constants/auth";
 import {toast} from "react-toastify";
 import {useState} from "react";
 import ButtonWithLoader from "@/components/ButtonWithLoader";
-import {useTranslation} from "react-i18next";
 
 type FormData = z.infer<typeof forgotPasswordSchema>;
 
 const ForgotPasswordForm = () => {
-  const {t} = useTranslation();
   const [isProcessign, setProcessign] = useState(false);
   const router = useRouter();
   const {
@@ -34,10 +32,10 @@ const ForgotPasswordForm = () => {
       setProcessign(true);
       await doForgotPassword({data});
       Swal.fire({
-        title: t("auth.common.success"),
+        title: "Success",
         text: AUTH_MESSAGES.FORGOT_PASSWORD.SUCCESS,
         icon: "success",
-        confirmButtonText: t("auth.common.ok"),
+        confirmButtonText: "OK",
         confirmButtonColor: "#669f2a",
       }).then((result) => {
         if (result.isConfirmed) router.push(AUTH_ROUTES.SIGN_IN);
@@ -54,19 +52,19 @@ const ForgotPasswordForm = () => {
   return (
     <form onSubmit={handleSubmit(handleForgotPassword)}>
       <InputField
-        title={t("auth.fields.email")}
+        title="Email"
         inputProps={{
           ...register('email'),
           type: 'email',
-          placeholder: t("auth.placeholders.email"),
+          placeholder: "Enter your email",
         }}
         error={errors.email}
       />
       <div className="form-control my-5">
         <ButtonWithLoader
           className="auth-submit-button"
-          text={t("auth.forgotPassword.sendEmail")}
-          loadingText={t("auth.forgotPassword.sendingEmail")}
+          text="Send Email"
+          loadingText="Sending..."
           isLoading={isProcessign}
           disabled={isProcessign}
         />

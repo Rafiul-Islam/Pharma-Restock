@@ -20,12 +20,22 @@ export interface CustomUserType {
   id: number;
   name: string;
   email: string;
-  isVarified: boolean;
+  isVerified: boolean;
   roles: Role[];
   permissions: Permission[];
   accessToken: string;
   refreshToken: string;
 }
+
+export type LoginResult = {
+  success: boolean;
+  error?: string;
+  result?: {
+    ok?: boolean;
+    url?: string | null;
+    status?: number;
+  };
+};
 
 export interface RefreshTokenResponse {
   refreshToken: string;

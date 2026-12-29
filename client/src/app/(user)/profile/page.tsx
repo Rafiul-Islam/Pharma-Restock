@@ -4,7 +4,7 @@ import Header from "@/app/(user)/profile/components/header/Header";
 import DeliveryInfoContainer from "./components/delivery-info/DeliveryInfoContainer";
 
 export const metadata: Metadata = {
-  title: "Profile - Deen Discovery",
+  title: "Profile - Pharma Restock",
 };
 
 const ProfilePage = () => {

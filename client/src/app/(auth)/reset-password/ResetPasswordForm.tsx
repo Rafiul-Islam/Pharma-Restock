@@ -12,12 +12,10 @@ import {useState} from "react";
 import Swal from "sweetalert2";
 import {AUTH_MESSAGES, AUTH_ROUTES} from "@/constants/auth";
 import {toast} from "react-toastify";
-import {useTranslation} from "react-i18next";
 
 type FormData = z.infer<typeof resetPasswordSchema>;
 
 const ResetPasswordForm = () => {
-  const {t} = useTranslation();
   const [isProcessign, setProcessign] = useState(false);
   const searchParams = useSearchParams();
   const token = searchParams.get("token") || "";
@@ -43,10 +41,10 @@ const ResetPasswordForm = () => {
         },
       });
       Swal.fire({
-        title: t("auth.common.success"),
+        title: "Success",
         text: AUTH_MESSAGES.RESET_PASSWORD.SUCCESS,
         icon: "success",
-        confirmButtonText: t("auth.common.ok"),
+        confirmButtonText: "OK",
         confirmButtonColor: "#669f2a",
       }).then((result) => {
         if (result.isConfirmed) router.push(AUTH_ROUTES.SIGN_IN);
@@ -63,28 +61,28 @@ const ResetPasswordForm = () => {
   return (
     <form onSubmit={handleSubmit(handleResetPassword)}>
       <PasswordInputField
-        title={t("auth.fields.password")}
+        title="Password"
         inputProps={{
           ...register("newPassword"),
           type: "newPassword",
-          placeholder: t("auth.resetPassword.newPasswordPlaceholder"),
+          placeholder: "Enter new password",
         }}
         error={errors.newPassword}
       />
       <PasswordInputField
-        title={t("auth.resetPassword.reEnterPassword")}
+        title="Confirm Password"
         inputProps={{
           ...register("confirmPassword"),
           type: "confirmPassword",
-          placeholder: t("auth.resetPassword.reEnterPasswordPlaceholder"),
+          placeholder: "Re-enter new password",
         }}
         error={errors.confirmPassword}
       />
       <div className="form-control my-5">
         <ButtonWithLoader
           className="auth-submit-button"
-          text={t("auth.resetPassword.resetPassword")}
-          loadingText={t("auth.resetPassword.resetting")}
+          text="Reset Password"
+          loadingText="Resetting..."
           isLoading={isProcessign}
           disabled={isProcessign}
         />

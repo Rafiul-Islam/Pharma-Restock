@@ -1,11 +1,7 @@
-import React from 'react';
+import {redirect} from "next/navigation";
 
 const Home = () => {
-    return (
-        <div>
-          Hello
-        </div>
-    );
+    return redirect("/signin");
 };
 
 export default Home;

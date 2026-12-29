@@ -1,7 +1,6 @@
 import {z} from "zod";
 import {
   AUTH_FIELD_VALIDATION_MESSAGE,
-  DELIVERY_FIELD_VALIDATION_MESSAGE,
   PROFILE_UPDATE_VALIDATION_MESSAGE
 } from "@/constants/auth";
 
@@ -11,7 +10,7 @@ const passwordSchema = z
 .min(6, {
   message: AUTH_FIELD_VALIDATION_MESSAGE.PASSWORD.MIN_LENGTH,
 })
-.max(12, {
+.max(20, {
   message: AUTH_FIELD_VALIDATION_MESSAGE.PASSWORD.MAX_LENGTH,
 })
 .regex(/[A-Z]/, {
@@ -51,9 +50,6 @@ export const signupSchema = z.object({
   .max(30, {message: AUTH_FIELD_VALIDATION_MESSAGE.NAME.MAX}),
 
   email: emailSchema,
-  phone: phoneSchema,
-  gender: z.enum(["male", "female", "other"]).optional(),
-  country: z.string(),
   password: passwordSchema,
 });
 
@@ -105,14 +101,6 @@ export const changePasswordSchema = z
 .refine((data) => data.newPassword === data.confirmNewPassword, {
   message: AUTH_FIELD_VALIDATION_MESSAGE.PASSWORD.MISMATCH,
   path: ["confirmNewPassword"],
-});
-
-export const addDeliveryInfoSchema = z.object({
-  receiverName: z.string().min(1, DELIVERY_FIELD_VALIDATION_MESSAGE.RECEIVER_NAME.REQUIRED),
-  receiverPhone: phoneSchema,
-  addressLine: z.string().min(1, DELIVERY_FIELD_VALIDATION_MESSAGE.ADDRESS_LINE.REQUIRED),
-  district: z.string().min(1, DELIVERY_FIELD_VALIDATION_MESSAGE.DISTRICT.REQUIRED),
-  postalCode: z.string().min(1, DELIVERY_FIELD_VALIDATION_MESSAGE.POSTAL_CODE.REQUIRED),
 });
 
 export const updateUserInfoSchema = z.object({

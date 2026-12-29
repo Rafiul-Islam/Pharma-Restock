@@ -3,26 +3,23 @@
 import SignupForm from "@/app/(auth)/signup/SignupForm";
 import {AuthPageContentContainer} from "@/components/auth/AuthPageContentContainer";
 import {AUTH_ROUTES} from "@/constants/auth";
-import {useTranslation} from "react-i18next";
 
 export default function SignupClient() {
-  const {t} = useTranslation();
-
   return (
     <AuthPageContentContainer>
       <AuthPageContentContainer.Header
-        title={t("auth.signup.title")}
-        subtitle={t("auth.signup.subtitle")}
+        title="Create an Account"
+        subtitle="Sign up to get started"
       />
       <AuthPageContentContainer.Body>
         <SignupForm/>
         <div className='text-center text-natural-600'>
-          <span suppressHydrationWarning>{t("auth.common.alreadyHaveAccount")}</span>{" "}
+          <span>Already have an account?</span>{" "}
           <a href={AUTH_ROUTES.SIGN_IN} className='text-primary-500'>
-            <span suppressHydrationWarning>{t("auth.common.login")}</span>
+            <span>Login</span>
           </a>
-          <p className='text-center mt-3' suppressHydrationWarning>
-            {t("auth.common.privacyNote")}
+          <p className='text-center mt-3'>
+            By signing up, you agree to our Terms of Service and Privacy Policy.
           </p>
         </div>
       </AuthPageContentContainer.Body>

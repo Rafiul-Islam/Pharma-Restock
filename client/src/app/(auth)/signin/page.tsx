@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import SigninClient from "@/app/(auth)/signin/SigninClient";
 
 export const metadata: Metadata = {
-  title: "Sign In - Deen Discovery",
+  title: "Sign In - Pharma Restock",
 };
 
 export default function SigninPage() {

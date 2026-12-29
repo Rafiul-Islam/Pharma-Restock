@@ -20,7 +20,7 @@ const InputField = ({ title, inputProps, error, required, className = "" }: Prop
             </label>
             <input
                 {...inputProps}
-                className={`input input-bordered text-black focus:outline-none focus:border-primary pt-1 rounded-xl ${error ? "input-error" : ""} ${className} ${inputProps.className || ""}`}
+                className={`input input-bordered text-black focus:outline-none focus:border-primary py-1 rounded-xl ${error ? "input-error" : ""} ${className} ${inputProps.className || ""}`}
             />
             <FormErrorMessage error={error} />
         </div>

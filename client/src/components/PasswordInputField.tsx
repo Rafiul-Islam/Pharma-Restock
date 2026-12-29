@@ -32,7 +32,7 @@ const PasswordInput = ({ title, inputProps, error, required, className }: Props)
                 <input
                     {...inputProps}
                     type={showPassword ? 'text' : 'password'}
-                    className={`input w-full input-bordered focus:outline-none focus:border-primary pt-1 rounded-xl ${error ? 'input-error' : ''} ${className}`}
+                    className={`input w-full input-bordered focus:outline-none focus:border-primary py-1 rounded-xl ${error ? 'input-error' : ''} ${className}`}
                     readOnly={isReadOnly}
                     onFocus={() => setIsReadOnly(false)}
                 />

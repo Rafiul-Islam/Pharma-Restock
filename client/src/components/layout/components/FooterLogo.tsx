@@ -7,7 +7,7 @@ const FooterLogo = () => (
     <Image
       className="object-contain"
       src="/images/logo-white.png"
-      alt="Deen Discovery Logo"
+      alt="Pharma Restock Logo"
       width={LOGO_SIZE.width}
       height={LOGO_SIZE.height}
       priority

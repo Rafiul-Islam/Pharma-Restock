@@ -5,28 +5,25 @@ import Link from "next/link";
 import ResetPasswordForm from "@/app/(auth)/reset-password/ResetPasswordForm";
 import {AUTH_ROUTES} from "@/constants/auth";
 import {AuthPageContentContainer} from "@/components/auth/AuthPageContentContainer";
-import {useTranslation} from "react-i18next";
 
 const ResetPasswordPage = () => {
-  const {t} = useTranslation();
-
   return (
     <AuthPageContentContainer>
       <AuthPageContentContainer.Header
-        title={t("auth.resetPassword.title")}
-        subtitle={t("auth.resetPassword.subtitle")}
+        title="Reset Password"
+        subtitle="Enter your new password below"
       />
       <AuthPageContentContainer.Body>
         <ResetPasswordForm/>
         <div className='text-center text-natural-600'>
-          <span suppressHydrationWarning>{t("auth.common.alreadyHaveAccount")}</span>{" "}
+          <span>Already have an account?</span>{" "}
           <Link href={AUTH_ROUTES.SIGN_IN} className='text-primary'>
-            <span suppressHydrationWarning>{t("auth.common.login")}</span>
+            <span>Login</span>
           </Link>
         </div>
          <div className='text-center text-natural-600 mt-3'>
-            <span suppressHydrationWarning>{t("auth.common.privacyNotePrefix")}</span>{" "}
-            <span className="underline underline-offset-4" suppressHydrationWarning>{t("auth.common.privacyPolicy")}</span>
+            <span>By continuing, you agree to our</span>{" "}
+            <span className="underline underline-offset-4">Privacy Policy</span>
           </div>
       </AuthPageContentContainer.Body>
     </AuthPageContentContainer>
