@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: auth page added and auth implemented">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="fix: handle the login issue and property mapping">
+      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/next-auth.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next-auth.d.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/api/auth/[...nextauth]/authOptions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/auth/[...nextauth]/authOptions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/http-client.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/http-client.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,7 +91,7 @@
       <option name="presentableId" value="Default" />
       <updated>1798528237888</updated>
       <workItem from="1798528239338" duration="7068000" />
-      <workItem from="1798560148101" duration="3529000" />
+      <workItem from="1798560148101" duration="4897000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -106,7 +109,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798563044040</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="fix: handle the login issue and property mapping">
+      <option name="closed" value="true" />
+      <created>1798563792884</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1798563792884</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -118,6 +129,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="chore: initial frontend setup" />
     <MESSAGE value="feat: auth page added and auth implemented" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: auth page added and auth implemented" />
+    <MESSAGE value="fix: handle the login issue and property mapping" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: handle the login issue and property mapping" />
   </component>
 </project>

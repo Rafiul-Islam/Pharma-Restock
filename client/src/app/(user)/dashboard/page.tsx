@@ -1,13 +1,12 @@
-import SectionContainer from "@/components/PageContainer";
+import { Metadata } from "next";
+import DashboardClient from "@/app/(user)/dashboard/DashboardClient";
+
+export const metadata: Metadata = {
+  title: "Dashboard - Pharma Restock",
+};
 
 const DashboardPage = () => {
-  return (
-    <div className='pt-20'>
-      <SectionContainer>
-        Dashboard Page
-      </SectionContainer>
-    </div>
-  );
+  return <DashboardClient />;
 };
 
 export default DashboardPage;

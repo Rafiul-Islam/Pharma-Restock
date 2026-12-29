@@ -29,14 +29,7 @@ server:
 
 app:
   frontend-url: ${APP_FRONTEND_BASE_URL}
-  supported-http-methods:
-    -GET
-    -POST
-    -PUT
-    -PATCH
-    -DELETE
-    -OPTIONS
-    -HEAD
+  supported-http-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS,HEAD
   mail:
     brevo-api-key: ${BREVO_API_KEY}
     signup-email:
