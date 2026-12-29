@@ -48,8 +48,8 @@ declare module "next-auth/jwt" {
     isVerified: boolean;
     roles: Role[];
     permissions: Permission[];
-    accessToken: string;
-    refreshToken: string;
+    accessToken?: string;
+    refreshToken?: string;
     accessTokenExpires?: number | null;
     error?: string;
   }

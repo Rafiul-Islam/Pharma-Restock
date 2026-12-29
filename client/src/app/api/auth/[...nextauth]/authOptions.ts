@@ -12,7 +12,6 @@ import {
   AUTH_MESSAGES,
   AUTH_ROUTES,
 } from "@/constants/auth";
-import { WEBSITE_ROUTES } from "@/constants/website";
 
 interface ApiResponse<T> {
   success: boolean;
@@ -108,7 +107,7 @@ const authOptions: NextAuthOptions = {
             AUTH_API_ENDPOINTS.SIGN_IN.CREDENTIALS,
             {
               token,
-              username: email,
+              email,
               password,
             }
           );
@@ -119,10 +118,7 @@ const authOptions: NextAuthOptions = {
 
           const user = data.payload;
 
-          return {
-            ...user,
-            id: String(user.id),
-          };
+          return user;
         } catch (err: unknown) {
           if (isAxiosError(err)) {
             console.log(err.message);
@@ -191,13 +187,12 @@ const authOptions: NextAuthOptions = {
         id: token.id,
         name: token.name ?? "",
         email: token.email ?? "",
-        image: token.image ?? "",
+        image: session.user?.image ?? "",
         isVerified: token.isVerified ?? false,
         roles: token.roles ?? [],
         permissions: token.permissions ?? [],
         accessToken: token.accessToken ?? "",
         refreshToken: token.refreshToken ?? "",
-        accessTokenExpires: token.accessTokenExpires,
       };
 
       if (token.error) {
@@ -209,13 +204,17 @@ const authOptions: NextAuthOptions = {
 
     async redirect({ url, baseUrl }) {
       // Allow relative callback URLs
-      if (url.startsWith(WEBSITE_ROUTES.HOME)) {
+      if (url.startsWith("/")) {
         return `${baseUrl}${url}`;
       }
 
       // Allow callback URLs on the same origin
-      else if (new URL(url).origin === baseUrl) {
-        return url;
+      try {
+        if (new URL(url).origin === baseUrl) {
+          return url;
+        }
+      } catch {
+        // not a valid absolute URL, fall through
       }
 
       return baseUrl;

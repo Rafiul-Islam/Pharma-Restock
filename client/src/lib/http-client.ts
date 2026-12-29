@@ -3,6 +3,7 @@ import {getSession} from "next-auth/react";
 
 interface ErrorResponse {
   error?: string;
+  message?: string;
 }
 
 // Create an Axios instance with default settings
@@ -13,8 +14,10 @@ const httpClient = axios.create({
 // Request interceptor to add tokens to headers
 httpClient.interceptors.request.use(
   async (config) => {
-    const session = await getSession();
-    if (session?.user?.accessToken) config.headers['Authorization'] = `Bearer ${session?.user?.accessToken}`;
+    if (typeof window !== "undefined") {
+      const session = await getSession();
+      if (session?.user?.accessToken) config.headers['Authorization'] = `Bearer ${session?.user?.accessToken}`;
+    }
     return config;
   },
   (error) => Promise.reject(error)
