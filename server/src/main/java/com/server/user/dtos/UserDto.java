@@ -17,6 +17,5 @@ public class UserDto {
   private Set<RoleDto> roles;
 
   @JsonIgnoreProperties({"roles", "users"})
-  @JsonIgnore
   private Set<PermissionDto> permissions;
 }

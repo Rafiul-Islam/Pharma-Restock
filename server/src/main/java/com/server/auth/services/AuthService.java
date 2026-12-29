@@ -90,7 +90,7 @@ public class AuthService {
   }
 
   @Transactional
-  public LoginResponse loginWithUserVerificationToken(LoginWithEmailVerificationTokenRequest loginRequest) {
+  public LoginServiceResponse loginWithUserVerificationToken(LoginWithEmailVerificationTokenRequest loginRequest) {
     TokenValidateRequest loginWithEmailVerificationTokenRequest = new TokenValidateRequest();
     loginWithEmailVerificationTokenRequest.setToken(loginRequest.getToken());
     loginWithEmailVerificationTokenRequest.setEmail(loginRequest.getEmail());
@@ -119,7 +119,7 @@ public class AuthService {
     return getLoginResponse(user, accessToken, refreshToken);
   }
 
-  public LoginResponse login(LoginRequest request) {
+  public LoginServiceResponse login(LoginRequest request) {
     String clientIp = getClientIp();
     log.info("Login attempt initiated for email: [{}] from IP: [{}]", request.getEmail(), clientIp);
 
@@ -167,8 +167,8 @@ public class AuthService {
     return jwt.toString();
   }
 
-  private LoginResponse getLoginResponse(User user, String accessToken, String refreshToken) {
-    LoginResponse response = userMapper.convertTo(user, new LoginResponse());
+  private LoginServiceResponse getLoginResponse(User user, String accessToken, String refreshToken) {
+    LoginServiceResponse response = userMapper.convertTo(user, new LoginServiceResponse());
     response.setAccessToken(accessToken);
     response.setRefreshToken(refreshToken);
     log.info("Login response ready");

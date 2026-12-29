@@ -1,7 +1,7 @@
 package com.server.user.mappers;
 
 import com.server.admin.dtos.SystemEmployeeRegistrationRequest;
-import com.server.auth.dtos.LoginResponse;
+import com.server.auth.dtos.LoginServiceResponse;
 import com.server.auth.dtos.UserRegistrationRequest;
 import com.server.shop.dtos.ShopEmployeeAddRequest;
 import com.server.user.dtos.*;
@@ -25,5 +25,5 @@ public interface UserMapper {
   User toEntity(SystemEmployeeRegistrationRequest request);
   User toEntity(ShopEmployeeAddRequest request);
   void updateEntity(UpdateUserRequest request, @MappingTarget User user);
-  LoginResponse convertTo(User user, @MappingTarget LoginResponse loginResponse);
+  LoginServiceResponse convertTo(User user, @MappingTarget LoginServiceResponse loginServiceResponse);
 }
