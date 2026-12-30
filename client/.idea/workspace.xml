@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="fix: handle the login issue and property mapping">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="fix: update signup endpoint and correct property mapping in signup action">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/change-password/ChangePasswordClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/change-password/ChangePasswordClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,7 +89,7 @@
       <updated>1798528237888</updated>
       <workItem from="1798528239338" duration="7068000" />
       <workItem from="1798560148101" duration="4897000" />
-      <workItem from="1798644786096" duration="305000" />
+      <workItem from="1798644786096" duration="1227000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -112,7 +115,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798563792884</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="fix: update signup endpoint and correct property mapping in signup action">
+      <option name="closed" value="true" />
+      <created>1798645447914</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1798645447915</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -125,6 +136,7 @@
     <MESSAGE value="chore: initial frontend setup" />
     <MESSAGE value="feat: auth page added and auth implemented" />
     <MESSAGE value="fix: handle the login issue and property mapping" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix: handle the login issue and property mapping" />
+    <MESSAGE value="fix: update signup endpoint and correct property mapping in signup action" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix: update signup endpoint and correct property mapping in signup action" />
   </component>
 </project>
