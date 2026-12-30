@@ -20,7 +20,7 @@ export const AUTH_API_ENDPOINTS = {
   SIGN_IN: {
     CREDENTIALS: "/auth/login",
   },
-  SIGN_UP: "/auth/register",
+  SIGN_UP: "/auth/registration",
   REFRESH: "/auth/refresh",
   FORGOT_PASSWORD: "/auth/forgot-password",
   RESET_PASSWORD: "/auth/reset-password",

@@ -56,7 +56,7 @@ export const doLogout = async () => {
 
 export const doSignup = async ({data}: { data: SignupData }) => {
   const requestBody = {
-    fullName: data.name,
+    name: data.name,
     email: data.email,
     password: data.password,
   }
