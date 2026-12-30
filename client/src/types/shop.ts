@@ -6,3 +6,11 @@ export interface Shop {
   district: string;
   address: string;
 }
+
+export interface ShopCreateRequest {
+  name: string;
+  area: string;
+  city: string;
+  district: string;
+  address: string;
+}

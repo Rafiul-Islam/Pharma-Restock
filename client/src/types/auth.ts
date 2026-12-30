@@ -38,7 +38,7 @@ export type LoginResult = {
 };
 
 export interface RefreshTokenResponse {
-  refreshToken: string;
+  accessToken: string;
 }
 
 export const ERROR_TYPE_TO_FORCE_LOGOUT = "RefreshAccessTokenError";

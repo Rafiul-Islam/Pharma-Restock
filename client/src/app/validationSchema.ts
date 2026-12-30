@@ -109,3 +109,35 @@ export const updateUserInfoSchema = z.object({
   gender: z.enum(["male", "female", "other"]),
   country: z.string(),
 });
+
+export const shopCreateSchema = z.object({
+  name: z
+  .string()
+  .trim()
+  .min(3, {message: "Shop name must be between 3 and 255 characters."})
+  .max(255, {message: "Shop name must be between 3 and 255 characters."}),
+
+  area: z
+  .string()
+  .trim()
+  .min(3, {message: "Area must be between 3 and 255 characters."})
+  .max(255, {message: "Area must be between 3 and 255 characters."}),
+
+  city: z
+  .string()
+  .trim()
+  .min(3, {message: "City must be between 3 and 255 characters."})
+  .max(255, {message: "City must be between 3 and 255 characters."}),
+
+  district: z
+  .string()
+  .trim()
+  .min(3, {message: "District must be between 3 and 255 characters."})
+  .max(255, {message: "District must be between 3 and 255 characters."}),
+
+  address: z
+  .string()
+  .trim()
+  .min(5, {message: "Address must be between 5 and 500 characters."})
+  .max(500, {message: "Address must be between 5 and 500 characters."}),
+});

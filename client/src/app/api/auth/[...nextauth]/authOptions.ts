@@ -5,6 +5,7 @@ import {
   CredentialsType,
   CustomUserType,
   ERROR_TYPE_TO_FORCE_LOGOUT,
+  RefreshTokenResponse,
 } from "@/types/auth";
 import { JWT } from "next-auth/jwt";
 import {
@@ -41,26 +42,19 @@ function getJwtExpiry(token: string): number | null {
 
 async function refreshAccessToken(token: JWT): Promise<JWT> {
   try {
-    const { data } = await httpClient.post<ApiResponse<CustomUserType>>(
+    const { data } = await httpClient.post<ApiResponse<RefreshTokenResponse>>(
       AUTH_API_ENDPOINTS.REFRESH,
       {
         refreshToken: token.refreshToken,
       }
     );
 
-    const refreshedTokens = data.payload;
+    const { accessToken } = data.payload;
 
     return {
       ...token,
-      id: refreshedTokens.id,
-      name: refreshedTokens.name,
-      email: refreshedTokens.email,
-      isVerified: refreshedTokens.isVerified,
-      roles: refreshedTokens.roles,
-      permissions: refreshedTokens.permissions,
-      accessToken: refreshedTokens.accessToken,
-      refreshToken: refreshedTokens.refreshToken,
-      accessTokenExpires: getJwtExpiry(refreshedTokens.accessToken),
+      accessToken,
+      accessTokenExpires: getJwtExpiry(accessToken),
       error: undefined,
     };
   } catch (err) {

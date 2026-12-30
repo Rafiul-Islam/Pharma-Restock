@@ -10,15 +10,19 @@ import {
 interface Props {
   title: string;
   description?: string;
+  action?: ReactNode;
   children: ReactNode;
 }
 
-const PageCard = ({ title, description, children }: Props) => {
+const PageCard = ({ title, description, action, children }: Props) => {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        {description && <CardDescription>{description}</CardDescription>}
+      <CardHeader className="flex flex-row items-center justify-between space-y-0">
+        <div>
+          <CardTitle>{title}</CardTitle>
+          {description && <CardDescription>{description}</CardDescription>}
+        </div>
+        {action}
       </CardHeader>
       <CardContent>{children}</CardContent>
     </Card>

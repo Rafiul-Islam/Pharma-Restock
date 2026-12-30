@@ -118,6 +118,27 @@ input[type="number"] {
     @apply bg-transparent border border-primary-500 text-[13px] text-primary-500 hover:bg-primary-600 hover:text-white rounded-lg px-5 pt-5 pb-[17px] transition-colors duration-200 ease-in-out text-center;
 }
 
+/*
+ * SweetAlert2's buttons use :where() in their selectors, which has zero
+ * specificity. Tailwind's preflight ([type="button"] { background-color: transparent })
+ * ends up winning over swal2's own background-color rule, so buttons look
+ * blank until :hover (whose selector gains real specificity). Force it back.
+ */
+.swal2-styled.swal2-confirm {
+    background-color: var(--swal2-confirm-button-background-color) !important;
+    color: var(--swal2-confirm-button-color) !important;
+}
+
+.swal2-styled.swal2-cancel {
+    background-color: var(--swal2-cancel-button-background-color) !important;
+    color: var(--swal2-cancel-button-color) !important;
+}
+
+.swal2-styled.swal2-deny {
+    background-color: var(--swal2-deny-button-background-color) !important;
+    color: var(--swal2-deny-button-color) !important;
+}
+
 .btn-primary-dark-outline {
     @apply bg-transparent border border-primary-800 text-[13px] text-primary-800 hover:bg-primary-700 hover:text-white rounded-lg px-5 pt-5 pb-[17px] transition-colors duration-200 ease-in-out text-center;
 }
