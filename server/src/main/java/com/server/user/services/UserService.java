@@ -49,10 +49,24 @@ public class UserService {
     this.userMapper = userMapper;
   }
 
-
   public List<User> findAll() {
     log.info("Fetching all users with roles and permissions");
     List<User> users = userRepository.findAllWithRolesAndPermissions();
+    log.info("Successfully retrieved {} users", users.size());
+    return users;
+  }
+
+  public List<User> findOnlyUsers() {
+    log.info("Fetching users with shop roles");
+    Set<Role> roles = Set.of(
+        com.server.user.enums.Role.SHOP_OWNER,
+        com.server.user.enums.Role.SHOP_MANAGER,
+        com.server.user.enums.Role.SHOP_SALESPERSON_MANAGER,
+        com.server.user.enums.Role.SHOP_SALESPERSON
+      ).stream()
+      .map(this::getRoleByName)
+      .collect(Collectors.toSet());
+    List<User> users = userRepository.findByRoles(roles);
     log.info("Successfully retrieved {} users", users.size());
     return users;
   }

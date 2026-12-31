@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="8eb1504f-1360-4868-9de5-c8df4576c4c9" />
+    <option name="activeSessionId" value="28e94cde-30a1-4b47-b29b-72b844b51292" />
     <option name="openSessionIds">
       <list>
         <option value="b72d9068-32c2-4be0-b4c2-effbade87719" />
         <option value="8eb1504f-1360-4868-9de5-c8df4576c4c9" />
+        <option value="28e94cde-30a1-4b47-b29b-72b844b51292" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
+        <entry key="28e94cde-30a1-4b47-b29b-72b844b51292" value="/sessions/52aecddb-b2bf-4d88-acc2-0d4f448fa277" />
         <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="/sessions/e085ced6-56af-43ae-964e-299b9b57aa33" />
         <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="/sessions/dbe31fc8-a3d8-4607-9e33-6c25f5398824" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
+        <entry key="28e94cde-30a1-4b47-b29b-72b844b51292" value="Side menu System Members rename" />
         <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="ShopDetailsClient admin shops menu" />
         <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="ShopDetailsClient side menu changes" />
       </map>

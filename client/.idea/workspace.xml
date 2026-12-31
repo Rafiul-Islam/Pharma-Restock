@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add endpoint to retrieve all shops and update shop mapper for list conversion" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add endpoint to retrieve all shops and update shop mapper for list conversion">
+      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

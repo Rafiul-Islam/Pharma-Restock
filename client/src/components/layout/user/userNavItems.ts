@@ -7,5 +7,5 @@ export const USER_NAV_ITEMS = [
 
 export const ADMIN_NAV_ITEMS = [
   { title: "Shops", href: USER_ROUTES.ADMIN_SHOPS, icon: Store },
-  { title: "Members", href: USER_ROUTES.ADMIN_MEMBERS, icon: Users },
+  { title: "System Members", href: USER_ROUTES.ADMIN_MEMBERS, icon: Users },
 ];
