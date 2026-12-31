@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ShopSecurityRules implements SecurityRules {
+  private static final String[] SYSTEM_MEMBER_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name()};
   private static final String[] CAN_CREATE_SHOP_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name()};
   private static final String[] CAN_DELETE_SHOP_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name()};
   private static final String[] CAN_CREATE_SHOP_EMPLOYEE_ROLES = {Role.SUPER_ADMIN.name(), Role.ADMIN.name(), Role.SHOP_OWNER.name(), Role.SHOP_MANAGER.name()};
@@ -26,6 +27,11 @@ public class ShopSecurityRules implements SecurityRules {
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_CREATE_SHOP_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.SHOP_CREATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.POST, "/shops/system").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(SYSTEM_MEMBER_ROLES)
         )
       )
       .requestMatchers(HttpMethod.DELETE, "/shops/*").access(

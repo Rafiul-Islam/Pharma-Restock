@@ -69,6 +69,10 @@ public class ShopService {
     this.medicineRestockCartService = medicineRestockCartService;
   }
 
+  public List<Shop> getAllShops() {
+      return shopRepository.findAll();
+  }
+
   public Set<Shop> getOwnShops() {
     User currentUser = authService.getCurrentUser();
 

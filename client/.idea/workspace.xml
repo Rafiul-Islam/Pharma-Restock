@@ -1,20 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling">
-      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/layout/user/UserSidebar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/UserSidebar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/shopApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/shopApi.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/shop.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/shop.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/services/SystemAdminService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/services/SystemAdminService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/shop/controllers/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/shop/controllers/ShopController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" afterDir="false" />
-    </list>
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: remove shop verification endpoints from ShopController" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -23,18 +10,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "Rafiul-Islam"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Rafiul-Islam&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Rafiul-Islam/Pharma-Restock.git",
-    "accountId": "484089b0-6edd-46a7-9f0b-7a6269faafc1"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Rafiul-Islam/Pharma-Restock.git&quot;,
+    &quot;accountId&quot;: &quot;484089b0-6edd-46a7-9f0b-7a6269faafc1&quot;
   }
-}]]></component>
+}</component>
   <component name="PackageJsonUpdateNotifier">
     <dismissed value="$PROJECT_DIR$/package.json" />
   </component>
@@ -240,7 +227,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798694480159</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="feat: remove shop verification endpoints from ShopController">
+      <option name="closed" value="true" />
+      <created>1798706268575</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1798706268576</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -264,6 +259,7 @@
     <MESSAGE value="feat: add medicine companies API integration and representative management components" />
     <MESSAGE value="feat: enhance cart delivery process with order status update and email notification" />
     <MESSAGE value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
+    <MESSAGE value="feat: remove shop verification endpoints from ShopController" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: remove shop verification endpoints from ShopController" />
   </component>
 </project>

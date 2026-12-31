@@ -52,6 +52,14 @@ public class ShopController {
     return ApiResponseBuilder.success(HttpStatus.OK, "Your all shops", shopDtos);
   }
 
+  @GetMapping("/system")
+  @Operation(summary = "Get all shops", description = "Retrieves all shops")
+  public ResponseEntity<ApiResponse<List<ShopDto>>> getAllShops() {
+    List<Shop> shops = shopService.getAllShops();
+    List<ShopDto> shopDtos = shopMapper.toDtoList(shops);
+    return ApiResponseBuilder.success(HttpStatus.OK, "All shops", shopDtos);
+  }
+
   @PostMapping
   @Operation(summary = "Create new shop", description = "Registers a new pharmacy shop for the authenticated user")
   public ResponseEntity<ApiResponse<ShopDto>> createShop(
