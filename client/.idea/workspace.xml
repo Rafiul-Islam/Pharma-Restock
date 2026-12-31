@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add endpoint to retrieve all shops and update shop mapper for list conversion">
-      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" afterDir="false" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add endpoint to retrieve only users with optional sorting">
+      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -248,7 +245,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798706812628</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="feat: rename &quot;Members&quot; to &quot;System Members&quot; in admin navigation and update session titles">
+      <option name="closed" value="true" />
+      <created>1798721027164</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1798721027164</updated>
+    </task>
+    <task id="LOCAL-00020" summary="feat: add endpoint to retrieve only users with optional sorting">
+      <option name="closed" value="true" />
+      <created>1798721040600</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1798721040600</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -274,6 +287,8 @@
     <MESSAGE value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
     <MESSAGE value="feat: remove shop verification endpoints from ShopController" />
     <MESSAGE value="feat: add endpoint to retrieve all shops and update shop mapper for list conversion" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add endpoint to retrieve all shops and update shop mapper for list conversion" />
+    <MESSAGE value="feat: rename &quot;Members&quot; to &quot;System Members&quot; in admin navigation and update session titles" />
+    <MESSAGE value="feat: add endpoint to retrieve only users with optional sorting" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add endpoint to retrieve only users with optional sorting" />
   </component>
 </project>

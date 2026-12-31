@@ -9,3 +9,4 @@ spring:
 server:
   servlet:
     context-path: "/api"
+  max-http-header-size: 65536
