@@ -143,7 +143,7 @@ const EditMedicineForm = ({ medicineId }: Props) => {
             control={control}
             render={({ field }) => (
               <DropdownField
-                key={isLoadingCompanies ? "loading" : "loaded"}
+                key={isLoadingCompanies || isLoading ? "loading" : `loaded-${field.value}`}
                 label="Company"
                 required
                 options={companyOptions}
