@@ -41,7 +41,7 @@ public class UserController {
   @GetMapping("/only")
   @Operation(summary = "Get only users", description = "Retrieve list of only users with optional sorting.")
   private ResponseEntity<ApiResponse<List<UserDto>>> getOnlyUsers() {
-    List<User> users = userService.findOnlyUsers();
+    List<User> users = userService.findAllShopOwners();
     List<UserDto> userDtos = userMapper.toDtoList(users);
     return ApiResponseBuilder.success(HttpStatus.OK, "Users retrieved successfully.", userDtos);
   }
@@ -65,6 +65,15 @@ public class UserController {
     User updatedUser = userService.update(userId, request);
     UserDto userDto = userMapper.toDto(updatedUser);
     return ApiResponseBuilder.success(HttpStatus.OK, "User updated successfully.", userDto);
+  }
+
+  @PutMapping("/{userId}/verify")
+  @Operation(summary = "Verify user", description = "Update verification status by ID.")
+  public ResponseEntity<ApiResponse<Null>> updateUserVerificationStatus(
+          @PathVariable Long userId
+  ) {
+    userService.updateUserVerificationStatus(userId);
+    return ApiResponseBuilder.success(HttpStatus.OK, "User Status updated successfully.", null);
   }
 
   @DeleteMapping("/{userId}")

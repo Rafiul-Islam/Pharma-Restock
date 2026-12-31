@@ -22,7 +22,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
   List<User> findAllWithRolesAndPermissions();
 
   @EntityGraph(attributePaths = {"roles", "permissions"})
-  List<User> findByRoles(Set<Role> roles);
+  @Query("SELECT DISTINCT u FROM User u JOIN u.roles r WHERE r IN :roles")
+  List<User> findUsersByRoles(Set<Role> roles);
 
   @EntityGraph(attributePaths = {"roles", "permissions"})
   Optional<User> findByEmail(String email);

@@ -56,17 +56,14 @@ public class UserService {
     return users;
   }
 
-  public List<User> findOnlyUsers() {
+  public List<User> findAllShopOwners() {
     log.info("Fetching users with shop roles");
     Set<Role> roles = Set.of(
-        com.server.user.enums.Role.SHOP_OWNER,
-        com.server.user.enums.Role.SHOP_MANAGER,
-        com.server.user.enums.Role.SHOP_SALESPERSON_MANAGER,
-        com.server.user.enums.Role.SHOP_SALESPERSON
+        com.server.user.enums.Role.SHOP_OWNER
       ).stream()
       .map(this::getRoleByName)
       .collect(Collectors.toSet());
-    List<User> users = userRepository.findByRoles(roles);
+    List<User> users = userRepository.findUsersByRoles(roles);
     log.info("Successfully retrieved {} users", users.size());
     return users;
   }
@@ -107,6 +104,21 @@ public class UserService {
 
   public void createUser(User user) {
     userRepository.save(user);
+  }
+
+  public void updateUserVerificationStatus(Long userId){
+    log.info("Update request initiated for user ID: {}", userId);
+    User targetUser = userRepository.findById(userId)
+            .orElseThrow(() -> {
+              log.warn("User update failed: User not found with ID: {}", userId);
+              return new UserNotFoundException("User not found");
+            });
+    if (targetUser.getIsVerified().equals(true)) {
+      targetUser.setIsVerified(false);
+    } else if (targetUser.getIsVerified().equals(false)) {
+      targetUser.setIsVerified(true);
+    }
+    userRepository.save(targetUser);
   }
 
   public User update(Long userId, UpdateUserRequest request) {

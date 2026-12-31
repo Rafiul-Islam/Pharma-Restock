@@ -30,6 +30,18 @@ public class UserSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_ALL.name())
         )
       )
+      .requestMatchers(HttpMethod.GET, "/users/only").access(
+          AuthorizationManagers.allOf(
+            AuthorityAuthorizationManager.hasAnyRole(CAN_READ_ALL_USER_ROLES),
+            AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_ALL.name())
+          )
+      )
+      .requestMatchers(HttpMethod.GET, "/users/*/verify").access(
+          AuthorizationManagers.allOf(
+            AuthorityAuthorizationManager.hasAnyRole(CAN_READ_ALL_USER_ROLES),
+            AuthorityAuthorizationManager.hasAuthority(Permission.USER_READ_ALL.name())
+          )
+      )
       .requestMatchers(HttpMethod.GET, "/users/*/roles").access(
         AuthorizationManagers.allOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_SET_ROLE_AND_PERMISSION_ROLES),
@@ -55,6 +67,16 @@ public class UserSecurityRules implements SecurityRules {
         AuthorizationManagers.anyOf(
           AuthorityAuthorizationManager.hasAnyRole(CAN_DELETE_USER_ROLES),
           AuthorityAuthorizationManager.hasAuthority(Permission.USER_DELETE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.PUT, "/users/*/verify").access(
+        AuthorizationManagers.anyOf(
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_UPDATE.name())
+        )
+      )
+      .requestMatchers(HttpMethod.PUT, "/users/*/revoke-verify").access(
+        AuthorizationManagers.anyOf(
+          AuthorityAuthorizationManager.hasAuthority(Permission.USER_UPDATE.name())
         )
       )
       .requestMatchers(HttpMethod.PUT, "/users/*").access(

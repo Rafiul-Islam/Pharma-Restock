@@ -7,6 +7,27 @@ export const USER_ROUTES = {
   SHOP_EMPLOYEES: (shopId: number) => `/shops/${shopId}/employees`,
   ADMIN_SHOPS: "/admin/shops",
   ADMIN_MEMBERS: "/admin/members",
+  ADMIN_USERS: "/admin/users",
+};
+
+export const USER_API_ENDPOINTS = {
+  LIST_ONLY: "/users/only",
+  VERIFY: (userId: number) => `/users/${userId}/verify`,
+};
+
+export const USER_MESSAGES = {
+  VERIFY: {
+    CONFIRM_TITLE: "Verify user?",
+    CONFIRM_TEXT: "This will mark the user's account as verified.",
+    SUCCESS: "User verified successfully.",
+    FAILURE: "Failed to verify user.",
+  },
+  REVOKE_VERIFY: {
+    CONFIRM_TITLE: "Revoke verification?",
+    CONFIRM_TEXT: "This will mark the user's account as unverified.",
+    SUCCESS: "User verification revoked successfully.",
+    FAILURE: "Failed to revoke user verification.",
+  },
 };
 
 export const SHOP_API_ENDPOINTS = {
