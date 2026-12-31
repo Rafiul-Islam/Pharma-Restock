@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add order approval request functionality and enhance OrderDetailsClient">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add order approval, delivery, and item management functionalities">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopOrders.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopOrders.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/order.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/order.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/orderApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/orderApi.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/medicine.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/medicine.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/medicineApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/medicineApi.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,7 +103,7 @@
       <workItem from="1798528239338" duration="7068000" />
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
-      <workItem from="1798682958133" duration="7742000" />
+      <workItem from="1798682958133" duration="8398000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -193,7 +193,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798690836132</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="feat: add order approval, delivery, and item management functionalities">
+      <option name="closed" value="true" />
+      <created>1798692115843</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1798692115843</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -213,6 +221,7 @@
     <MESSAGE value="feat: add ShopOrders component and Employees management for shop details" />
     <MESSAGE value="feat: implement AddEmployee and AddOrder forms with validation and API integration" />
     <MESSAGE value="feat: add order approval request functionality and enhance OrderDetailsClient" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add order approval request functionality and enhance OrderDetailsClient" />
+    <MESSAGE value="feat: add order approval, delivery, and item management functionalities" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add order approval, delivery, and item management functionalities" />
   </component>
 </project>

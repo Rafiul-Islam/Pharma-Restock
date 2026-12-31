@@ -208,3 +208,29 @@ export const employeeEditSchema = z.object({
   .trim()
   .min(1, {message: "Role is required."}),
 });
+
+export const representativeAddSchema = z.object({
+  name: z
+  .string()
+  .trim()
+  .min(1, {message: "Representative name is required"})
+  .min(3, {message: "Representative name must be 3 to 255 characters long"})
+  .max(255, {message: "Representative name must be 3 to 255 characters long"}),
+
+  email: z
+  .string()
+  .trim()
+  .min(1, {message: "Representative email is required"})
+  .email({message: "Representative email must be valid"})
+  .refine((value) => value === value.toLowerCase(), {
+    message: "Representative email must be in lowercase",
+  }),
+
+  phone: z
+  .string()
+  .trim()
+  .min(1, {message: "Representative phone number is required"})
+  .regex(/^(?:\+?88)?01[3-9]\d{8}$/, {
+    message: "Please provide a valid Bangladeshi phone number",
+  }),
+});

@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, MapPin, Store, Users } from "lucide-react";
+import { ArrowLeft, Store, UserPlus, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { USER_ROUTES } from "@/constants/user";
+import { REPRESENTATIVE_ROUTES } from "@/constants/representative";
 import { SHOPS_QUERY_KEY, fetchShops } from "@/lib/shopApi";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
 import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import ShopOrders from "@/app/(user)/shops/[shopId]/ShopOrders";
 
 interface Props {
@@ -52,29 +54,34 @@ const ShopDetailsClient = ({ shopId }: Props) => {
             <h2 className="text-xl font-semibold">{shop.name}</h2>
           </div>
 
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <dt className="text-sm text-muted-foreground">Area</dt>
-              <dd className="font-medium">{shop.area}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">City</dt>
-              <dd className="font-medium">{shop.city}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">District</dt>
-              <dd className="font-medium">{shop.district}</dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4" />
-                Address
-              </dt>
-              <dd className="font-medium">{shop.address}</dd>
-            </div>
-          </dl>
+          <Table>
+            <TableBody>
+              <TableRow>
+                <TableCell className="w-40 text-sm text-muted-foreground">Area</TableCell>
+                <TableCell className="font-medium">{shop.area}</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="text-sm text-muted-foreground">City</TableCell>
+                <TableCell className="font-medium">{shop.city}</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="text-sm text-muted-foreground">District</TableCell>
+                <TableCell className="font-medium">{shop.district}</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="text-sm text-muted-foreground">Address</TableCell>
+                <TableCell className="font-medium">{shop.address}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
 
-          <div className="flex justify-end">
+          <div className="flex justify-end gap-2">
+            <Button className="bg-emerald-600 text-white hover:bg-emerald-700" asChild>
+              <Link href={REPRESENTATIVE_ROUTES.ADD(shopId)}>
+                <UserPlus className="h-4 w-4" />
+                Add Company Representative
+              </Link>
+            </Button>
             <Button className="bg-blue-600 text-white hover:bg-blue-700" asChild>
               <Link href={USER_ROUTES.SHOP_EMPLOYEES(shopId)}>
                 <Users className="h-4 w-4" />

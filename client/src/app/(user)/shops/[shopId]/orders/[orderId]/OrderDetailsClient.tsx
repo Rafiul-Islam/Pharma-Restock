@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Pencil, Plus, RotateCcw, Save, Trash2, Truck, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -58,6 +58,7 @@ interface Props {
 }
 
 const OrderDetailsClient = ({ shopId, orderId }: Props) => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
 
@@ -249,6 +250,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
       await deliver();
       await refreshOrderQueries();
       toast.success(ORDER_MESSAGES.DELIVER.SUCCESS);
+      router.push(USER_ROUTES.SHOP_DETAILS(shopId));
     } catch (error: unknown) {
       let message = ORDER_MESSAGES.DELIVER.FAILURE;
       if (isAxiosError(error)) {
