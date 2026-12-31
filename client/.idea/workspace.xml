@@ -1,20 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add ShopOrders component and Employees management for shop details">
-      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: implement AddEmployee and AddOrder forms with validation and API integration">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopOrders.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopOrders.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/EmployeesClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/EmployeesClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ui/select.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/select.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/employee.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/employee.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/constants/order.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/order.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/employeeApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/employeeApi.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/lib/orderApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/orderApi.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/employee.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/employee.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +102,7 @@
       <workItem from="1798528239338" duration="7068000" />
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
-      <workItem from="1798682958133" duration="5778000" />
+      <workItem from="1798682958133" duration="6545000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -185,7 +176,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798687304355</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="feat: implement AddEmployee and AddOrder forms with validation and API integration">
+      <option name="closed" value="true" />
+      <created>1798690027542</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1798690027542</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -203,6 +202,7 @@
     <MESSAGE value="feat: implement CreateShopForm and associated validation for shop creation" />
     <MESSAGE value="feat: add ShopDetailsClient and ShopDetailsResolver components for viewing shop details" />
     <MESSAGE value="feat: add ShopOrders component and Employees management for shop details" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add ShopOrders component and Employees management for shop details" />
+    <MESSAGE value="feat: implement AddEmployee and AddOrder forms with validation and API integration" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement AddEmployee and AddOrder forms with validation and API integration" />
   </component>
 </project>

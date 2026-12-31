@@ -37,6 +37,12 @@ export const deleteOrder = async (shopId: number, orderId: string): Promise<void
   await httpClient.delete<ApiResponse<null>>(ORDER_API_ENDPOINTS.DELETE(shopId, orderId));
 };
 
+export const requestOrderApproval = async (shopId: number, orderId: string): Promise<void> => {
+  await httpClient.post<ApiResponse<unknown>>(
+    ORDER_API_ENDPOINTS.REQUEST_APPROVAL(shopId, orderId)
+  );
+};
+
 export interface UpdateOrderItemInput {
   medicineId: number;
   quantity: number;

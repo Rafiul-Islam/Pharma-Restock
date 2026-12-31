@@ -7,6 +7,8 @@ export const ORDER_API_ENDPOINTS = {
     `/shops/${shopId}/medicine-restock-carts/${orderId}`,
   UPDATE_ITEMS: (shopId: number, orderId: string) =>
     `/shops/${shopId}/medicine-restock-carts/${orderId}/medicines`,
+  REQUEST_APPROVAL: (shopId: number, orderId: string) =>
+    `/shops/${shopId}/medicine-restock-carts/${orderId}/pending`,
 };
 
 export const ORDER_ROUTES = {
@@ -29,5 +31,11 @@ export const ORDER_MESSAGES = {
   UPDATE: {
     SUCCESS: "Order updated successfully.",
     FAILURE: "Failed to update order.",
+  },
+  REQUEST_APPROVAL: {
+    CONFIRM_TITLE: "Ask for approval?",
+    CONFIRM_TEXT: "This will submit the order for approval. You won't be able to edit it afterwards.",
+    SUCCESS: "Order sent for approval.",
+    FAILURE: "Failed to send order for approval.",
   },
 };
