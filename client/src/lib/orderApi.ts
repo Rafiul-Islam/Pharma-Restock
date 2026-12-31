@@ -43,6 +43,22 @@ export const requestOrderApproval = async (shopId: number, orderId: string): Pro
   );
 };
 
+export const sendOrderBackToDraft = async (shopId: number, orderId: string): Promise<void> => {
+  await httpClient.post<ApiResponse<unknown>>(ORDER_API_ENDPOINTS.BACK_TO_DRAFT(shopId, orderId));
+};
+
+export const approveOrder = async (shopId: number, orderId: string): Promise<void> => {
+  await httpClient.post<ApiResponse<unknown>>(ORDER_API_ENDPOINTS.APPROVE(shopId, orderId));
+};
+
+export const deliverOrder = async (shopId: number, orderId: string): Promise<void> => {
+  await httpClient.post<ApiResponse<unknown>>(ORDER_API_ENDPOINTS.DELIVER(shopId, orderId));
+};
+
+export const clearOrderItems = async (shopId: number, orderId: string): Promise<void> => {
+  await httpClient.delete<ApiResponse<unknown>>(ORDER_API_ENDPOINTS.CLEAR_ITEMS(shopId, orderId));
+};
+
 export interface UpdateOrderItemInput {
   medicineId: number;
   quantity: number;

@@ -3,18 +3,22 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, CheckCircle2, Pencil, Plus, Save, Trash2, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Pencil, Plus, RotateCcw, Save, Trash2, Truck, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { isAxiosError } from "@/lib/http-client";
 import { USER_ROUTES } from "@/constants/user";
-import { ORDER_MESSAGES } from "@/constants/order";
+import { ORDER_MESSAGES, ORDER_STATUS } from "@/constants/order";
 import {
+  approveOrder,
+  clearOrderItems,
+  deliverOrder,
   fetchOrder,
   ordersQueryKey,
   orderQueryKey,
   requestOrderApproval,
+  sendOrderBackToDraft,
   updateOrderItems,
   UpdateOrderItemInput,
 } from "@/lib/orderApi";
@@ -58,20 +62,25 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
   const queryClient = useQueryClient();
 
   const [isEditing, setIsEditing] = useState(searchParams.get("edit") === "true");
-
-  useEffect(() => {
-    setIsEditing(searchParams.get("edit") === "true");
-  }, [orderId, searchParams]);
   const [quantities, setQuantities] = useState<Record<number, string>>({});
   const [removedMedicineIds, setRemovedMedicineIds] = useState<Set<number>>(new Set());
   const [newMedicines, setNewMedicines] = useState<NewMedicineRow[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isRequestingApproval, setIsRequestingApproval] = useState(false);
+  const [isSendingBackToDraft, setIsSendingBackToDraft] = useState(false);
+  const [isApproving, setIsApproving] = useState(false);
+  const [isDelivering, setIsDelivering] = useState(false);
+  const [isClearing, setIsClearing] = useState(false);
 
   const { data: order, isLoading, isError } = useQuery({
     queryKey: orderQueryKey(shopId, orderId),
     queryFn: () => fetchOrder(shopId, orderId),
   });
+
+  useEffect(() => {
+    const wantsEdit = searchParams.get("edit") === "true";
+    setIsEditing(wantsEdit && order?.status === ORDER_STATUS.DRAFT);
+  }, [orderId, searchParams, order]);
 
   const { data: medicines, isLoading: isLoadingMedicines } = useQuery({
     queryKey: MEDICINES_QUERY_KEY,
@@ -139,6 +148,150 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
     mutationFn: () => requestOrderApproval(shopId, orderId),
   });
 
+  const { mutateAsync: backToDraft } = useMutation({
+    mutationFn: () => sendOrderBackToDraft(shopId, orderId),
+  });
+
+  const { mutateAsync: approve } = useMutation({
+    mutationFn: () => approveOrder(shopId, orderId),
+  });
+
+  const { mutateAsync: deliver } = useMutation({
+    mutationFn: () => deliverOrder(shopId, orderId),
+  });
+
+  const { mutateAsync: clearItems } = useMutation({
+    mutationFn: () => clearOrderItems(shopId, orderId),
+  });
+
+  const refreshOrderQueries = () =>
+    Promise.all([
+      queryClient.invalidateQueries({
+        queryKey: orderQueryKey(shopId, orderId),
+        refetchType: "all",
+      }),
+      queryClient.invalidateQueries({
+        queryKey: ordersQueryKey(shopId),
+        refetchType: "all",
+      }),
+    ]);
+
+  const handleBackToDraft = async () => {
+    const result = await Swal.fire({
+      title: ORDER_MESSAGES.BACK_TO_DRAFT.CONFIRM_TITLE,
+      text: ORDER_MESSAGES.BACK_TO_DRAFT.CONFIRM_TEXT,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, send back to draft",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      setIsSendingBackToDraft(true);
+      await backToDraft();
+      await refreshOrderQueries();
+      toast.success(ORDER_MESSAGES.BACK_TO_DRAFT.SUCCESS);
+    } catch (error: unknown) {
+      let message = ORDER_MESSAGES.BACK_TO_DRAFT.FAILURE;
+      if (isAxiosError(error)) {
+        message = (error.response?.data?.message as string) || message;
+      }
+      toast.error(message);
+    } finally {
+      setIsSendingBackToDraft(false);
+    }
+  };
+
+  const handleApprove = async () => {
+    const result = await Swal.fire({
+      title: ORDER_MESSAGES.APPROVE.CONFIRM_TITLE,
+      text: ORDER_MESSAGES.APPROVE.CONFIRM_TEXT,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, approve",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      setIsApproving(true);
+      await approve();
+      await refreshOrderQueries();
+      toast.success(ORDER_MESSAGES.APPROVE.SUCCESS);
+    } catch (error: unknown) {
+      let message = ORDER_MESSAGES.APPROVE.FAILURE;
+      if (isAxiosError(error)) {
+        message = (error.response?.data?.message as string) || message;
+      }
+      toast.error(message);
+    } finally {
+      setIsApproving(false);
+    }
+  };
+
+  const handleDeliver = async () => {
+    const result = await Swal.fire({
+      title: ORDER_MESSAGES.DELIVER.CONFIRM_TITLE,
+      text: ORDER_MESSAGES.DELIVER.CONFIRM_TEXT,
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, deliver",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      setIsDelivering(true);
+      await deliver();
+      await refreshOrderQueries();
+      toast.success(ORDER_MESSAGES.DELIVER.SUCCESS);
+    } catch (error: unknown) {
+      let message = ORDER_MESSAGES.DELIVER.FAILURE;
+      if (isAxiosError(error)) {
+        message = (error.response?.data?.message as string) || message;
+      }
+      toast.error(message);
+    } finally {
+      setIsDelivering(false);
+    }
+  };
+
+  const handleClearItems = async () => {
+    const result = await Swal.fire({
+      title: ORDER_MESSAGES.CLEAR_ITEMS.CONFIRM_TITLE,
+      text: ORDER_MESSAGES.CLEAR_ITEMS.CONFIRM_TEXT,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, clear all",
+      cancelButtonText: "Cancel",
+      confirmButtonColor: "#dc2626",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      setIsClearing(true);
+      await clearItems();
+      await refreshOrderQueries();
+      setQuantities({});
+      setRemovedMedicineIds(new Set());
+      setNewMedicines([]);
+      toast.success(ORDER_MESSAGES.CLEAR_ITEMS.SUCCESS);
+    } catch (error: unknown) {
+      let message = ORDER_MESSAGES.CLEAR_ITEMS.FAILURE;
+      if (isAxiosError(error)) {
+        message = (error.response?.data?.message as string) || message;
+      }
+      toast.error(message);
+    } finally {
+      setIsClearing(false);
+    }
+  };
+
   const handleRequestApproval = async () => {
     const result = await Swal.fire({
       title: ORDER_MESSAGES.REQUEST_APPROVAL.CONFIRM_TITLE,
@@ -154,8 +307,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
     try {
       setIsRequestingApproval(true);
       await requestApproval();
-      await queryClient.invalidateQueries({ queryKey: orderQueryKey(shopId, orderId) });
-      await queryClient.invalidateQueries({ queryKey: ordersQueryKey(shopId) });
+      await refreshOrderQueries();
       toast.success(ORDER_MESSAGES.REQUEST_APPROVAL.SUCCESS);
     } catch (error: unknown) {
       let message = ORDER_MESSAGES.REQUEST_APPROVAL.FAILURE;
@@ -205,8 +357,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
     try {
       setIsSaving(true);
       await saveItems(medicines);
-      await queryClient.invalidateQueries({ queryKey: orderQueryKey(shopId, orderId) });
-      await queryClient.invalidateQueries({ queryKey: ordersQueryKey(shopId) });
+      await refreshOrderQueries();
       toast.success(ORDER_MESSAGES.UPDATE.SUCCESS);
       setRemovedMedicineIds(new Set());
       setNewMedicines([]);
@@ -233,7 +384,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
               Back to Shop
             </Link>
           </Button>
-          {!isLoading && !isError && order && !isEditing && (
+          {!isLoading && !isError && order && !isEditing && order.status === ORDER_STATUS.DRAFT && (
             <Button onClick={() => setIsEditing(true)}>
               <Pencil className="h-4 w-4" />
               Edit
@@ -270,11 +421,52 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
             </div>
           </dl>
 
-          {!isEditing && (
+          {!isEditing && order.status === ORDER_STATUS.DRAFT && (
             <div className="flex justify-end">
               <Button onClick={handleRequestApproval} disabled={isRequestingApproval}>
                 <CheckCircle2 className="h-4 w-4" />
                 {isRequestingApproval ? "Submitting..." : "Ask for Approval"}
+              </Button>
+            </div>
+          )}
+
+          {!isEditing && order.status === ORDER_STATUS.PENDING && (
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                onClick={handleBackToDraft}
+                disabled={isSendingBackToDraft || isApproving}
+              >
+                <RotateCcw className="h-4 w-4" />
+                {isSendingBackToDraft ? "Sending..." : "Back to Draft"}
+              </Button>
+              <Button onClick={handleApprove} disabled={isSendingBackToDraft || isApproving}>
+                <CheckCircle2 className="h-4 w-4" />
+                {isApproving ? "Approving..." : "Approve"}
+              </Button>
+            </div>
+          )}
+
+          {!isEditing && order.status === ORDER_STATUS.APPROVED && (
+            <div className="flex justify-end">
+              <Button onClick={handleDeliver} disabled={isDelivering}>
+                <Truck className="h-4 w-4" />
+                {isDelivering ? "Sending..." : "Deliver to Company"}
+              </Button>
+            </div>
+          )}
+
+          {isEditing && order.cartItems.length > 0 && (
+            <div className="flex justify-end">
+              <Button
+                type="button"
+                variant="outline"
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                onClick={handleClearItems}
+                disabled={isClearing}
+              >
+                <Trash2 className="h-4 w-4" />
+                {isClearing ? "Clearing..." : "Clear All Items"}
               </Button>
             </div>
           )}
