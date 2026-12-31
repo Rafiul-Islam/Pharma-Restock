@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update navigation items to rename Dashboard to Shops and adjust icon">
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/EmployeesClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/EmployeesClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/employee.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/employee.ts" afterDir="false" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component">
+      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/medicineCompany.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/medicineCompany.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -318,7 +322,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798724766703</updated>
     </task>
-    <option name="localTasksCounter" value="28" />
+    <task id="LOCAL-00028" summary="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component">
+      <option name="closed" value="true" />
+      <created>1798724876581</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1798724876581</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -328,7 +340,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="chore: initial frontend setup" />
     <MESSAGE value="feat: auth page added and auth implemented" />
     <MESSAGE value="fix: handle the login issue and property mapping" />
     <MESSAGE value="fix: update signup endpoint and correct property mapping in signup action" />
@@ -353,6 +364,7 @@
     <MESSAGE value="feat: add OrderEditForm component and corresponding page for editing orders" />
     <MESSAGE value="feat: add company filter and print functionality to OrderDetailsClient component" />
     <MESSAGE value="feat: update navigation items to rename Dashboard to Shops and adjust icon" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update navigation items to rename Dashboard to Shops and adjust icon" />
+    <MESSAGE value="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component" />
   </component>
 </project>

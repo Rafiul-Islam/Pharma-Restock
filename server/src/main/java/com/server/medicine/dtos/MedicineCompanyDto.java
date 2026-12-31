@@ -1,9 +1,13 @@
 package com.server.medicine.dtos;
 
-public record MedicineCompanyDto(
-  Long id,
-  String name,
-  String website,
-  String officeAddress
-) {
+import lombok.Data;
+
+@Data
+public class MedicineCompanyDto {
+    private Long id;
+    private String name;
+    private String email;
+    private String website;
+    private String phoneNumber;
+    private String officeAddress;
 }

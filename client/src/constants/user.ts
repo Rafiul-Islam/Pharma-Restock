@@ -8,6 +8,7 @@ export const USER_ROUTES = {
   ADMIN_SHOPS: "/admin/shops",
   ADMIN_MEMBERS: "/admin/members",
   ADMIN_USERS: "/admin/users",
+  ADMIN_MEDICINE_COMPANIES: "/admin/medicine-companies",
 };
 
 export const USER_API_ENDPOINTS = {

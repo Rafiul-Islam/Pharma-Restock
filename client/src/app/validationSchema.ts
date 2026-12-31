@@ -250,6 +250,40 @@ export const memberEditSchema = z.object({
   .min(1, {message: "Role is required."}),
 });
 
+export const medicineCompanySchema = z.object({
+  name: z
+  .string()
+  .trim()
+  .min(1, {message: "Company name is required"})
+  .max(255, {message: "Company name must not exceed 255 characters"}),
+
+  email: z
+  .string()
+  .trim()
+  .min(1, {message: "Email is required"})
+  .email({message: "Please provide a valid email address"}),
+
+  website: z
+  .string()
+  .trim()
+  .min(1, {message: "Website is required"})
+  .url({message: "Please provide a valid URL (e.g., https://www.example.com)"}),
+
+  phoneNumber: z
+  .string()
+  .trim()
+  .min(1, {message: "Phone number is required"})
+  .regex(/^(?:\+?88)?01[3-9]\d{8}$/, {
+    message: "Please provide a valid Bangladeshi phone number",
+  }),
+
+  officeAddress: z
+  .string()
+  .trim()
+  .min(1, {message: "Office address is required"})
+  .max(1000, {message: "Office address must not exceed 1000 characters"}),
+});
+
 export const representativeAddSchema = z.object({
   name: z
   .string()
