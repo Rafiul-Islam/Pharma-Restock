@@ -47,13 +47,13 @@ public class MedicineCompanyController {
     return ApiResponseBuilder.success(HttpStatus.CREATED, "Successfully create medicine company", medicineCompanyDto);
   }
 
-  @PutMapping("/{medicineId}")
+  @PutMapping("/{medicineCompanyId}")
   @Operation(summary = "Update medicine company", description = "Updates an existing medicine company with new information")
   public ResponseEntity<ApiResponse<MedicineCompanyDto>> addMedicine(
-    @PathVariable Long medicineId,
+    @PathVariable Long medicineCompanyId,
     @Valid @RequestBody MedicineCompanyUpdateRequest request
   ) {
-    MedicineCompany company = medicineCompanyService.updateMedicineCompany(medicineId, request);
+    MedicineCompany company = medicineCompanyService.updateMedicineCompany(medicineCompanyId, request);
     MedicineCompanyDto medicineCompanyDto = medicineCompanyMapper.toDto(company);
     return ApiResponseBuilder.success(HttpStatus.OK, "Successfully update medicine", medicineCompanyDto);
   }

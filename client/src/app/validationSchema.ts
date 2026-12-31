@@ -284,6 +284,37 @@ export const medicineCompanySchema = z.object({
   .max(1000, {message: "Office address must not exceed 1000 characters"}),
 });
 
+export const medicineSchema = z.object({
+  name: z
+  .string()
+  .trim()
+  .min(3, {message: "Medicine name must be between 3 and 100 characters"})
+  .max(100, {message: "Medicine name must be between 3 and 100 characters"}),
+
+  power: z
+  .number({invalid_type_error: "Power/strength is required"})
+  .int({message: "Power must be a whole number"})
+  .min(0, {message: "Power must be zero or a positive number"}),
+});
+
+export const medicineWithCompanySchema = z.object({
+  name: z
+  .string()
+  .trim()
+  .min(3, {message: "Medicine name must be between 3 and 100 characters"})
+  .max(100, {message: "Medicine name must be between 3 and 100 characters"}),
+
+  power: z
+  .number({invalid_type_error: "Power/strength is required"})
+  .int({message: "Power must be a whole number"})
+  .min(0, {message: "Power must be zero or a positive number"}),
+
+  companyId: z
+  .string()
+  .trim()
+  .min(1, {message: "Company is required"}),
+});
+
 export const representativeAddSchema = z.object({
   name: z
   .string()

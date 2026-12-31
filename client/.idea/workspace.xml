@@ -2,12 +2,15 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component">
-      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/admin/medicine-companies/AdminMedicineCompaniesClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/admin/medicine-companies/AdminMedicineCompaniesClient.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/medicine.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/medicine.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/medicineCompany.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/medicineCompany.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/medicineApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/medicineApi.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/medicine.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/medicine.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/medicine/controllers/MedicineCompanyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/medicine/controllers/MedicineCompanyController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -330,7 +333,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798724876581</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component">
+      <option name="closed" value="true" />
+      <created>1798734964010</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1798734964010</updated>
+    </task>
+    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

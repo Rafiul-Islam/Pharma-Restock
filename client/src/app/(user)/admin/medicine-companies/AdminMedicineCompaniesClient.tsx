@@ -14,6 +14,7 @@ import {
 } from "@/lib/medicineCompanyApi";
 import { MEDICINE_COMPANY_MESSAGES, MEDICINE_COMPANY_ROUTES } from "@/constants/medicineCompany";
 import { MedicineCompany } from "@/types/medicineCompany";
+import CompanyMedicinesSection from "@/app/(user)/admin/medicine-companies/CompanyMedicinesSection";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
 import { Button } from "@/components/ui/button";
@@ -168,7 +169,7 @@ const AdminMedicineCompaniesClient = () => {
       )}
 
       <Dialog open={!!viewCompany} onOpenChange={(open) => !open && setViewCompany(null)}>
-        <DialogContent>
+        <DialogContent className="max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{viewCompany?.name}</DialogTitle>
           </DialogHeader>
@@ -197,6 +198,8 @@ const AdminMedicineCompaniesClient = () => {
                 <p className="text-sm font-medium text-muted-foreground">Office Address</p>
                 <p className="text-sm">{viewCompany.officeAddress}</p>
               </div>
+
+              <CompanyMedicinesSection companyId={viewCompany.id} />
             </div>
           )}
         </DialogContent>
