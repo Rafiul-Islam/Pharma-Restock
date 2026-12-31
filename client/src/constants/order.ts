@@ -32,7 +32,7 @@ export const ORDER_STATUS = {
 export const ORDER_ROUTES = {
   ADD: (shopId: number) => `/shops/${shopId}/orders/add`,
   DETAILS: (shopId: number, orderId: string) => `/shops/${shopId}/orders/${orderId}`,
-  EDIT: (shopId: number, orderId: string) => `/shops/${shopId}/orders/${orderId}?edit=true`,
+  EDIT: (shopId: number, orderId: string) => `/shops/${shopId}/orders/${orderId}/edit`,
 };
 
 export const ORDER_MESSAGES = {
