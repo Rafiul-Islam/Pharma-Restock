@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowLeft, Check, ShieldCheck, UserPlus, UserX, X } from "lucide-react";
+import { ArrowLeft, Check, UserPlus, UserX, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -23,13 +22,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 interface Props {
   shopId: number;
@@ -37,7 +29,6 @@ interface Props {
 
 const EmployeesClient = ({ shopId }: Props) => {
   const queryClient = useQueryClient();
-  const [permissionsEmployee, setPermissionsEmployee] = useState<Employee | null>(null);
 
   const { data: employees, isLoading, isError } = useQuery({
     queryKey: employeesQueryKey(shopId),
@@ -111,7 +102,6 @@ const EmployeesClient = ({ shopId }: Props) => {
               <TableHead>Name</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Permissions</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -144,16 +134,6 @@ const EmployeesClient = ({ shopId }: Props) => {
                     </Badge>
                   )}
                 </TableCell>
-                <TableCell>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setPermissionsEmployee(employee)}
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    View ({employee.permissions.length})
-                  </Button>
-                </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
                     <Button
@@ -172,53 +152,6 @@ const EmployeesClient = ({ shopId }: Props) => {
           </TableBody>
         </Table>
       )}
-
-      <Dialog
-        open={!!permissionsEmployee}
-        onOpenChange={(open) => !open && setPermissionsEmployee(null)}
-      >
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <ShieldCheck className="h-6 w-6 text-primary" />
-            </div>
-            <DialogTitle className="text-center">Permissions</DialogTitle>
-            <DialogDescription className="text-center">
-              {permissionsEmployee?.name}
-            </DialogDescription>
-          </DialogHeader>
-
-          {permissionsEmployee?.roles && permissionsEmployee.roles.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-1.5 border-b pb-4">
-              {permissionsEmployee.roles.map((role) => (
-                <Badge key={role.id} variant="secondary">
-                  {role.label}
-                </Badge>
-              ))}
-            </div>
-          )}
-
-          {permissionsEmployee?.permissions.length === 0 ? (
-            <p className="py-2 text-center text-sm text-muted-foreground">
-              No permissions assigned.
-            </p>
-          ) : (
-            <ul className="max-h-72 space-y-1 overflow-y-auto pr-1">
-              {permissionsEmployee?.permissions.map((permission) => (
-                <li
-                  key={permission.id}
-                  className="flex items-center gap-2.5 rounded-md px-2 py-2 text-sm hover:bg-accent"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100">
-                    <Check className="h-3.5 w-3.5 text-green-600" />
-                  </span>
-                  {permission.label}
-                </li>
-              ))}
-            </ul>
-          )}
-        </DialogContent>
-      </Dialog>
     </PageCard>
   );
 };

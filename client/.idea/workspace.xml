@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: add OrderEditForm component and corresponding page for editing orders">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/layout/user/UserLayoutClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/UserLayoutClient.tsx" afterDir="false" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update navigation items to rename Dashboard to Shops and adjust icon">
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/EmployeesClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/EmployeesClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/employee.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/employee.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -303,7 +302,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798723947253</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="feat: add company filter and print functionality to OrderDetailsClient component">
+      <option name="closed" value="true" />
+      <created>1798724664575</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1798724664576</updated>
+    </task>
+    <task id="LOCAL-00027" summary="feat: update navigation items to rename Dashboard to Shops and adjust icon">
+      <option name="closed" value="true" />
+      <created>1798724766703</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1798724766703</updated>
+    </task>
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -336,6 +351,8 @@
     <MESSAGE value="feat: update order edit route and refactor OrderDetailsClient component" />
     <MESSAGE value="feat: add JsonIgnore annotation to permissions in UserDto" />
     <MESSAGE value="feat: add OrderEditForm component and corresponding page for editing orders" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add OrderEditForm component and corresponding page for editing orders" />
+    <MESSAGE value="feat: add company filter and print functionality to OrderDetailsClient component" />
+    <MESSAGE value="feat: update navigation items to rename Dashboard to Shops and adjust icon" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: update navigation items to rename Dashboard to Shops and adjust icon" />
   </component>
 </project>

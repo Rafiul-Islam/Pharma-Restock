@@ -16,7 +16,7 @@ export interface Employee {
   email: string;
   isVerified: boolean;
   roles: EmployeeRole[];
-  permissions: EmployeePermission[];
+  permissions?: EmployeePermission[];
 }
 
 export interface EmployeeAddRequest {
