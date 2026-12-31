@@ -5,12 +5,15 @@ export const USER_ROUTES = {
   CREATE_SHOP: "/shops/create",
   SHOP_DETAILS: (shopId: number) => `/shops/${shopId}`,
   SHOP_EMPLOYEES: (shopId: number) => `/shops/${shopId}/employees`,
+  ADMIN_SHOPS: "/admin/shops",
+  ADMIN_MEMBERS: "/admin/members",
 };
 
 export const SHOP_API_ENDPOINTS = {
   LIST: "/shops",
   CREATE: "/shops",
   DELETE: (shopId: number) => `/shops/${shopId}`,
+  VERIFY: (shopId: number) => `/shops/${shopId}/verify`,
 };
 
 export const SHOP_MESSAGES = {

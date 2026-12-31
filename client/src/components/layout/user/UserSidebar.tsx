@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
-import { USER_NAV_ITEMS } from "@/components/layout/user/userNavItems";
+import { ADMIN_NAV_ITEMS, USER_NAV_ITEMS } from "@/components/layout/user/userNavItems";
+import { isSystemAdmin } from "@/lib/roles";
 
 interface Props {
   onNavigate?: () => void;
@@ -11,6 +13,10 @@ interface Props {
 
 const UserSidebar = ({ onNavigate }: Props) => {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const navItems = isSystemAdmin(session?.user?.roles)
+    ? [...USER_NAV_ITEMS, ...ADMIN_NAV_ITEMS]
+    : USER_NAV_ITEMS;
 
   return (
     <div className="flex h-full flex-col">
@@ -21,7 +27,7 @@ const UserSidebar = ({ onNavigate }: Props) => {
       </div>
 
       <nav className="flex-1 space-y-1 px-3 py-4">
-        {USER_NAV_ITEMS.map(({ title, href, icon: Icon }) => {
+        {navItems.map(({ title, href, icon: Icon }) => {
           const isActive = pathname === href;
 
           return (

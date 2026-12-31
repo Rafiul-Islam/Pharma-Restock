@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="37fe4d68-101a-490c-8dde-60a39b7d475e" />
+    <option name="activeSessionId" value="8eb1504f-1360-4868-9de5-c8df4576c4c9" />
     <option name="openSessionIds">
       <list>
-        <option value="c107f6ce-bd00-4e9e-8812-9166dfff7d8a" />
-        <option value="37fe4d68-101a-490c-8dde-60a39b7d475e" />
+        <option value="b72d9068-32c2-4be0-b4c2-effbade87719" />
+        <option value="8eb1504f-1360-4868-9de5-c8df4576c4c9" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
-        <entry key="37fe4d68-101a-490c-8dde-60a39b7d475e" value="/sessions/b8651b11-eb9d-4174-8e67-54bacb068d4d" />
-        <entry key="c107f6ce-bd00-4e9e-8812-9166dfff7d8a" value="/sessions/061d4e7b-9ebb-4f86-b169-21e7dd0fbd36" />
+        <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="/sessions/e085ced6-56af-43ae-964e-299b9b57aa33" />
+        <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="/sessions/dbe31fc8-a3d8-4607-9e33-6c25f5398824" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
-        <entry key="37fe4d68-101a-490c-8dde-60a39b7d475e" value="ShopDetailsClient restock order form" />
-        <entry key="c107f6ce-bd00-4e9e-8812-9166dfff7d8a" value="Dashboard shops list from /shops endpoint" />
+        <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="ShopDetailsClient admin shops menu" />
+        <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="ShopDetailsClient side menu changes" />
       </map>
     </option>
   </component>

@@ -202,7 +202,48 @@ export const employeeAddSchema = z.object({
   .min(1, {message: "Role is required"}),
 });
 
+export const memberAddSchema = z.object({
+  name: z
+  .string()
+  .trim()
+  .min(1, {message: "Name is required"})
+  .min(3, {message: "Name must be 3 to 255 characters long"})
+  .max(255, {message: "Name must be 3 to 255 characters long"}),
+
+  email: z
+  .string()
+  .trim()
+  .min(1, {message: "Email is required"})
+  .email({message: "Email must be valid"})
+  .refine((value) => value === value.toLowerCase(), {
+    message: "Email must be in lowercase",
+  }),
+
+  password: z
+  .string()
+  .trim()
+  .min(1, {message: "Password cannot be empty"})
+  .min(6, {message: "Password must be between 6 and 30 characters"})
+  .max(30, {message: "Password must be between 6 and 30 characters"})
+  .regex(/[A-Z]/, {message: "Password must contain at least one uppercase letter"})
+  .regex(/[a-z]/, {message: "Password must contain at least one lowercase letter"})
+  .regex(/\d/, {message: "Password must contain at least one digit"})
+  .regex(/[^A-Za-z0-9]/, {message: "Password must contain at least one special character"}),
+
+  role: z
+  .string()
+  .trim()
+  .min(1, {message: "Role is required"}),
+});
+
 export const employeeEditSchema = z.object({
+  role: z
+  .string()
+  .trim()
+  .min(1, {message: "Role is required."}),
+});
+
+export const memberEditSchema = z.object({
   role: z
   .string()
   .trim()

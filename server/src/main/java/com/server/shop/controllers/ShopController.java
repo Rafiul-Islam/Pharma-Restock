@@ -12,6 +12,7 @@ import com.server.shop.dtos.RepresentativeAddRequest;
 import com.server.shop.dtos.ShopEmployeeAddRequest;
 import com.server.shop.dtos.ShopCreateRequest;
 import com.server.shop.dtos.ShopDto;
+import com.server.shop.dtos.ShopVerifyRequest;
 import com.server.shop.entities.Shop;
 import com.server.shop.mappers.ShopMapper;
 import com.server.shop.services.ShopService;
@@ -50,6 +51,29 @@ public class ShopController {
     Set<Shop> shops = shopService.getOwnShops();
     Set<ShopDto> shopDtos = shopMapper.toDtoList(shops);
     return ApiResponseBuilder.success(HttpStatus.OK, "Your all shops", shopDtos);
+  }
+
+  @GetMapping("/admin")
+  @Operation(summary = "Get all shops (admin)", description = "Retrieves all shops filtered by verification status and an optional search term, for platform administrators")
+  public ResponseEntity<ApiResponse<List<ShopDto>>> getAllShopsForAdmin(
+    @RequestParam("status") String status,
+    @RequestParam(value = "search", required = false) String search
+  ) {
+    boolean verified = "VERIFIED".equalsIgnoreCase(status);
+    List<Shop> shops = shopService.getShopsByVerificationStatus(verified, search);
+    List<ShopDto> shopDtos = shopMapper.toDtoList(shops);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Shops filtered by status " + status, shopDtos);
+  }
+
+  @PatchMapping("/{shopId}/verify")
+  @Operation(summary = "Verify or unverify shop", description = "Sets the verification status of a specific shop")
+  public ResponseEntity<ApiResponse<ShopDto>> setShopVerificationStatus(
+    @PathVariable Long shopId,
+    @Valid @RequestBody ShopVerifyRequest request
+  ) {
+    Shop shop = shopService.setShopVerified(shopId, request.getVerified());
+    ShopDto shopDto = shopMapper.toDto(shop);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Shop verification status updated", shopDto);
   }
 
   @PostMapping

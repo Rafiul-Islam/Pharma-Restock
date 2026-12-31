@@ -143,6 +143,7 @@ public class UserService {
     validateAdminLevelAccess(existingUser, currentUser);
 
     Set<Role> newRoles = validateRoles(request);
+    validateSuperAdminRoleAssignment(newRoles, currentUser);
 
     Set<Role> addedRoles = new HashSet<>(newRoles);
     addedRoles.removeAll(existingUser.getRoles());
@@ -223,6 +224,10 @@ public class UserService {
   }
 
   public void delete(Long userId) {
+    User currentUser = authService.getCurrentUser();
+    User existingUser = userRepository.findById(userId).orElseThrow(() -> new UserNotFoundException("User not found"));
+    validateAdminLevelAccess(existingUser, currentUser);
+
     userRepository.deleteById(userId);
   }
 
@@ -260,12 +265,15 @@ public class UserService {
 
   private void validateAdminLevelAccess(User existingUser, User currentUser) {
     var superAdminRole = getRoleByName(com.server.user.enums.Role.SUPER_ADMIN);
-    var adminRole = getRoleByName(com.server.user.enums.Role.ADMIN);
     if (existingUser.hasRole(superAdminRole) && !currentUser.hasRole(superAdminRole)) {
       throw new AuthenticationException("Only a super admin can update another super admin's roles");
     }
-    if (existingUser.hasRole(adminRole) && !currentUser.hasRole(superAdminRole)) {
-      throw new AuthenticationException("Only a super admin can update admin's roles");
+  }
+
+  private void validateSuperAdminRoleAssignment(Set<Role> newRoles, User currentUser) {
+    var superAdminRole = getRoleByName(com.server.user.enums.Role.SUPER_ADMIN);
+    if (newRoles.contains(superAdminRole) && !currentUser.hasRole(superAdminRole)) {
+      throw new AuthenticationException("Only a super admin can assign the super admin role");
     }
   }
 }

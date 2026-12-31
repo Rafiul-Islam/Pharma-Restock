@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: enhance cart delivery process with order status update and email notification">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling">
+      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/orders/[orderId]/OrderDetailsClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/representatives/add/AddRepresentativeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/representatives/add/AddRepresentativeForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/user/UserSidebar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/UserSidebar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/shopApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/shopApi.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/shop.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/shop.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/services/SystemAdminService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/services/SystemAdminService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/shop/controllers/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/shop/controllers/ShopController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/user/services/UserService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +110,7 @@
       <workItem from="1798528239338" duration="7068000" />
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
-      <workItem from="1798682958133" duration="10162000" />
+      <workItem from="1798682958133" duration="12593000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -223,7 +232,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798693350943</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling">
+      <option name="closed" value="true" />
+      <created>1798694480158</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1798694480159</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -246,6 +263,7 @@
     <MESSAGE value="feat: add order approval, delivery, and item management functionalities" />
     <MESSAGE value="feat: add medicine companies API integration and representative management components" />
     <MESSAGE value="feat: enhance cart delivery process with order status update and email notification" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: enhance cart delivery process with order status update and email notification" />
+    <MESSAGE value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
   </component>
 </project>

@@ -1,6 +1,7 @@
 package com.server.admin.services;
 
 import com.server.admin.dtos.SystemEmployeeRegistrationRequest;
+import com.server.auth.exceptions.AuthorizationException;
 import com.server.auth.services.AuthService;
 import com.server.auth.services.SignupEmailService;
 import com.server.user.services.UserService;
@@ -40,6 +41,12 @@ public class SystemAdminService {
     catch (Exception e) {
       throw new IllegalArgumentException("Invalid Role");
     }
+
+    User currentUser = authService.getCurrentUser();
+    if (role == Role.SUPER_ADMIN && !currentUser.hasRole(userService.getRoleByName(Role.SUPER_ADMIN))) {
+      throw new AuthorizationException("Only a super admin can create another super admin");
+    }
+
     var roleEntity = userService.getRoleByName(role);
     var rolePermissions = roleEntity.getPermissions();
     user.addRole(roleEntity);
