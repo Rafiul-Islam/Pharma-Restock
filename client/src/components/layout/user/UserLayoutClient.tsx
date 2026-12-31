@@ -10,7 +10,7 @@ const UserLayoutClient = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="flex min-h-screen bg-muted/30">
-      <aside className="hidden w-64 shrink-0 border-r bg-background md:block">
+      <aside className="hidden w-64 shrink-0 border-r bg-background md:block print:hidden">
         <UserSidebar />
       </aside>
 
@@ -22,7 +22,9 @@ const UserLayoutClient = ({ children }: PropsWithChildren) => {
       </Sheet>
 
       <div className="flex min-h-screen flex-1 flex-col">
-        <UserTopNavbar onMenuClick={() => setSidebarOpen(true)} />
+        <div className="print:hidden">
+          <UserTopNavbar onMenuClick={() => setSidebarOpen(true)} />
+        </div>
 
         <main className="flex-1 p-4 md:p-6">
           <div className="container mx-auto max-w-screen-xl">{children}</div>

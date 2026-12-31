@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { ArrowLeft, CheckCircle2, Pencil, RotateCcw, Truck, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowLeft, CheckCircle2, Pencil, Printer, RotateCcw, Truck, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -24,6 +24,13 @@ import SectionErrorMessage from "@/components/SectionErrorMessage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Table,
   TableBody,
   TableCell,
@@ -31,6 +38,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+
+const ALL_COMPANIES = "all";
 
 interface Props {
   shopId: number;
@@ -45,11 +54,27 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
   const [isSendingBackToDraft, setIsSendingBackToDraft] = useState(false);
   const [isApproving, setIsApproving] = useState(false);
   const [isDelivering, setIsDelivering] = useState(false);
+  const [companyFilter, setCompanyFilter] = useState(ALL_COMPANIES);
 
   const { data: order, isLoading, isError } = useQuery({
     queryKey: orderQueryKey(shopId, orderId),
     queryFn: () => fetchOrder(shopId, orderId),
   });
+
+  const companies = useMemo(() => {
+    if (!order) return [];
+    return Array.from(new Set(order.cartItems.map((item) => item.medicine.company))).sort();
+  }, [order]);
+
+  const filteredCartItems = useMemo(() => {
+    if (!order) return [];
+    if (companyFilter === ALL_COMPANIES) return order.cartItems;
+    return order.cartItems.filter((item) => item.medicine.company === companyFilter);
+  }, [order, companyFilter]);
+
+  const handlePrint = () => {
+    window.print();
+  };
 
   const { mutateAsync: requestApproval } = useMutation({
     mutationFn: () => requestOrderApproval(shopId, orderId),
@@ -196,13 +221,19 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
     <PageCard
       title="Order Details"
       action={
-        <div className="flex gap-2">
+        <div className="flex gap-2 print:hidden">
           <Button variant="outline" asChild>
             <Link href={USER_ROUTES.SHOP_DETAILS(shopId)}>
               <ArrowLeft className="h-4 w-4" />
               Back to Shop
             </Link>
           </Button>
+          {!isLoading && !isError && order && (
+            <Button variant="outline" onClick={handlePrint}>
+              <Printer className="h-4 w-4" />
+              Print
+            </Button>
+          )}
           {!isLoading && !isError && order && order.status === ORDER_STATUS.DRAFT && (
             <Button asChild>
               <Link href={ORDER_ROUTES.EDIT(shopId, orderId)}>
@@ -228,7 +259,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-semibold">{order.title}</h2>
-            <Badge>{order.status}</Badge>
+            <Badge className="print:hidden">{order.status}</Badge>
           </div>
 
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -236,14 +267,31 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
               <dt className="text-sm text-muted-foreground">Shop</dt>
               <dd className="font-medium">{order.shop.name}</dd>
             </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">Total</dt>
-              <dd className="font-medium">{order.total}</dd>
+            <div className="hidden print:block">
+              <dt className="text-sm text-muted-foreground">Address</dt>
+              <dd className="font-medium">{order.shop.address}</dd>
+            </div>
+            <div className="hidden print:block">
+              <dt className="text-sm text-muted-foreground">Area</dt>
+              <dd className="font-medium">{order.shop.area}</dd>
+            </div>
+            <div className="hidden print:block">
+              <dt className="text-sm text-muted-foreground">City</dt>
+              <dd className="font-medium">{order.shop.city}</dd>
+            </div>
+            <div className="hidden print:block">
+              <dt className="text-sm text-muted-foreground">District</dt>
+              <dd className="font-medium">{order.shop.district}</dd>
             </div>
           </dl>
 
+          <div>
+            <dt className="text-sm text-muted-foreground">Total</dt>
+            <dd className="font-medium">{order.total}</dd>
+          </div>
+
           {order.status === ORDER_STATUS.DRAFT && (
-            <div className="flex justify-end">
+            <div className="flex justify-end print:hidden">
               <Button onClick={handleRequestApproval} disabled={isRequestingApproval}>
                 <CheckCircle2 className="h-4 w-4" />
                 {isRequestingApproval ? "Submitting..." : "Ask for Approval"}
@@ -252,7 +300,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
           )}
 
           {order.status === ORDER_STATUS.PENDING && (
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 print:hidden">
               <Button
                 variant="outline"
                 onClick={handleBackToDraft}
@@ -269,7 +317,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
           )}
 
           {order.status === ORDER_STATUS.APPROVED && (
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 print:hidden">
               <Button
                 variant="outline"
                 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
@@ -286,24 +334,47 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
             </div>
           )}
 
+          {companies.length > 0 && (
+            <div className="flex items-center gap-3 print:hidden">
+              <span className="text-sm font-medium text-muted-foreground">
+                Filter by Company
+              </span>
+              <Select value={companyFilter} onValueChange={setCompanyFilter}>
+                <SelectTrigger className="w-64">
+                  <SelectValue placeholder="All Companies" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_COMPANIES}>All Companies</SelectItem>
+                  {companies.map((company) => (
+                    <SelectItem key={company} value={company}>
+                      {company}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead>SL</TableHead>
                 <TableHead>Medicine</TableHead>
                 <TableHead>Company</TableHead>
                 <TableHead>Power</TableHead>
                 <TableHead>Quantity</TableHead>
-                <TableHead>Last Updated By</TableHead>
+                <TableHead className="print:hidden">Last Updated By</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {order.cartItems.map((item) => (
+              {filteredCartItems.map((item, index) => (
                 <TableRow key={item.medicine.id}>
+                  <TableCell>{index + 1}</TableCell>
                   <TableCell>{item.medicine.name}</TableCell>
                   <TableCell>{item.medicine.company}</TableCell>
                   <TableCell>{item.medicine.power}</TableCell>
                   <TableCell>{item.quantity}</TableCell>
-                  <TableCell>{item.lastUpdatedBy}</TableCell>
+                  <TableCell className="print:hidden">{item.lastUpdatedBy}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

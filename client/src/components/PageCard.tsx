@@ -18,7 +18,7 @@ const PageCard = ({ title, description, action, children }: Props) => {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <div>
+        <div className="print:hidden">
           <CardTitle>{title}</CardTitle>
           {description && <CardDescription>{description}</CardDescription>}
         </div>
