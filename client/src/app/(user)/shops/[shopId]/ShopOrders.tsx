@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Eye, Pencil, ShoppingCart, Trash2 } from "lucide-react";
+import { Eye, Pencil, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -64,9 +64,17 @@ const ShopOrders = ({ shopId }: Props) => {
 
   return (
     <div className="border-t pt-6">
-      <div className="mb-4 flex items-center gap-2">
-        <ShoppingCart className="h-5 w-5 text-primary" />
-        <h3 className="text-lg font-semibold">Orders</h3>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <ShoppingCart className="h-5 w-5 text-primary" />
+          <h3 className="text-lg font-semibold">Orders</h3>
+        </div>
+        <Button asChild>
+          <Link href={ORDER_ROUTES.ADD(shopId)}>
+            <Plus className="h-4 w-4" />
+            Add Order
+          </Link>
+        </Button>
       </div>
 
       {isLoading && <p>Loading orders...</p>}

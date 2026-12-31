@@ -1,5 +1,6 @@
 export const ORDER_API_ENDPOINTS = {
   LIST: (shopId: number) => `/shops/${shopId}/medicine-restock-carts`,
+  ADD: (shopId: number) => `/shops/${shopId}/medicine-restock-carts`,
   DETAILS: (shopId: number, orderId: string) =>
     `/shops/${shopId}/medicine-restock-carts/${orderId}`,
   DELETE: (shopId: number, orderId: string) =>
@@ -9,11 +10,16 @@ export const ORDER_API_ENDPOINTS = {
 };
 
 export const ORDER_ROUTES = {
+  ADD: (shopId: number) => `/shops/${shopId}/orders/add`,
   DETAILS: (shopId: number, orderId: string) => `/shops/${shopId}/orders/${orderId}`,
   EDIT: (shopId: number, orderId: string) => `/shops/${shopId}/orders/${orderId}?edit=true`,
 };
 
 export const ORDER_MESSAGES = {
+  ADD: {
+    SUCCESS: "Order created successfully.",
+    FAILURE: "Failed to create order.",
+  },
   DELETE: {
     CONFIRM_TITLE: "Delete order?",
     CONFIRM_TEXT: "This action cannot be undone.",

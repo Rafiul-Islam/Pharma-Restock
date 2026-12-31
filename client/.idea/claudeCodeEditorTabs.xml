@@ -5,15 +5,18 @@
     <option name="openSessionIds">
       <list>
         <option value="c107f6ce-bd00-4e9e-8812-9166dfff7d8a" />
+        <option value="37fe4d68-101a-490c-8dde-60a39b7d475e" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
+        <entry key="37fe4d68-101a-490c-8dde-60a39b7d475e" value="/sessions/b8651b11-eb9d-4174-8e67-54bacb068d4d" />
         <entry key="c107f6ce-bd00-4e9e-8812-9166dfff7d8a" value="/sessions/061d4e7b-9ebb-4f86-b169-21e7dd0fbd36" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
+        <entry key="37fe4d68-101a-490c-8dde-60a39b7d475e" value="ShopDetailsClient restock order form" />
         <entry key="c107f6ce-bd00-4e9e-8812-9166dfff7d8a" value="Dashboard shops list from /shops endpoint" />
       </map>
     </option>

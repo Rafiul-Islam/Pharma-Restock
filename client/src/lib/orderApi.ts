@@ -18,6 +18,14 @@ export const fetchOrders = async (shopId: number): Promise<Order[]> => {
   return data.payload;
 };
 
+export const addOrder = async (shopId: number, title: string): Promise<Order> => {
+  const { data } = await httpClient.post<ApiResponse<Order>>(
+    ORDER_API_ENDPOINTS.ADD(shopId),
+    { title }
+  );
+  return data.payload;
+};
+
 export const fetchOrder = async (shopId: number, orderId: string): Promise<Order> => {
   const { data } = await httpClient.get<ApiResponse<Order>>(
     ORDER_API_ENDPOINTS.DETAILS(shopId, orderId)
