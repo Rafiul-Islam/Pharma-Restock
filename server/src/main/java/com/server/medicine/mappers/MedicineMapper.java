@@ -16,6 +16,7 @@ public interface MedicineMapper {
   Medicine convertTo(MedicineUpdateRequest medicineAddRequest, @MappingTarget Medicine medicine);
 
   @Mapping(source = "company.name", target = "company")
+  @Mapping(source = "company.id", target = "companyId")
   MedicineDto toDto(Medicine medicine);
 
   List<MedicineDto> toDtoList(List<Medicine> medicine);

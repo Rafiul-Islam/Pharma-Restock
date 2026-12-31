@@ -7,5 +7,6 @@ public class MedicineDto {
   private Long id;
   private String name;
   private Integer power;
+  private Long companyId;
   private String company;
 }

@@ -68,6 +68,13 @@ public class MedicineService {
       });
 
     Medicine updatedMedicineEntity = medicineMapper.convertTo(request, existingMedicine);
+
+    if (!request.getCompanyId().equals(updatedMedicineEntity.getCompany().getId())) {
+      MedicineCompany newCompany = medicineCompanyService.getById(request.getCompanyId())
+        .orElseThrow(() -> new IllegalArgumentException("Invalid Medicine Company"));
+      newCompany.addMedicine(updatedMedicineEntity);
+    }
+
     Medicine updatedMedicine = medicineRepository.save(updatedMedicineEntity);
 
     log.info("Successfully updated medicine with ID: {}", medicineId);
