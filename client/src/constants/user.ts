@@ -3,6 +3,7 @@ export const USER_ROUTES = {
   PROFILE: "/profile",
   CHANGE_PASSWORD: "/change-password",
   CREATE_SHOP: "/shops/create",
+  SHOP_DETAILS: (shopId: number) => `/shops/${shopId}`,
 };
 
 export const SHOP_API_ENDPOINTS = {

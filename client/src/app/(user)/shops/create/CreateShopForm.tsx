@@ -8,11 +8,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { allDistricts, upazilasOf } from "@bangladeshi/bangladesh-address";
-import httpClient, { isAxiosError } from "@/lib/http-client";
-import { ApiResponse } from "@/types/api";
-import { Shop, ShopCreateRequest } from "@/types/shop";
+import { isAxiosError } from "@/lib/http-client";
 import { shopCreateSchema } from "@/app/validationSchema";
-import { SHOP_API_ENDPOINTS, SHOP_MESSAGES, USER_ROUTES } from "@/constants/user";
+import { SHOP_MESSAGES, USER_ROUTES } from "@/constants/user";
+import { SHOPS_QUERY_KEY, createShop } from "@/lib/shopApi";
 import { Button } from "@/components/ui/button";
 import InputField from "@/components/InputField";
 import TextareaField from "@/components/TextAreaField";
@@ -24,14 +23,6 @@ const DISTRICT_OPTIONS = allDistricts().map((district) => ({
   value: district,
   label: district,
 }));
-
-const createShop = async (data: ShopCreateRequest): Promise<Shop> => {
-  const { data: response } = await httpClient.post<ApiResponse<Shop>>(
-    SHOP_API_ENDPOINTS.CREATE,
-    data
-  );
-  return response.payload;
-};
 
 const CreateShopForm = () => {
   const router = useRouter();
@@ -74,7 +65,7 @@ const CreateShopForm = () => {
     try {
       setProcessing(true);
       await mutateAsync(data);
-      await queryClient.invalidateQueries({ queryKey: ["shops"] });
+      await queryClient.invalidateQueries({ queryKey: SHOPS_QUERY_KEY });
       toast.success(SHOP_MESSAGES.CREATE.SUCCESS);
       router.push(USER_ROUTES.DASHBOARD);
     } catch (error: unknown) {

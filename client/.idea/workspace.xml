@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: refactor layout components to use PageCard for consistency">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: implement CreateShopForm and associated validation for shop creation">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/api/auth/[...nextauth]/authOptions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/auth/[...nextauth]/authOptions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/PageCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PageCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/create/CreateShopForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/create/CreateShopForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/auth.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/shop.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/shop.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +15,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Rafiul-Islam"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Rafiul-Islam/Pharma-Restock.git",
+    "accountId": "484089b0-6edd-46a7-9f0b-7a6269faafc1"
+  }
+}]]></component>
   <component name="PackageJsonUpdateNotifier">
     <dismissed value="$PROJECT_DIR$/package.json" />
   </component>
@@ -96,7 +101,8 @@
       <updated>1798528237888</updated>
       <workItem from="1798528239338" duration="7068000" />
       <workItem from="1798560148101" duration="4897000" />
-      <workItem from="1798644786096" duration="2974000" />
+      <workItem from="1798644786096" duration="3646000" />
+      <workItem from="1798682958133" duration="1287000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -138,7 +144,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798646051186</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="feat: implement CreateShopForm and associated validation for shop creation">
+      <option name="closed" value="true" />
+      <created>1798649698871</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1798649698871</updated>
+    </task>
+    <task id="LOCAL-00007" summary="feat: implement CreateShopForm and associated validation for shop creation">
+      <option name="closed" value="true" />
+      <created>1798649712074</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1798649712074</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -153,6 +175,7 @@
     <MESSAGE value="fix: handle the login issue and property mapping" />
     <MESSAGE value="fix: update signup endpoint and correct property mapping in signup action" />
     <MESSAGE value="feat: refactor layout components to use PageCard for consistency" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: refactor layout components to use PageCard for consistency" />
+    <MESSAGE value="feat: implement CreateShopForm and associated validation for shop creation" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement CreateShopForm and associated validation for shop creation" />
   </component>
 </project>

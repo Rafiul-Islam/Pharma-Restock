@@ -1,35 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Plus, Store, Trash2 } from "lucide-react";
+import { Eye, MapPin, Plus, Store, Trash2 } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
-import httpClient, { isAxiosError } from "@/lib/http-client";
-import { ApiResponse } from "@/types/api";
+import { isAxiosError } from "@/lib/http-client";
 import { Shop } from "@/types/shop";
-import { SHOP_API_ENDPOINTS, SHOP_MESSAGES, USER_ROUTES } from "@/constants/user";
+import { SHOP_MESSAGES, USER_ROUTES } from "@/constants/user";
+import { SHOPS_QUERY_KEY, deleteShop, fetchShops } from "@/lib/shopApi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
 
-const fetchShops = async (): Promise<Shop[]> => {
-  const { data } = await httpClient.get<ApiResponse<Shop[]>>(
-    SHOP_API_ENDPOINTS.LIST
-  );
-  return data.payload;
-};
-
-const deleteShop = async (shopId: number): Promise<void> => {
-  await httpClient.delete<ApiResponse<null>>(SHOP_API_ENDPOINTS.DELETE(shopId));
-};
-
 export default function DashboardClient() {
   const queryClient = useQueryClient();
 
   const { data: shops, isLoading, isError } = useQuery({
-    queryKey: ["shops"],
+    queryKey: SHOPS_QUERY_KEY,
     queryFn: fetchShops,
   });
 
@@ -52,7 +41,7 @@ export default function DashboardClient() {
 
     try {
       await removeShop(shop.id);
-      await queryClient.invalidateQueries({ queryKey: ["shops"] });
+      await queryClient.invalidateQueries({ queryKey: SHOPS_QUERY_KEY });
       toast.success(SHOP_MESSAGES.DELETE.SUCCESS);
     } catch (error: unknown) {
       let message = SHOP_MESSAGES.DELETE.FAILURE;
@@ -108,6 +97,14 @@ export default function DashboardClient() {
                 <div className="flex items-start gap-1.5 pt-1">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{shop.address}</span>
+                </div>
+                <div className="pt-3">
+                  <Button variant="outline" size="sm" className="w-full" asChild>
+                    <Link href={USER_ROUTES.SHOP_DETAILS(shop.id)}>
+                      <Eye className="h-4 w-4" />
+                      View
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
