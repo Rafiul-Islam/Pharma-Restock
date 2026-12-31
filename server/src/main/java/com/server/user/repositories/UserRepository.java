@@ -1,6 +1,7 @@
 package com.server.user.repositories;
 
 
+import com.server.user.entities.Role;
 import com.server.user.entities.User;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,12 +13,16 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
   @EntityGraph(attributePaths = {"roles", "permissions"})
   @Query("select u from User u")
   List<User> findAllWithRolesAndPermissions();
+
+  @EntityGraph(attributePaths = {"roles", "permissions"})
+  List<User> findByRoles(Set<Role> roles);
 
   @EntityGraph(attributePaths = {"roles", "permissions"})
   Optional<User> findByEmail(String email);

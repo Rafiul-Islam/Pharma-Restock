@@ -38,6 +38,14 @@ public class UserController {
     return ApiResponseBuilder.success(HttpStatus.OK, "Users retrieved successfully.", userDtos);
   }
 
+  @GetMapping("/only")
+  @Operation(summary = "Get only users", description = "Retrieve list of only users with optional sorting.")
+  private ResponseEntity<ApiResponse<List<UserDto>>> getOnlyUsers() {
+    List<User> users = userService.findOnlyUsers();
+    List<UserDto> userDtos = userMapper.toDtoList(users);
+    return ApiResponseBuilder.success(HttpStatus.OK, "Users retrieved successfully.", userDtos);
+  }
+
   @GetMapping("/{userId}")
   @Operation(summary = "Get user by ID", description = "Fetch a single user by their unique ID.")
   private ResponseEntity<ApiResponse<UserDto>> getUserById(
