@@ -450,8 +450,20 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
           )}
 
           {!isEditing && order.status === ORDER_STATUS.APPROVED && (
-            <div className="flex justify-end">
-              <Button onClick={handleDeliver} disabled={isDelivering}>
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                onClick={handleBackToDraft}
+                disabled={isSendingBackToDraft || isDelivering}
+              >
+                <X className="h-4 w-4" />
+                {isSendingBackToDraft ? "Sending..." : "Back to Draft"}
+              </Button>
+              <Button
+                onClick={handleDeliver}
+                disabled={isDelivering || isSendingBackToDraft}
+              >
                 <Truck className="h-4 w-4" />
                 {isDelivering ? "Sending..." : "Deliver to Company"}
               </Button>

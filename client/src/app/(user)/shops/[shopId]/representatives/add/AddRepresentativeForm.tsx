@@ -1,16 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 import {
   MEDICINE_COMPANIES_QUERY_KEY,
   MEDICINE_COMPANIES_STALE_TIME,
   fetchMedicineCompanies,
 } from "@/lib/medicineApi";
 import { fetchRepresentatives, representativesQueryKey } from "@/lib/representativeApi";
+import { USER_ROUTES } from "@/constants/user";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import RepresentativeCard from "@/app/(user)/shops/[shopId]/representatives/add/RepresentativeCard";
 
@@ -60,6 +63,14 @@ const AddRepresentativeForm = ({ shopId }: Props) => {
     <PageCard
       title="Company Representatives"
       description="Set or update the representative for each medicine company"
+      action={
+        <Button variant="outline" asChild>
+          <Link href={USER_ROUTES.SHOP_DETAILS(shopId)}>
+            <ArrowLeft className="h-4 w-4" />
+            Back to Shop
+          </Link>
+        </Button>
+      }
     >
       {isLoading && <p>Loading companies...</p>}
 
