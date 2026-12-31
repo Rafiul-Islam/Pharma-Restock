@@ -11,9 +11,9 @@ export const USER_ROUTES = {
 
 export const SHOP_API_ENDPOINTS = {
   LIST: "/shops",
+  SYSTEM_LIST: "/shops/system",
   CREATE: "/shops",
   DELETE: (shopId: number) => `/shops/${shopId}`,
-  VERIFY: (shopId: number) => `/shops/${shopId}/verify`,
 };
 
 export const SHOP_MESSAGES = {

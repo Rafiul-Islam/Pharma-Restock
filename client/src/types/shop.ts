@@ -5,10 +5,7 @@ export interface Shop {
   city: string;
   district: string;
   address: string;
-  verified: boolean;
 }
-
-export type ShopVerificationFilter = "VERIFIED" | "UNVERIFIED";
 
 export interface ShopCreateRequest {
   name: string;

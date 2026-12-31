@@ -13,6 +13,13 @@ export const fetchShops = async (): Promise<Shop[]> => {
   return data.payload;
 };
 
+export const fetchAllShops = async (): Promise<Shop[]> => {
+  const { data } = await httpClient.get<ApiResponse<Shop[]>>(
+    SHOP_API_ENDPOINTS.SYSTEM_LIST
+  );
+  return data.payload;
+};
+
 export const createShop = async (data: ShopCreateRequest): Promise<Shop> => {
   const { data: response } = await httpClient.post<ApiResponse<Shop>>(
     SHOP_API_ENDPOINTS.CREATE,
@@ -23,12 +30,4 @@ export const createShop = async (data: ShopCreateRequest): Promise<Shop> => {
 
 export const deleteShop = async (shopId: number): Promise<void> => {
   await httpClient.delete<ApiResponse<null>>(SHOP_API_ENDPOINTS.DELETE(shopId));
-};
-
-export const verifyShop = async (shopId: number, verified: boolean): Promise<Shop> => {
-  const { data } = await httpClient.patch<ApiResponse<Shop>>(
-    SHOP_API_ENDPOINTS.VERIFY(shopId),
-    { verified }
-  );
-  return data.payload;
 };
