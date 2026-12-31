@@ -278,6 +278,7 @@ public class MedicineRestockCartService {
     return existingCart;
   }
 
+  @Transactional
   public CartDeliveryResponse deliverCartOrderToRepresentative(Long shopId, UUID medicineRestockCartId) {
     User currentUser = authService.getCurrentUser();
     shopService.validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
@@ -337,6 +338,8 @@ public class MedicineRestockCartService {
 
     try {
       restockOrderEmailService.sendEmail(shopDto, cartCompanyItemsMap);
+      cart.setStatus(medicineRestockOrderStatusService.getByName(MedicineRestockOrderStatus.DELIVERED.name()));
+      medicineRestockCartRepository.save(cart);
     } catch (IOException e) {
       log.error("Failed to send restock order email for Cart ID: {}", medicineRestockCartId, e);
       throw new RuntimeException("Failed to send order delivery emails", e);
