@@ -4,6 +4,7 @@ export const USER_ROUTES = {
   CHANGE_PASSWORD: "/change-password",
   CREATE_SHOP: "/shops/create",
   SHOP_DETAILS: (shopId: number) => `/shops/${shopId}`,
+  SHOP_EMPLOYEES: (shopId: number) => `/shops/${shopId}/employees`,
 };
 
 export const SHOP_API_ENDPOINTS = {
