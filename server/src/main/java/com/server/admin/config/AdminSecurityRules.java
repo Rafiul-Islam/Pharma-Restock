@@ -20,6 +20,11 @@ public class AdminSecurityRules implements SecurityRules {
           AuthorityAuthorizationManager.hasRole(Role.SUPER_ADMIN.name())
         )
       )
-      .requestMatchers("/system/member/**").authenticated();
+      .requestMatchers("/system/member/**").authenticated()
+      .requestMatchers(HttpMethod.GET, "/system/dashboard").access(
+        AuthorizationManagers.allOf(
+          AuthorityAuthorizationManager.hasAnyRole(Role.SUPER_ADMIN.name(), Role.ADMIN.name())
+        )
+      );
   }
 }

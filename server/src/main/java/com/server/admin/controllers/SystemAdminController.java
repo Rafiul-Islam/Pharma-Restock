@@ -1,5 +1,6 @@
 package com.server.admin.controllers;
 
+import com.server.admin.dtos.AdminDashboardDto;
 import com.server.admin.dtos.SystemEmployeeRegistrationRequest;
 import com.server.admin.services.SystemAdminService;
 import com.server.common.dtos.ApiResponse;
@@ -12,6 +13,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,5 +34,12 @@ public class SystemAdminController {
   ) {
     systemAdminService.addSystemMember(request);
     return ApiResponseBuilder.success(HttpStatus.CREATED, ApiMessage.AUTH_SIGNUP_EMAIL_SEND_SUCCESS.getMessage(), null);
+  }
+
+  @GetMapping("/dashboard")
+  @Operation(summary = "Get admin dashboard", description = "Retrieves aggregated statistics for the admin dashboard")
+  public ResponseEntity<ApiResponse<AdminDashboardDto>> getDashboard() {
+    AdminDashboardDto dashboard = systemAdminService.getDashboard();
+    return ApiResponseBuilder.success(HttpStatus.OK, "Dashboard data retrieved successfully.", dashboard);
   }
 }

@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update active session handling and remove unused components">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: rename currentPassword to oldPassword in doChangePassword function">
+      <change afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/dtos/AdminDashboardDto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/profile/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/AdminDashboardClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/AdminDashboardClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/config/AdminSecurityRules.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/config/AdminSecurityRules.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/controllers/SystemAdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/controllers/SystemAdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/services/SystemAdminService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/admin/services/SystemAdminService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,7 +121,7 @@
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
       <workItem from="1798682958133" duration="12593000" />
-      <workItem from="1798793830516" duration="1581000" />
+      <workItem from="1798793830516" duration="3125000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -375,7 +379,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798795162042</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="feat: add ProfileClient component for user profile display and update ProfilePage">
+      <option name="closed" value="true" />
+      <created>1798795445752</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1798795445752</updated>
+    </task>
+    <task id="LOCAL-00034" summary="feat: rename currentPassword to oldPassword in doChangePassword function">
+      <option name="closed" value="true" />
+      <created>1798795698858</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1798795698858</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -385,8 +405,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: refactor layout components to use PageCard for consistency" />
-    <MESSAGE value="feat: implement CreateShopForm and associated validation for shop creation" />
     <MESSAGE value="feat: add ShopDetailsClient and ShopDetailsResolver components for viewing shop details" />
     <MESSAGE value="feat: add ShopOrders component and Employees management for shop details" />
     <MESSAGE value="feat: implement AddEmployee and AddOrder forms with validation and API integration" />
@@ -410,6 +428,8 @@
     <MESSAGE value="feat: update key generation logic in DropdownField to handle loading states" />
     <MESSAGE value="feat: make sidebar and navbar sticky for improved navigation" />
     <MESSAGE value="feat: update active session handling and remove unused components" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update active session handling and remove unused components" />
+    <MESSAGE value="feat: add ProfileClient component for user profile display and update ProfilePage" />
+    <MESSAGE value="feat: rename currentPassword to oldPassword in doChangePassword function" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: rename currentPassword to oldPassword in doChangePassword function" />
   </component>
 </project>

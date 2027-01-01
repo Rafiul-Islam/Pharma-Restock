@@ -13,4 +13,6 @@ import java.util.UUID;
 @Repository
 public interface MedicineRestockCartRepository extends JpaRepository<MedicineRestockCart, UUID> {
   Optional<MedicineRestockCart> findByIdAndShop_Id(@Param("id") UUID id, @Param("shopId") Long shopId);
+
+  long countByStatus_Name(String name);
 }
