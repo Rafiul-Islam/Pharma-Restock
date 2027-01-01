@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pharma Restock — Client
 
-## Getting Started
+Frontend for Pharma Restock, built with [Next.js](https://nextjs.org) (App Router)
+and TypeScript. It talks to the [`server`](../server) Spring Boot API.
 
-First, run the development server:
+## Tech stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **NextAuth** — credentials-based auth, JWT session strategy, access-token refresh
+- **TanStack Query** — server-state fetching/caching/invalidation
+- **React Hook Form** + **Zod** — forms and schema validation
+- **Tailwind CSS** + **Radix UI** — styling and accessible UI primitives
+- **Axios** — HTTP client (attaches the session's access token to requests)
+- **SweetAlert2** / **react-toastify** — confirmation dialogs and toasts
+
+## Getting started
+
+### Prerequisites
+
+- Node.js
+- The [`server`](../server) API running (see its README) and reachable at the URL
+  you configure below
+
+### Setup
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Copy the env example and fill in the values:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   | Variable                   | Description                                           |
+   |-----------------------------|--------------------------------------------------------|
+   | `NODE_ENV`                  | `development` / `production`                          |
+   | `NEXT_PUBLIC_BASE_API_URL`  | Base URL of the backend API (e.g. `http://localhost:8082/api`) |
+   | `NEXTAUTH_URL`               | Public URL of this app (e.g. `http://localhost:3000`)  |
+   | `NEXTAUTH_SECRET`            | Secret used by NextAuth to sign/encrypt session tokens |
+
+3. Run the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+### Other scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build   # production build
+npm run start   # run the production build
+npm run lint    # eslint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── (auth)/        signin, signup, forgot/reset password, auth error page
+│   ├── (user)/
+│   │   ├── dashboard/         shop list (users) / admin dashboard (admins)
+│   │   ├── shops/              create shop, shop details, employees, representatives, orders
+│   │   ├── profile/            current user's profile
+│   │   ├── change-password/
+│   │   └── admin/               shops, system members, shop owners, medicine companies, medicines
+│   ├── api/auth/[...nextauth]/  NextAuth route + auth options
+│   ├── actions/                 server actions (sign in/up, password flows, etc.)
+│   └── providers/                React Query provider
+├── components/         shared UI (shadcn-style `ui/`, ShopCard, PageCard, form fields, layout)
+├── constants/            route paths, API endpoints, UI copy/messages per domain
+├── lib/                  API client modules (axios), role helpers, utils
+└── types/                 shared TypeScript types
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Auth notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Sign-in supports two flows, both handled by the `credentials` provider in
+  `authOptions.ts`:
+  - normal email/password → `POST /auth/login`
+  - following an `email-verification-token` link (e.g. after signup) →
+    `POST /auth/login-with-email-verification-token`
+- Session is JWT-based; the access token is refreshed automatically when it is
+  close to expiry, and the user is signed out if the refresh token is no longer
+  valid.
+- Role/permission checks on the client live in `src/lib/roles.ts`, backed by the
+  role names in `src/constants/role.ts` (mirrors the backend's `Role` enum).
