@@ -108,9 +108,8 @@ export const doResetPassword = async ({data}: { data: ResetPasswordData }) => {
 
 export const doChangePassword = async ({data}: { data: ChangePasswordData }) => {
   const requestBody = {
-    currentPassword: data.currentPassword,
+    oldPassword: data.currentPassword,
     newPassword: data.newPassword,
-    confirmPassword: data.confirmNewPassword
   }
 
   try {
