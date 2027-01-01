@@ -84,10 +84,18 @@ INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALU
 
 -- SHOP_SALESPERSON
 INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALUES
-(6, 3, TRUE), (6, 5, TRUE), (6, 9, TRUE),
-(6, 20, TRUE), (6, 22, TRUE), (6, 23, TRUE),
-(6, 29, TRUE), (6, 30, TRUE),
-(6, 35, TRUE), (6, 36, TRUE);
+(6, 3, TRUE),
+(6, 5, TRUE), (6, 9, TRUE),
+(6, 20, TRUE),
+(6, 21, TRUE),
+(6, 22, TRUE),
+(6, 23, TRUE),
+(6, 24, TRUE),
+(6, 29, TRUE),
+(6, 30, TRUE),
+(6, 35, TRUE),
+(6, 36, TRUE);
+
 
 -- Insert Order Statuses
 INSERT INTO medicine_restock_order_statuses (id, name, label) VALUES
@@ -100,11 +108,11 @@ INSERT INTO medicine_restock_order_statuses (id, name, label) VALUES
 -- Insert Pharmaceutical Companies
 INSERT INTO medicine_companies (id, name, email, website, phone_number, office_address)
 VALUES
-    (1, 'Square Pharmaceuticals Ltd.', 'info@squaregroup.com', 'https://www.squarepharma.com.bd', '+880-2-9859007', 'Square Centre, 48 Mohakhali C/A, Dhaka-1212'),
-    (2, 'Incepta Pharmaceuticals Ltd.', 'info@inceptapharma.com', 'https://www.inceptapharma.com', '+880-222-4498130', '40 Shahid Tajuddin Sarani, Tejgaon I/A, Dhaka-1208'),
-    (3, 'Beximco Pharmaceuticals Ltd.', 'info@bpl.net', 'https://www.beximcopharma.com', '+880-2-58611001', '19 Dhanmondi R/A, Road No. 7, Dhaka-1205'),
-    (4, 'Renata Limited', 'info@renata-ltd.com', 'https://www.renata-ltd.com', '+880-2-8001450', 'Plot # 1, Milk Vita Road, Section 7, Mirpur, Dhaka-1216'),
-    (5, 'Healthcare Pharmaceuticals Ltd.', 'info@hplbd.com', 'https://www.hplbd.com', '+880-2-9632175', 'Nasir Trade Centre, 89 Bir Uttam C.R. Datta Road, Dhaka-1205');
+(1, 'Square Pharmaceuticals Ltd.', 'info@squaregroup.com', 'https://www.squarepharma.com.bd', '+880-2-9859007', 'Square Centre, 48 Mohakhali C/A, Dhaka-1212'),
+(2, 'Incepta Pharmaceuticals Ltd.', 'info@inceptapharma.com', 'https://www.inceptapharma.com', '+880-222-4498130', '40 Shahid Tajuddin Sarani, Tejgaon I/A, Dhaka-1208'),
+(3, 'Beximco Pharmaceuticals Ltd.', 'info@bpl.net', 'https://www.beximcopharma.com', '+880-2-58611001', '19 Dhanmondi R/A, Road No. 7, Dhaka-1205'),
+(4, 'Renata Limited', 'info@renata-ltd.com', 'https://www.renata-ltd.com', '+880-2-8001450', 'Plot # 1, Milk Vita Road, Section 7, Mirpur, Dhaka-1216'),
+(5, 'Healthcare Pharmaceuticals Ltd.', 'info@hplbd.com', 'https://www.hplbd.com', '+880-2-9632175', 'Nasir Trade Centre, 89 Bir Uttam C.R. Datta Road, Dhaka-1205');
 
 INSERT INTO medicines (id, name, power, company_id) VALUES
 -- Square Pharmaceuticals Ltd. (Company ID: 1)

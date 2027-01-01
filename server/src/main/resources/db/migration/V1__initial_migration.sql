@@ -11,9 +11,12 @@ CREATE TABLE users
     updated_at  TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     is_deleted  BOOLEAN               DEFAULT FALSE,
 
-    PRIMARY KEY (id),
-    CONSTRAINT uk_users_email UNIQUE (email)
+    PRIMARY KEY (id)
 );
+
+CREATE UNIQUE INDEX uk_users_email_active
+    ON users (email)
+    WHERE is_deleted = FALSE;
 
 CREATE TABLE signup_verification_records
 (
