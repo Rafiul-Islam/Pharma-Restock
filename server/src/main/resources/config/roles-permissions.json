@@ -97,6 +97,7 @@
         {"code": "SHOP_CREATE", "label": "Create Shop"},
         {"code": "SHOP_READ_SINGLE_OWN", "label": "Read Own Shop"},
         {"code": "SHOP_UPDATE", "label": "Update Shop"},
+        {"code": "SHOP_DELETE", "label": "Delete Shop"},
         {"code": "SHOP_EMPLOYEE_CREATE", "label": "Create Shop Employee"},
         {"code": "SHOP_EMPLOYEE_READ_ALL", "label": "Read All Shop Employees"},
         {"code": "SHOP_EMPLOYEE_READ_SINGLE_OWN", "label": "Read Own Shop Employee"},

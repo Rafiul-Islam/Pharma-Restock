@@ -302,10 +302,17 @@ public class ShopService {
       });
   }
 
+  @Transactional
   public void deleteShop(Long shopId) {
     User currentUser = authService.getCurrentUser();
     validateDoesCurrentUserBelongsToTheShop(currentUser, shopId);
-    shopRepository.deleteById(shopId);
+    Shop targetShop = shopRepository.findById(shopId)
+            .orElseThrow(() -> {
+              log.warn("Shop not found with ID {} for", shopId);
+              return new IllegalArgumentException("Shop Not Found");
+            });
+    targetShop.removeEmployee(currentUser);
+    shopRepository.delete(targetShop);
   }
 
   @Transactional

@@ -60,7 +60,7 @@ SELECT 2, p.id, TRUE FROM permissions p WHERE p.id BETWEEN 2 AND 39;
 
 -- SHOP_OWNER (Catalog mutations removed, read-only kept)
 INSERT INTO roles_permissions (role_id, permission_id, is_default_for_role) VALUES
-(3, 3, TRUE), (3, 5, TRUE), (3, 7, TRUE), (3, 9, TRUE), (3, 11, TRUE),
+(3, 3, TRUE), (3, 5, TRUE), (3, 7, TRUE), (3, 9, TRUE), (3, 11, TRUE), (3, 12, TRUE),
 (3, 14, TRUE), (3, 15, TRUE), (3, 16, TRUE), (3, 18, TRUE), (3, 19, TRUE),
 (3, 20, TRUE), (3, 21, TRUE), (3, 22, TRUE), (3, 23, TRUE), (3, 24, TRUE), (3, 25, TRUE), (3, 26, TRUE), (3, 27, TRUE),
 (3, 29, TRUE), (3, 30, TRUE),

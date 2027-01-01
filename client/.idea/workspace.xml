@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: enhance AddEmployeeForm with back navigation and improve role constants">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update roles and permissions for shop order management and enhance initial data insertion">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/admin/shops/AdminShopsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/admin/shops/AdminShopsClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/create/CreateShopForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/create/CreateShopForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ShopCard/components/ShopCardDeleteButton.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ShopCard/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ShopCard/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/config/roles-permissions.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/config/roles-permissions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/db/migration/V2__Insert_Initial_Data.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/db/migration/V2__Insert_Initial_Data.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -116,7 +125,7 @@
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
       <workItem from="1798682958133" duration="12593000" />
-      <workItem from="1798793830516" duration="9888000" />
+      <workItem from="1798793830516" duration="11657000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -462,7 +471,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798821935455</updated>
     </task>
-    <option name="localTasksCounter" value="44" />
+    <task id="LOCAL-00044" summary="feat: refactor user navigation items for improved structure and clarity">
+      <option name="closed" value="true" />
+      <created>1798825285702</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1798825285702</updated>
+    </task>
+    <task id="LOCAL-00045" summary="feat: update roles and permissions for shop order management and enhance initial data insertion">
+      <option name="closed" value="true" />
+      <created>1798825315114</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1798825315114</updated>
+    </task>
+    <option name="localTasksCounter" value="46" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -472,8 +497,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
-    <MESSAGE value="feat: remove shop verification endpoints from ShopController" />
     <MESSAGE value="feat: add endpoint to retrieve all shops and update shop mapper for list conversion" />
     <MESSAGE value="feat: rename &quot;Members&quot; to &quot;System Members&quot; in admin navigation and update session titles" />
     <MESSAGE value="feat: add endpoint to retrieve only users with optional sorting" />
@@ -497,6 +520,8 @@
     <MESSAGE value="feat: remove RoleBreakdown functionality from admin dashboard components" />
     <MESSAGE value="feat: update reset password functionality and improve validation schema" />
     <MESSAGE value="feat: enhance AddEmployeeForm with back navigation and improve role constants" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: enhance AddEmployeeForm with back navigation and improve role constants" />
+    <MESSAGE value="feat: refactor user navigation items for improved structure and clarity" />
+    <MESSAGE value="feat: update roles and permissions for shop order management and enhance initial data insertion" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: update roles and permissions for shop order management and enhance initial data insertion" />
   </component>
 </project>

@@ -35,6 +35,7 @@ const CreateShopForm = () => {
     handleSubmit,
     watch,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(shopCreateSchema),
@@ -65,8 +66,9 @@ const CreateShopForm = () => {
     try {
       setProcessing(true);
       await mutateAsync(data);
-      await queryClient.invalidateQueries({ queryKey: SHOPS_QUERY_KEY });
+      await queryClient.invalidateQueries({ queryKey: SHOPS_QUERY_KEY, refetchType: "all" });
       toast.success(SHOP_MESSAGES.CREATE.SUCCESS);
+      reset();
       router.push(USER_ROUTES.DASHBOARD);
     } catch (error: unknown) {
       let message = SHOP_MESSAGES.CREATE.FAILURE;

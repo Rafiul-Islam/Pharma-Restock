@@ -2,20 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "react-toastify";
-import Swal from "sweetalert2";
-import { isAxiosError } from "@/lib/http-client";
-import { ADMIN_SHOPS_QUERY_KEY, deleteShop, fetchAllShops } from "@/lib/shopApi";
-import { SHOP_MESSAGES } from "@/constants/user";
-import { Shop } from "@/types/shop";
+import { useQuery } from "@tanstack/react-query";
+import { ADMIN_SHOPS_QUERY_KEY, fetchAllShops } from "@/lib/shopApi";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
 import ShopCard from "@/components/ShopCard";
 import { Input } from "@/components/ui/input";
 
 const AdminShopsClient = () => {
-  const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
 
   const { data: shops, isLoading, isError } = useQuery({
@@ -35,36 +29,6 @@ const AdminShopsClient = () => {
       )
     );
   }, [shops, search]);
-
-  const { mutateAsync: removeShop } = useMutation({
-    mutationFn: deleteShop,
-  });
-
-  const handleDeleteShop = async (shop: Shop) => {
-    const result = await Swal.fire({
-      title: SHOP_MESSAGES.DELETE.CONFIRM_TITLE,
-      text: `${SHOP_MESSAGES.DELETE.CONFIRM_TEXT} (${shop.name})`,
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Yes, delete",
-      cancelButtonText: "Cancel",
-      confirmButtonColor: "#dc2626",
-    });
-
-    if (!result.isConfirmed) return;
-
-    try {
-      await removeShop(shop.id);
-      await queryClient.invalidateQueries({ queryKey: ADMIN_SHOPS_QUERY_KEY });
-      toast.success(SHOP_MESSAGES.DELETE.SUCCESS);
-    } catch (error: unknown) {
-      let message = SHOP_MESSAGES.DELETE.FAILURE;
-      if (isAxiosError(error)) {
-        message = (error.response?.data?.message as string) || message;
-      }
-      toast.error(message);
-    }
-  };
 
   return (
     <PageCard
@@ -95,7 +59,7 @@ const AdminShopsClient = () => {
       {!isLoading && !isError && filteredShops && filteredShops.length > 0 && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredShops.map((shop) => (
-            <ShopCard key={shop.id} shop={shop} onDelete={handleDeleteShop} />
+            <ShopCard key={shop.id} shop={shop} />
           ))}
         </div>
       )}
