@@ -153,21 +153,6 @@ public class SystemAdminService {
         .collect(Collectors.toList())
     );
 
-    dto.setUsersByRole(
-      allUsers.stream()
-        .flatMap(user -> user.getRoles().stream())
-        .collect(Collectors.groupingBy(com.server.user.entities.Role::getLabel, Collectors.counting()))
-        .entrySet()
-        .stream()
-        .map(entry -> {
-          AdminDashboardDto.RoleBreakdownDto roleBreakdownDto = new AdminDashboardDto.RoleBreakdownDto();
-          roleBreakdownDto.setRole(entry.getKey());
-          roleBreakdownDto.setCount(entry.getValue());
-          return roleBreakdownDto;
-        })
-        .collect(Collectors.toList())
-    );
-
     return dto;
   }
 }

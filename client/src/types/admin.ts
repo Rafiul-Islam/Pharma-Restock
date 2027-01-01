@@ -10,11 +10,6 @@ export interface RecentShop {
   city: string;
 }
 
-export interface RoleBreakdown {
-  role: string;
-  count: number;
-}
-
 export interface AdminDashboard {
   shopCount: number;
   userCount: number;
@@ -26,5 +21,4 @@ export interface AdminDashboard {
   pendingOrderCount: number;
   recentMedicines: RecentMedicine[];
   recentShops: RecentShop[];
-  usersByRole: RoleBreakdown[];
 }

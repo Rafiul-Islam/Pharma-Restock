@@ -7,7 +7,6 @@ import DashboardHeader from "@/app/(user)/dashboard/components/DashboardHeader";
 import OverviewCards from "@/app/(user)/dashboard/components/OverviewCards";
 import QuickStats from "@/app/(user)/dashboard/components/QuickStats";
 import RecentActivity from "@/app/(user)/dashboard/components/RecentActivity";
-import RoleBreakdownCard from "@/app/(user)/dashboard/components/RoleBreakdownCard";
 
 export default function AdminDashboardClient() {
   const { data: session } = useSession();
@@ -24,7 +23,6 @@ export default function AdminDashboardClient() {
       <OverviewCards dashboard={dashboard} isLoading={isLoading} />
       <QuickStats dashboard={dashboard} isLoading={isLoading} />
       <RecentActivity dashboard={dashboard} isLoading={isLoading} />
-      <RoleBreakdownCard usersByRole={dashboard?.usersByRole} />
     </div>
   );
 }

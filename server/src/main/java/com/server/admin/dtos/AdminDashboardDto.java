@@ -19,7 +19,6 @@ public class AdminDashboardDto {
 
     private List<RecentMedicineDto> recentMedicines;
     private List<RecentShopDto> recentShops;
-    private List<RoleBreakdownDto> usersByRole;
 
     @Data
     public static class RecentMedicineDto {
@@ -33,12 +32,6 @@ public class AdminDashboardDto {
         private Long id;
         private String name;
         private String city;
-    }
-
-    @Data
-    public static class RoleBreakdownDto {
-        private String role;
-        private Long count;
     }
 }
 
