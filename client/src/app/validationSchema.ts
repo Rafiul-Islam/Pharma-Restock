@@ -160,7 +160,7 @@ export const orderMedicinesSchema = z.object({
       .min(1, {message: "Medicine is required."}),
 
       quantity: z
-      .number({invalid_type_error: "Quantity is required."})
+      .number({error: "Quantity is required."})
       .int({message: "Quantity must be a whole number."})
       .positive({message: "Quantity must be greater than 0."}),
     })
@@ -292,7 +292,7 @@ export const medicineSchema = z.object({
   .max(100, {message: "Medicine name must be between 3 and 100 characters"}),
 
   power: z
-  .number({invalid_type_error: "Power/strength is required"})
+  .number({error: "Power/strength is required"})
   .int({message: "Power must be a whole number"})
   .min(0, {message: "Power must be zero or a positive number"}),
 });
@@ -305,7 +305,7 @@ export const medicineWithCompanySchema = z.object({
   .max(100, {message: "Medicine name must be between 3 and 100 characters"}),
 
   power: z
-  .number({invalid_type_error: "Power/strength is required"})
+  .number({error: "Power/strength is required"})
   .int({message: "Power must be a whole number"})
   .min(0, {message: "Power must be zero or a positive number"}),
 

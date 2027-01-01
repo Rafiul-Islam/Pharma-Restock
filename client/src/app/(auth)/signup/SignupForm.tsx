@@ -27,10 +27,6 @@ const SignupForm = () => {
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(signupSchema),
-    defaultValues: {
-      country: "Bangladesh",
-      gender: "male",
-    },
   });
 
   const handleSignup = async (data: FormData) => {

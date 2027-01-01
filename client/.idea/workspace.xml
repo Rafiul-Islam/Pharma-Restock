@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component">
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: make sidebar and navbar sticky for improved navigation">
+      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/admin/medicine-companies/AdminMedicineCompaniesClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/admin/medicine-companies/AdminMedicineCompaniesClient.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signup/SignupForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signup/SignupForm.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/validationSchema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validationSchema.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/layout/user/userNavItems.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/medicine.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/medicine.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/medicineApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/medicineApi.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/types/medicine.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/medicine.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/medicine/controllers/MedicineCompanyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/medicine/controllers/MedicineCompanyController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/components/FooterLogo.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/layout/components/ProfileAvatar.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/website.ts" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,25 +42,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
-    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Projects/PharmaRestock/client/public/images&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;npm.Next.js: server-side.executor&quot;: &quot;Run&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;D:\\Projects\\PharmaRestock\\client\\node_modules\\typescript\\lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "last_opened_file_path": "D:/Projects/PharmaRestock/client/public/images",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "npm.Next.js: server-side.executor": "Run",
+    "npm.build.executor": "Run",
+    "ts.external.directory.path": "D:\\Projects\\PharmaRestock\\client\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Projects\PharmaRestock\client\public\images" />
@@ -75,7 +74,7 @@
       <recent name="D:\Projects\PharmaRestock\client\public\images" />
     </key>
   </component>
-  <component name="RunManager" selected="npm.Next.js: server-side">
+  <component name="RunManager" selected="npm.build">
     <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
       <method v="2" />
     </configuration>
@@ -89,6 +88,21 @@
       <envs />
       <method v="2" />
     </configuration>
+    <configuration name="build" type="js.build_tools.npm" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="build" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="JavaScript Debug.Next.js: debug client-side" />
+      <item itemvalue="npm.Next.js: server-side" />
+      <item itemvalue="npm.build" />
+    </list>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -108,6 +122,7 @@
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
       <workItem from="1798682958133" duration="12593000" />
+      <workItem from="1798793830516" duration="1280000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -341,7 +356,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798734964010</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="feat: update key generation logic in DropdownField to handle loading states">
+      <option name="closed" value="true" />
+      <created>1798736739241</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1798736739241</updated>
+    </task>
+    <task id="LOCAL-00031" summary="feat: make sidebar and navbar sticky for improved navigation">
+      <option name="closed" value="true" />
+      <created>1798737017767</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1798737017767</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -351,8 +382,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: auth page added and auth implemented" />
-    <MESSAGE value="fix: handle the login issue and property mapping" />
     <MESSAGE value="fix: update signup endpoint and correct property mapping in signup action" />
     <MESSAGE value="feat: refactor layout components to use PageCard for consistency" />
     <MESSAGE value="feat: implement CreateShopForm and associated validation for shop creation" />
@@ -376,6 +405,8 @@
     <MESSAGE value="feat: add company filter and print functionality to OrderDetailsClient component" />
     <MESSAGE value="feat: update navigation items to rename Dashboard to Shops and adjust icon" />
     <MESSAGE value="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: make permissions optional in Employee interface and remove unused permission handling in EmployeesClient component" />
+    <MESSAGE value="feat: update key generation logic in DropdownField to handle loading states" />
+    <MESSAGE value="feat: make sidebar and navbar sticky for improved navigation" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: make sidebar and navbar sticky for improved navigation" />
   </component>
 </project>

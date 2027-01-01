@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="fd407527-ebd0-4c27-9155-f4c3df634beb" />
+    <option name="activeSessionId" value="b4a8f98a-b871-45a4-89b4-be93e6952014" />
     <option name="openSessionIds">
       <list>
         <option value="b72d9068-32c2-4be0-b4c2-effbade87719" />
         <option value="8eb1504f-1360-4868-9de5-c8df4576c4c9" />
         <option value="fd407527-ebd0-4c27-9155-f4c3df634beb" />
+        <option value="b4a8f98a-b871-45a4-89b4-be93e6952014" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
         <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="/sessions/e085ced6-56af-43ae-964e-299b9b57aa33" />
+        <entry key="b4a8f98a-b871-45a4-89b4-be93e6952014" value="/sessions/2f6cfe0d-a0c4-45d2-b6c0-cb9b4f5ba6f8" />
         <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="/sessions/dbe31fc8-a3d8-4607-9e33-6c25f5398824" />
         <entry key="fd407527-ebd0-4c27-9155-f4c3df634beb" value="/sessions/a13d4849-117f-4ad4-8a94-98982c38e95a" />
       </map>
@@ -19,6 +21,7 @@
     <option name="sessionTitles">
       <map>
         <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="ShopDetailsClient admin shops menu" />
+        <entry key="b4a8f98a-b871-45a4-89b4-be93e6952014" value="Company select not triggered on medicine edit" />
         <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="ShopDetailsClient side menu changes" />
         <entry key="fd407527-ebd0-4c27-9155-f4c3df634beb" value="Medicine company sidebar menu" />
       </map>
