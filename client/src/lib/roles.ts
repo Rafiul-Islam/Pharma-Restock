@@ -1,9 +1,13 @@
 import { Role } from "@/types/auth";
+import { ROLES } from "@/constants/role";
 
-export const SYSTEM_ADMIN_ROLES = ["SUPER_ADMIN", "ADMIN"];
+export const SYSTEM_ADMIN_ROLES: string[] = [ROLES.SUPER_ADMIN, ROLES.ADMIN];
 
 export const isSystemAdmin = (roles: Role[] | undefined): boolean =>
   !!roles?.some((role) => SYSTEM_ADMIN_ROLES.includes(role.name));
 
 export const isSuperAdmin = (roles: Role[] | undefined): boolean =>
-  !!roles?.some((role) => role.name === "SUPER_ADMIN");
+  !!roles?.some((role) => role.name === ROLES.SUPER_ADMIN);
+
+export const isShopSalesperson = (roles: Role[] | undefined): boolean =>
+  !!roles?.some((role) => role.name === ROLES.SHOP_SALESPERSON);

@@ -1,0 +1,10 @@
+export const ROLES = Object.freeze({
+  SUPER_ADMIN: "SUPER_ADMIN",
+  ADMIN: "ADMIN",
+  SHOP_OWNER: "SHOP_OWNER",
+  SHOP_MANAGER: "SHOP_MANAGER",
+  SHOP_SALESPERSON_MANAGER: "SHOP_SALESPERSON_MANAGER",
+  SHOP_SALESPERSON: "SHOP_SALESPERSON",
+} as const);
+
+export type RoleName = (typeof ROLES)[keyof typeof ROLES];

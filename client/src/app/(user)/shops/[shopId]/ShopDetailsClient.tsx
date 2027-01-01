@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { ArrowLeft, Store, UserPlus, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 import { USER_ROUTES } from "@/constants/user";
 import { REPRESENTATIVE_ROUTES } from "@/constants/representative";
 import { SHOPS_QUERY_KEY, fetchShops } from "@/lib/shopApi";
+import { isShopSalesperson } from "@/lib/roles";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
 import { Button } from "@/components/ui/button";
@@ -17,6 +19,9 @@ interface Props {
 }
 
 const ShopDetailsClient = ({ shopId }: Props) => {
+  const { data: session } = useSession();
+  const canManageShop = !isShopSalesperson(session?.user?.roles);
+
   const { data: shop, isLoading, isError } = useQuery({
     queryKey: SHOPS_QUERY_KEY,
     queryFn: fetchShops,
@@ -75,20 +80,22 @@ const ShopDetailsClient = ({ shopId }: Props) => {
             </TableBody>
           </Table>
 
-          <div className="flex justify-end gap-2">
-            <Button className="bg-emerald-600 text-white hover:bg-emerald-700" asChild>
-              <Link href={REPRESENTATIVE_ROUTES.ADD(shopId)}>
-                <UserPlus className="h-4 w-4" />
-                Add Company Representative
-              </Link>
-            </Button>
-            <Button className="bg-blue-600 text-white hover:bg-blue-700" asChild>
-              <Link href={USER_ROUTES.SHOP_EMPLOYEES(shopId)}>
-                <Users className="h-4 w-4" />
-                Employees
-              </Link>
-            </Button>
-          </div>
+          {canManageShop && (
+            <div className="flex justify-end gap-2">
+              <Button className="bg-emerald-600 text-white hover:bg-emerald-700" asChild>
+                <Link href={REPRESENTATIVE_ROUTES.ADD(shopId)}>
+                  <UserPlus className="h-4 w-4" />
+                  Add Company Representative
+                </Link>
+              </Button>
+              <Button className="bg-blue-600 text-white hover:bg-blue-700" asChild>
+                <Link href={USER_ROUTES.SHOP_EMPLOYEES(shopId)}>
+                  <Users className="h-4 w-4" />
+                  Employees
+                </Link>
+              </Button>
+            </div>
+          )}
 
           <ShopOrders shopId={shopId} />
         </div>

@@ -86,7 +86,7 @@ public class AuthService {
       throw new RuntimeException(e);
     }
 
-    userService.createUser(user);
+    userService.saveUser(user);
   }
 
   @Transactional
@@ -106,7 +106,7 @@ public class AuthService {
 
     User user = userService.getUserByEmail(loginRequest.getEmail()).orElseThrow(() -> new UserNotFoundException("User not found"));
     user.setIsVerified(true);
-    userService.createUser(user);
+    userService.saveUser(user);
     log.info("Set the user verification status verified");
 
     signupVerificationRecordsService.deleteByToken(loginRequest.getToken());
@@ -204,13 +204,13 @@ public class AuthService {
     validatePasswordsEquality(request.getNewPassword(), request.getConfirmPassword());
     log.info("Passwords validated successfully");
 
-    validateResetPasswordToken(new TokenValidateRequest(request.getToken(), request.getEmail()));
+    String userEmail = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
+    validateResetPasswordToken(new TokenValidateRequest(request.getToken(), userEmail));
     log.info("Reset password token validated successfully");
 
-    String userEmail = jwtService.validateTokenAndExtractTokenSubject(request.getToken());
     User existingUser = userService.getUserByEmail(userEmail).orElseThrow(() -> new BadCredentialsException("Invalid reset password token"));
     existingUser.setPassword(passwordEncoder.encode(request.getNewPassword()));
-    userService.createUser(existingUser);
+    userService.saveUser(existingUser);
     log.info("Password reset successfully for {}", userEmail);
 
     resetPasswordRecordsService.deleteByToken(request.getToken());

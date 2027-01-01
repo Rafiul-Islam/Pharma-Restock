@@ -3,10 +3,7 @@ package com.server.user.services;
 import com.server.auth.exceptions.AuthenticationException;
 import com.server.auth.services.AuthService;
 import com.server.common.enums.ApiMessage;
-import com.server.user.dtos.ChangePasswordRequest;
-import com.server.user.dtos.UpdateUserPermissionsRequest;
-import com.server.user.dtos.UpdateUserRequest;
-import com.server.user.dtos.UpdateUserRolesRequest;
+import com.server.user.dtos.*;
 import com.server.user.entities.Permission;
 import com.server.user.entities.Role;
 import com.server.user.entities.User;
@@ -102,8 +99,8 @@ public class UserService {
     }
   }
 
-  public void createUser(User user) {
-    userRepository.save(user);
+  public void saveUser(User user) {
+     userRepository.save(user);
   }
 
   public void updateUserVerificationStatus(Long userId){

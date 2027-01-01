@@ -10,12 +10,6 @@ public class ResetPasswordRequest {
   @NotEmpty(message = "Token is required")
   private String token;
 
-  @NotNull(message = "Email is required")
-  @NotEmpty(message = "Email cannot be empty")
-  @Email(message = "Email should be valid")
-  @LowerCase(message = "Email should be in lowercase")
-  private String email;
-
   @NotBlank(message = "New password is required")
   @Size(min = 6, max = 30, message = "New Password must be between 6 and 30 characters long")
   @Pattern.List({

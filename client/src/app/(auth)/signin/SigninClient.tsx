@@ -12,7 +12,7 @@ import {AuthPageContentContainer} from "@/components/auth/AuthPageContentContain
 export default function SigninClient() {
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
-  const token = searchParams.get("token");
+  const token = searchParams.get("email-verification-token");
   const callbackUrl = searchParams.get("callbackUrl") ?? undefined;
 
   useEffect(() => {

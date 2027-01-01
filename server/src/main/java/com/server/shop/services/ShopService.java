@@ -97,6 +97,7 @@ public class ShopService {
     return savedShop;
   }
 
+  @Transactional
   public void addShopEmployee(Long shopId, ShopEmployeeAddRequest request) {
     User currentUser = authService.getCurrentUser();
     validateShopEmployeeCreationAuthorization(currentUser, shopId, request.getRole().name());
@@ -115,6 +116,7 @@ public class ShopService {
     user.addPermissions(rolePermissions);
     user.setAddedBy(currentUser.getId());
     existingShop.addEmployee(user);
+    userService.saveUser(user);
 
     try {
       signupEmailService.sendEmail(user);
@@ -122,7 +124,6 @@ public class ShopService {
       throw new RuntimeException(e);
     }
 
-    userService.createUser(user);
   }
 
   public Set<User> getShopEmployees(Long shopId) {
@@ -307,6 +308,7 @@ public class ShopService {
     shopRepository.deleteById(shopId);
   }
 
+  @Transactional
   public void removeShopEmployee(Long shopId, Long employeeId) {
     User currentUser = authService.getCurrentUser();
 
@@ -327,6 +329,7 @@ public class ShopService {
 
     existingShop.removeEmployee(employee);
     shopRepository.save(existingShop);
+    userService.delete(employeeId);
 
     log.info("Successfully removed employee ID: {} from Shop ID: {} by User ID: {}", employeeId, shopId, currentUser.getId());
   }

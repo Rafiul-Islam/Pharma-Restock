@@ -1,3 +1,5 @@
+import { ROLES } from "@/constants/role";
+
 export const EMPLOYEE_API_ENDPOINTS = {
   LIST: (shopId: number) => `/shops/${shopId}/employees`,
   ADD: (shopId: number) => `/shops/${shopId}/employee`,
@@ -12,10 +14,10 @@ export const EMPLOYEE_ROUTES = {
 };
 
 export const EMPLOYEE_ROLE_OPTIONS = [
-  { value: "SHOP_OWNER", label: "Shop Owner" },
-  { value: "SHOP_MANAGER", label: "Shop Manager" },
-  { value: "SHOP_SALESPERSON_MANAGER", label: "Shop Salesperson Manager" },
-  { value: "SHOP_SALESPERSON", label: "Shop Salesperson" },
+  { value: ROLES.SHOP_OWNER, label: "Shop Owner" },
+  { value: ROLES.SHOP_MANAGER, label: "Shop Manager" },
+  { value: ROLES.SHOP_SALESPERSON_MANAGER, label: "Shop Salesperson Manager" },
+  { value: ROLES.SHOP_SALESPERSON, label: "Shop Salesperson" },
 ];
 
 export const EMPLOYEE_MESSAGES = {

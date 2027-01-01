@@ -6,6 +6,8 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { isAxiosError } from "@/lib/http-client";
@@ -76,7 +78,18 @@ const AddEmployeeForm = ({ shopId }: Props) => {
   };
 
   return (
-    <PageCard title="Add Employee" description="Add a new employee to this shop">
+    <PageCard
+      title="Add Employee"
+      description="Add a new employee to this shop"
+      action={
+        <Button variant="outline" asChild>
+          <Link href={EMPLOYEE_ROUTES.LIST(shopId)}>
+            <ArrowLeft className="h-4 w-4" />
+            Back to Employees
+          </Link>
+        </Button>
+      }
+    >
       <form onSubmit={handleSubmit(handleAddEmployee)}>
         <InputField
           title="Name"

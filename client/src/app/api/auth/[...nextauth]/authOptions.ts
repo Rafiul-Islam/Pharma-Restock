@@ -95,16 +95,15 @@ const authOptions: NextAuthOptions = {
             throw new Error(AUTH_MESSAGES.SIGN_IN.FAILURE);
           }
 
-          const { data } = await httpClient.post<
-            ApiResponse<CustomUserType>
-          >(
-            AUTH_API_ENDPOINTS.SIGN_IN.CREDENTIALS,
-            {
-              token,
-              email,
-              password,
-            }
-          );
+          const { data } = token
+            ? await httpClient.post<ApiResponse<CustomUserType>>(
+                AUTH_API_ENDPOINTS.SIGN_IN.EMAIL_VERIFICATION_TOKEN,
+                { token, email, password }
+              )
+            : await httpClient.post<ApiResponse<CustomUserType>>(
+                AUTH_API_ENDPOINTS.SIGN_IN.CREDENTIALS,
+                { email, password }
+              );
 
           if (!data?.success || !data.payload) {
             return null;

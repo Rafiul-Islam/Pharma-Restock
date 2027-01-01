@@ -12,8 +12,8 @@ import org.hibernate.annotations.SQLRestriction;
 @ToString
 @Getter
 @Setter
-@SQLDelete(sql = "UPDATE addresses SET is_deleted = 1 WHERE id = ?")
-@SQLRestriction("is_deleted = 0")
+@SQLDelete(sql = "UPDATE addresses SET is_deleted = true WHERE id = ?")
+@SQLRestriction("is_deleted = false")
 @Entity
 @Table(name = "addresses")
 public class Address extends BaseEntity {

@@ -19,6 +19,7 @@ export const AUTH_ROUTES = {
 export const AUTH_API_ENDPOINTS = {
   SIGN_IN: {
     CREDENTIALS: "/auth/login",
+    EMAIL_VERIFICATION_TOKEN: "/auth/login-with-email-verification-token",
   },
   SIGN_UP: "/auth/registration",
   REFRESH: "/auth/refresh",
