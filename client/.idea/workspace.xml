@@ -1,18 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update roles and permissions for shop order management and enhance initial data insertion">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/admin/shops/AdminShopsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/admin/shops/AdminShopsClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/dashboard/DashboardClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/create/CreateShopForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/create/CreateShopForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ShopCard/components/ShopCardDeleteButton.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ShopCard/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ShopCard/index.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/ui/button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/config/roles-permissions.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/config/roles-permissions.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/db/migration/V2__Insert_Initial_Data.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/db/migration/V2__Insert_Initial_Data.sql" afterDir="false" />
-    </list>
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: implement shop deletion functionality and update related components" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -125,7 +114,7 @@
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
       <workItem from="1798682958133" duration="12593000" />
-      <workItem from="1798793830516" duration="11657000" />
+      <workItem from="1798793830516" duration="12316000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -487,7 +476,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798825315114</updated>
     </task>
-    <option name="localTasksCounter" value="46" />
+    <task id="LOCAL-00046" summary="feat: implement shop deletion functionality and update related components">
+      <option name="closed" value="true" />
+      <created>1798828126709</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1798828126709</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -497,7 +494,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: add endpoint to retrieve all shops and update shop mapper for list conversion" />
     <MESSAGE value="feat: rename &quot;Members&quot; to &quot;System Members&quot; in admin navigation and update session titles" />
     <MESSAGE value="feat: add endpoint to retrieve only users with optional sorting" />
     <MESSAGE value="feat: increase max HTTP header size to 65536 in application configuration" />
@@ -522,6 +518,7 @@
     <MESSAGE value="feat: enhance AddEmployeeForm with back navigation and improve role constants" />
     <MESSAGE value="feat: refactor user navigation items for improved structure and clarity" />
     <MESSAGE value="feat: update roles and permissions for shop order management and enhance initial data insertion" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update roles and permissions for shop order management and enhance initial data insertion" />
+    <MESSAGE value="feat: implement shop deletion functionality and update related components" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement shop deletion functionality and update related components" />
   </component>
 </project>

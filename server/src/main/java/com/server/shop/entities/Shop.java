@@ -62,7 +62,7 @@ public class Shop extends BaseEntity {
   @ToString.Exclude
   private Set<MedicineCompanyRepresentative> companyRepresentatives = new HashSet<>();
 
-  @ManyToMany(mappedBy = "shops", cascade = {CascadeType.PERSIST})
+  @ManyToMany(mappedBy = "shops", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
   @Builder.Default
   @ToString.Exclude
   private Set<User> users = new HashSet<>();
