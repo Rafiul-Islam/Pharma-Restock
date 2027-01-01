@@ -1,9 +1,9 @@
 import { Building2, Pill, Store, User, Users } from "lucide-react";
 import { USER_ROUTES } from "@/constants/user";
 
-export const USER_NAV_ITEMS = [
-  { title: "Shops", href: USER_ROUTES.DASHBOARD, icon: Store },
-];
+export const DASHBOARD_NAV_ITEM = { title: "Shops", href: USER_ROUTES.DASHBOARD, icon: Store };
+
+export const USER_NAV_ITEMS = [DASHBOARD_NAV_ITEM];
 
 export const ADMIN_NAV_ITEMS = [
   { title: "Shops", href: USER_ROUTES.ADMIN_SHOPS, icon: Store },

@@ -1,18 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update reset password functionality and improve validation schema">
-      <change beforePath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/claudeCodeEditorTabs.xml" afterDir="false" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: enhance AddEmployeeForm with back navigation and improve role constants">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(auth)/signin/SigninClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/signin/SigninClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/ShopDetailsClient.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/add/AddEmployeeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(user)/shops/[shopId]/employees/add/AddEmployeeForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/api/auth/[...nextauth]/authOptions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/auth/[...nextauth]/authOptions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/auth.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/auth.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/employee.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/employee.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lib/roles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/roles.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/auth/dtos/ResetPasswordRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/auth/dtos/ResetPasswordRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/server/auth/services/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/server/auth/services/AuthService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,7 +116,7 @@
       <workItem from="1798560148101" duration="4897000" />
       <workItem from="1798644786096" duration="3646000" />
       <workItem from="1798682958133" duration="12593000" />
-      <workItem from="1798793830516" duration="7924000" />
+      <workItem from="1798793830516" duration="9888000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initial frontend setup">
       <option name="closed" value="true" />
@@ -464,7 +454,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798801722987</updated>
     </task>
-    <option name="localTasksCounter" value="43" />
+    <task id="LOCAL-00043" summary="feat: enhance AddEmployeeForm with back navigation and improve role constants">
+      <option name="closed" value="true" />
+      <created>1798821935455</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1798821935455</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -474,7 +472,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: enhance cart delivery process with order status update and email notification" />
     <MESSAGE value="feat: enhance AddRepresentativeForm with back navigation and update OrderDetailsClient with draft handling" />
     <MESSAGE value="feat: remove shop verification endpoints from ShopController" />
     <MESSAGE value="feat: add endpoint to retrieve all shops and update shop mapper for list conversion" />
@@ -499,6 +496,7 @@
     <MESSAGE value="feat: add ShopCard components for improved shop display and interaction" />
     <MESSAGE value="feat: remove RoleBreakdown functionality from admin dashboard components" />
     <MESSAGE value="feat: update reset password functionality and improve validation schema" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update reset password functionality and improve validation schema" />
+    <MESSAGE value="feat: enhance AddEmployeeForm with back navigation and improve role constants" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: enhance AddEmployeeForm with back navigation and improve role constants" />
   </component>
 </project>

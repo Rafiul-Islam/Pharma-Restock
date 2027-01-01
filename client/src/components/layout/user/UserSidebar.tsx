@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { cn } from "@/lib/utils";
-import { ADMIN_NAV_ITEMS, USER_NAV_ITEMS } from "@/components/layout/user/userNavItems";
+import { ADMIN_NAV_ITEMS, DASHBOARD_NAV_ITEM } from "@/components/layout/user/userNavItems";
 import { isSystemAdmin } from "@/lib/roles";
 
 interface Props {
@@ -14,9 +14,10 @@ interface Props {
 const UserSidebar = ({ onNavigate }: Props) => {
   const pathname = usePathname();
   const { data: session } = useSession();
-  const navItems = isSystemAdmin(session?.user?.roles)
-    ? [...USER_NAV_ITEMS, ...ADMIN_NAV_ITEMS]
-    : USER_NAV_ITEMS;
+  const isAdmin = isSystemAdmin(session?.user?.roles);
+  const navItems = isAdmin
+    ? [{ ...DASHBOARD_NAV_ITEM, title: "Dashboard" }, ...ADMIN_NAV_ITEMS]
+    : [DASHBOARD_NAV_ITEM];
 
   return (
     <div className="flex h-full flex-col">
