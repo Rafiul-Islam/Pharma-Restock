@@ -94,7 +94,7 @@ export const doResetPassword = async ({data}: { data: ResetPasswordData }) => {
     await httpClient.post(AUTH_API_ENDPOINTS.RESET_PASSWORD, {
       newPassword: data.newPassword,
       confirmPassword: data.confirmPassword,
-      token: data.token
+      token: data.token,
     });
     return true;
   } catch (error: unknown) {

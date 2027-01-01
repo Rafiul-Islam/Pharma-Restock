@@ -10,7 +10,7 @@ const passwordSchema = z
 .min(6, {
   message: AUTH_FIELD_VALIDATION_MESSAGE.PASSWORD.MIN_LENGTH,
 })
-.max(20, {
+.max(30, {
   message: AUTH_FIELD_VALIDATION_MESSAGE.PASSWORD.MAX_LENGTH,
 })
 .regex(/[A-Z]/, {
@@ -63,10 +63,15 @@ export const forgotPasswordSchema = z.object({
   email: emailSchema,
 });
 
-export const resetPasswordSchema = z.object({
+export const resetPasswordSchema = z
+.object({
   newPassword: passwordSchema,
   confirmPassword: passwordSchema,
   token: z.string().optional(),
+})
+.refine((data) => data.newPassword === data.confirmPassword, {
+  message: AUTH_FIELD_VALIDATION_MESSAGE.PASSWORD.MISMATCH,
+  path: ["confirmPassword"],
 });
 
 export const newsletterSchema = z.object({

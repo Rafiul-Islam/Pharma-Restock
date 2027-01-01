@@ -18,7 +18,7 @@ type FormData = z.infer<typeof resetPasswordSchema>;
 const ResetPasswordForm = () => {
   const [isProcessign, setProcessign] = useState(false);
   const searchParams = useSearchParams();
-  const token = searchParams.get("token") || "";
+  const token = searchParams.get("reset-password-token") || "";
 
   const router = useRouter();
   const {
