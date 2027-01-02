@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update README files to include project overview, tech stack, and setup instructions">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update dashboard page to use Suspense and improve session handling">
+      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/application-dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/application-dev.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,15 +117,7 @@
       <workItem from="1798644786096" duration="3646000" />
       <workItem from="1798682958133" duration="12593000" />
       <workItem from="1798793830516" duration="13735000" />
-      <workItem from="1798870559572" duration="267000" />
-    </task>
-    <task id="LOCAL-00001" summary="chore: initial frontend setup">
-      <option name="closed" value="true" />
-      <created>1798528831509</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1798528831510</updated>
+      <workItem from="1798870559572" duration="1109000" />
     </task>
     <task id="LOCAL-00002" summary="feat: auth page added and auth implemented">
       <option name="closed" value="true" />
@@ -503,7 +495,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798828931121</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="feat: update dashboard page to use Suspense and improve session handling">
+      <option name="closed" value="true" />
+      <created>1798871065231</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1798871065232</updated>
+    </task>
+    <task id="LOCAL-00050" summary="feat: update dashboard page to use Suspense and improve session handling">
+      <option name="closed" value="true" />
+      <created>1798871089490</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1798871089491</updated>
+    </task>
+    <option name="localTasksCounter" value="51" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -513,7 +521,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: increase max HTTP header size to 65536 in application configuration" />
     <MESSAGE value="feat: add user verification functionality and update user retrieval logic" />
     <MESSAGE value="feat: update order edit route and refactor OrderDetailsClient component" />
     <MESSAGE value="feat: add JsonIgnore annotation to permissions in UserDto" />
@@ -538,6 +545,7 @@
     <MESSAGE value="feat: implement shop deletion functionality and update related components" />
     <MESSAGE value="feat: update shop entity relationships to include cascade remove functionality" />
     <MESSAGE value="feat: update README files to include project overview, tech stack, and setup instructions" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update README files to include project overview, tech stack, and setup instructions" />
+    <MESSAGE value="feat: update dashboard page to use Suspense and improve session handling" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: update dashboard page to use Suspense and improve session handling" />
   </component>
 </project>

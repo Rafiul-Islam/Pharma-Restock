@@ -9,7 +9,7 @@ import sendinblue.auth.ApiKeyAuth;
 @Configuration
 public class BrevoConfig {
 
-  @Value("${brevo.api-key}")
+  @Value("${app.mail.brevo-api-key}")
   private String apiKey;
 
   @Bean

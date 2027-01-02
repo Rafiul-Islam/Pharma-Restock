@@ -23,6 +23,7 @@ spring:
     refresh-token-expiration-in-seconds: ${JWT_REFRESH_TOKEN_EXPIRATION_IN_SEC}
   config:
     additional-location: classpath:/
+    import: optional:file:.env.prod[.properties]
 
 server:
   port: 8081
@@ -51,8 +52,8 @@ app:
       expiration-in-seconds: ${SIGNUP_AND_RESET_PASSWORD_EMAIL_VERIFICATION_JWT_TOKEN_EXPIRATION_IN_SEC}
     system-member:
       super-admin:
-        email: ${SUPER_ADMIN_EMAIL}
-        password: ${SUPER_ADMIN_PASSWORD}
+        email: ${APP_MAIL_SYSTEM_MEMBER_SUPER_ADMIN_EMAIL}
+        password: ${APP_MAIL_SYSTEM_MEMBER_SUPER_ADMIN_PASSWORD}
       admin:
-        email: ${ADMIN_EMAIL}
-        password: ${ADMIN_PASSWORD}
+        email: ${APP_MAIL_SYSTEM_MEMBER_ADMIN_EMAIL}
+        password: ${APP_MAIL_SYSTEM_MEMBER_ADMIN_PASSWORD}
