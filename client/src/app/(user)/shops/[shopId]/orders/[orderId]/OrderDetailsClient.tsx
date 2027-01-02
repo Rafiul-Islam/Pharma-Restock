@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, Pencil, Printer, RotateCcw, Truck, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import { isAxiosError } from "@/lib/http-client";
+import { canApproveOrder } from "@/lib/roles";
 import { USER_ROUTES } from "@/constants/user";
 import { ORDER_MESSAGES, ORDER_ROUTES, ORDER_STATUS } from "@/constants/order";
 import {
@@ -49,6 +51,8 @@ interface Props {
 const OrderDetailsClient = ({ shopId, orderId }: Props) => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { data: session } = useSession();
+  const canApprove = canApproveOrder(session?.user?.roles);
 
   const [isRequestingApproval, setIsRequestingApproval] = useState(false);
   const [isSendingBackToDraft, setIsSendingBackToDraft] = useState(false);
@@ -299,7 +303,7 @@ const OrderDetailsClient = ({ shopId, orderId }: Props) => {
             </div>
           )}
 
-          {order.status === ORDER_STATUS.PENDING && (
+          {order.status === ORDER_STATUS.PENDING && canApprove && (
             <div className="flex justify-end gap-2 print:hidden">
               <Button
                 variant="outline"

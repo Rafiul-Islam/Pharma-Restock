@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: update application configuration for production and add Docker support">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="1746e4b3-ecf2-42f0-8d06-ff215547c2aa" name="Changes" comment="feat: enhance shop management with create button visibility based on user roles" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -118,14 +116,7 @@
       <workItem from="1798682958133" duration="12593000" />
       <workItem from="1798793830516" duration="13735000" />
       <workItem from="1798870559572" duration="4866000" />
-    </task>
-    <task id="LOCAL-00005" summary="feat: refactor layout components to use PageCard for consistency">
-      <option name="closed" value="true" />
-      <created>1798646051186</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1798646051186</updated>
+      <workItem from="1798878903397" duration="360000" />
     </task>
     <task id="LOCAL-00006" summary="feat: implement CreateShopForm and associated validation for shop creation">
       <option name="closed" value="true" />
@@ -511,7 +502,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798878276006</updated>
     </task>
-    <option name="localTasksCounter" value="54" />
+    <task id="LOCAL-00054" summary="feat: enhance shop management with create button visibility based on user roles">
+      <option name="closed" value="true" />
+      <created>1798879188060</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1798879188060</updated>
+    </task>
+    <option name="localTasksCounter" value="55" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -521,7 +520,6 @@
     <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="feat: add JsonIgnore annotation to permissions in UserDto" />
     <MESSAGE value="feat: add OrderEditForm component and corresponding page for editing orders" />
     <MESSAGE value="feat: add company filter and print functionality to OrderDetailsClient component" />
     <MESSAGE value="feat: update navigation items to rename Dashboard to Shops and adjust icon" />
@@ -546,6 +544,7 @@
     <MESSAGE value="feat: update dashboard page to use Suspense and improve session handling" />
     <MESSAGE value="feat: update environment configuration and improve email settings" />
     <MESSAGE value="feat: update application configuration for production and add Docker support" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: update application configuration for production and add Docker support" />
+    <MESSAGE value="feat: enhance shop management with create button visibility based on user roles" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: enhance shop management with create button visibility based on user roles" />
   </component>
 </project>
