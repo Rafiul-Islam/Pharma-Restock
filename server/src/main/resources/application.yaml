@@ -4,9 +4,8 @@ spring:
   application:
     name: server
   profiles:
-    active: dev
+    active: prod
 
 server:
   servlet:
     context-path: "/api"
-  max-http-header-size: 65536
