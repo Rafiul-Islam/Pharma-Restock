@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
 import { USER_ROUTES } from "@/constants/user";
 import { SHOPS_QUERY_KEY, fetchShops } from "@/lib/shopApi";
+import { canCreateShop } from "@/lib/roles";
 import { Button } from "@/components/ui/button";
 import PageCard from "@/components/PageCard";
 import SectionErrorMessage from "@/components/SectionErrorMessage";
 import ShopCard from "@/components/ShopCard";
 
 export default function DashboardClient() {
+  const { data: session } = useSession();
   const { data: shops, isLoading, isError } = useQuery({
     queryKey: SHOPS_QUERY_KEY,
     queryFn: fetchShops,
@@ -20,12 +23,14 @@ export default function DashboardClient() {
     <PageCard
       title="Your Shops"
       action={
-        <Button asChild>
-          <Link href={USER_ROUTES.CREATE_SHOP}>
-            <Plus className="h-4 w-4" />
-            Create Store
-          </Link>
-        </Button>
+        canCreateShop(session?.user?.roles) ? (
+          <Button asChild>
+            <Link href={USER_ROUTES.CREATE_SHOP}>
+              <Plus className="h-4 w-4" />
+              Create Store
+            </Link>
+          </Button>
+        ) : undefined
       }
     >
       {isLoading && <p>Loading shops...</p>}

@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="e229f639-8486-4b58-8dfa-6a59cc234d54" />
+    <option name="activeSessionId" value="f6e5a153-d907-4a24-9df4-b8a62eb5fdd7" />
     <option name="openSessionIds">
       <list>
         <option value="b72d9068-32c2-4be0-b4c2-effbade87719" />
         <option value="8eb1504f-1360-4868-9de5-c8df4576c4c9" />
         <option value="fd407527-ebd0-4c27-9155-f4c3df634beb" />
         <option value="e229f639-8486-4b58-8dfa-6a59cc234d54" />
+        <option value="f6e5a153-d907-4a24-9df4-b8a62eb5fdd7" />
       </list>
     </option>
     <option name="sessionPaths">
@@ -15,6 +16,7 @@
         <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="/sessions/e085ced6-56af-43ae-964e-299b9b57aa33" />
         <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="/sessions/dbe31fc8-a3d8-4607-9e33-6c25f5398824" />
         <entry key="e229f639-8486-4b58-8dfa-6a59cc234d54" value="/sessions/cddcbb04-f26c-4d1c-8580-439f95703180" />
+        <entry key="f6e5a153-d907-4a24-9df4-b8a62eb5fdd7" value="/sessions/d301a166-d21a-4c8a-83c6-de0fe3ac50d2" />
         <entry key="fd407527-ebd0-4c27-9155-f4c3df634beb" value="/sessions/a13d4849-117f-4ad4-8a94-98982c38e95a" />
       </map>
     </option>
@@ -23,6 +25,7 @@
         <entry key="8eb1504f-1360-4868-9de5-c8df4576c4c9" value="ShopDetailsClient admin shops menu" />
         <entry key="b72d9068-32c2-4be0-b4c2-effbade87719" value="ShopDetailsClient side menu changes" />
         <entry key="e229f639-8486-4b58-8dfa-6a59cc234d54" value="DashboardPage blocking prerender error" />
+        <entry key="f6e5a153-d907-4a24-9df4-b8a62eb5fdd7" value="Create shop button visibility" />
         <entry key="fd407527-ebd0-4c27-9155-f4c3df634beb" value="Medicine company sidebar menu" />
       </map>
     </option>
